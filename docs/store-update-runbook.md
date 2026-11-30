@@ -134,3 +134,27 @@ non generare una nuova chiave per aggirare il gate.
 ## 5. Diagnosi dei build Pages concorrenti
 
 Un push di `gh-pages` e una richiesta esplicita possono generare più build dello stesso commit. Il job attende un build `built` per il commit previsto, verifica che `main` e `gh-pages` non siano avanzati e registra il fallimento se scade il tempo senza un successo corrispondente. Un build `errored` non prova da solo la causa del servizio; consultare l'elenco dei build, la pagina pubblica e il job. Dopo errori di permessi o timeout correggere il problema prima di ripetere il workflow sullo stesso `main`. Non sostituire una review o i controlli della PR con questo job.
+
+## 6. Aggiungere un asset supplementare a una release già pubblicata
+
+Quando un pacchetto (per esempio il `.deb` Linux) viene prodotto dopo il build
+principale e allegato a una release già pubblicata senza creare un nuovo tag:
+
+1. Caricare l'asset sulla stessa GitHub Release con `gh release upload <tag> -R Talia-Orchestrator/talia-store <file> --clobber`.
+2. Aggiornare `release-manifest.json` della release includendo l'asset nel
+   `platforms` giusto, con `name`, `url`, `size` e `sha256` esatti del file
+   caricato. Rimpiazzare l'asset manifesto usando lo stesso nome
+   (`release-manifest.json`) e verificare il contenuto remoto dopo l'upload.
+3. Rigenerare l'indice con `npm run build:download-site` (usa la release
+   pubblica come sorgente) e verificare che la voce nuova compaia con lo
+   stesso `sha256` del manifesto: un digest diverso segnala un build avviato
+   su un manifesto ancora in aggiornamento. Rilanciare il build finché non
+   corrisponde.
+4. Eseguire `node --test tests/download-site.test.cjs` e `npm test`, quindi
+   integrare su `main` il commit con l'indice aggiornato; il workflow Pages
+   pubblica la pagina.
+5. Se il nome dell'asset riporta un numero di build diverso dal tag della
+   release (per esempio `.deb` `main.45.1` su tag `main.43.1`), il manifesto e
+   la pagina riportano il nome reale dell'asset. Dichiarare il disallineamento
+   nella nota di rilascio: il contenuto appartiene alla build più recente,
+   mentre il tag resta quello della release già pubblicata.
