@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T13:54:47.121Z",
+  "generatedAt": "2026-11-30T15:26:49.598Z",
   "releases": [
     {
       "version": "0.17.0-main.43.1+fb8cb811e659",
@@ -45,10 +45,10 @@
               "sha256": "be33f00ecd78ae77eb63a02e443d5d035e6a0663d21cff7c8f0f7baf9591173c"
             },
             {
-              "name": "Talia-0.17.0-main.45.1-linux-amd64.deb",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.17.0-main.43.1/Talia-0.17.0-main.45.1-linux-amd64.deb",
-              "size": 429569532,
-              "sha256": "d6dff08e2a9bc0ec1878d0b486489dde50c9aeeabfdbb9b8b2fef7e06efa9a1d"
+              "name": "Talia-0.17.0-main.46.1-linux-amd64.deb",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.17.0-main.43.1/Talia-0.17.0-main.46.1-linux-amd64.deb",
+              "size": 429569620,
+              "sha256": "3337dc74da980fc4132967011439a83c6c207dab9a9f30fd0c8f8ddb254e0b38"
             }
           ]
         }
