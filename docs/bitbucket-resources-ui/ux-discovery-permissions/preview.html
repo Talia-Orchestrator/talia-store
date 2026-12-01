@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anteprima — Connettore Bitbucket: scoperta repo e permessi</title>
+<style>
+  :root{
+    --bg:#fffefa; --panel:#ffffff; --ink:#2b2720; --muted:#6f675a;
+    --line:#e4e1d8; --accent:#d79b31; --accent-ink:#4a3410;
+    --ok:#1e7a4b; --bad:#b3261e; --chip:#f6efdd; --focus:#d79b31;
+    --bad-bg:#fdecea; --bad-border:#e8a09b; --label:#4a443a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .badge{display:inline-block;background:var(--bad-bg);color:#b3261e;border:1px solid var(--bad-border);
+    border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-top:6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:16px;margin:14px 0}
+  .card h2{font-size:15px;margin:0 0 12px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .grow{flex:1 1 220px}
+  label{display:block;font-size:12px;font-weight:700;margin:8px 0 4px;color:var(--label)}
+  input[type=text],select{width:100%;padding:9px 10px;border:1px solid var(--line);
+    border-radius:8px;background:#fff;font:inherit;color:var(--ink)}
+  input:focus,select:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  button{border-radius:8px;border:1px solid var(--line);background:#fff;padding:9px 14px;
+    font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  button.primary:disabled{opacity:.45;cursor:not-allowed}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg button{border:0;border-radius:0;background:#fff;font-weight:600}
+  .seg button.on{background:var(--chip);color:var(--accent-ink)}
+  .search{position:relative}
+  .list{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
+  .proj{border-bottom:1px solid var(--line)}
+  .proj:last-child{border-bottom:0}
+  .proj-head{display:flex;align-items:center;gap:8px;width:100%;background:#fff;
+    border:0;border-radius:0;text-align:left;font-weight:700;padding:10px 12px}
+  .proj-head .caret{display:inline-block;transition:transform .15s}
+  .proj.open .caret{transform:rotate(90deg)}
+  .proj-head .count{margin-left:auto;color:var(--muted);font-weight:600;font-size:12px}
+  .repos{display:none;background:#fbfaf6}
+  .proj.open .repos{display:block}
+  .repo{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 30px;border-top:1px dashed var(--line)}
+  .repo .name{flex:1}
+  .repo .add{min-width:34px;padding:5px 10px;font-size:16px;line-height:1}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--chip);
+    border:1px solid #e4d9b8;border-radius:999px;padding:6px 8px 6px 14px;font-weight:700}
+  .chip .perm{display:inline-flex;border:1px solid #d9cda8;border-radius:999px;overflow:hidden}
+  .chip select{border:0;background:transparent;font:inherit;font-weight:600;padding:4px 6px;cursor:pointer}
+  .chip .x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:2px 4px;border-radius:50%}
+  .chip .x:hover{background:#fff;color:var(--bad)}
+  .manual{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .manual input{flex:1}
+  .alert{border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
+  .alert.err{background:var(--bad-bg);border:1px solid var(--bad-border);color:var(--bad)}
+  .alert.warn{background:#fdf6e3;border:1px solid #e6d8a8;color:var(--accent-ink)}
+  .alert.ok{background:#e9f5ee;border:1px solid #a8d8be;color:var(--ok)}
+  .sims{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+  .sims button{padding:5px 9px;font-size:12px;font-weight:600}
+  .summary{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);
+    display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .summary .nums{font-weight:700}
+  .empty{padding:18px;text-align:center;color:var(--muted)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  rg, [role=status], [role=alert]{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Connettore Bitbucket — scoperta repo e permessi</h1>
+  <p class="sub">Anteprima UX del modulo Connettori</p>
+  <span class="badge">ANTEPRIMA — dati simulati, nessuna chiamata reale</span>
+
+  <!-- 1 · CONNESSIONE -->
+  <section class="card" aria-labelledby="h-conn">
+    <h2 id="h-conn">1 · Connessione</h2>
+    <label for="base">Indirizzo base HTTPS</label>
+    <div class="row">
+      <input class="grow" id="base" type="text" value="https://dominio.example.com" spellcheck="false"
+             aria-describedby="hint-base">
+      <div class="seg" role="group" aria-label="Tipo di Bitbucket">
+        <button type="button" data-mode="datacenter" class="on">Data Center</button>
+        <button type="button" data-mode="cloud">Cloud</button>
+      </div>
+    </div>
+    <p class="hint" id="hint-base">Solo schema + host. Niente /projects/…: le rotte le aggiunge il runtime.</p>
+    <label for="token">Token (anteprima: non viene inviato)</label>
+    <div class="row">
+      <input class="grow" id="token" type="text" placeholder="▪▪▪▪▪▪▪▪▪▪ (placeholder)" spellcheck="false" autocomplete="off">
+      <button class="primary" id="btn-discover" type="button">Scopri progetti e repo</button>
+    </div>
+    <div class="sims" aria-label="Simulazioni errori">
+      <span style="align-self:center;color:var(--muted)">Prova gli stati:</span>
+      <button type="button" data-fail="auth">401/403 token</button>
+      <button type="button" data-fail="tls">TLS/certificato</button>
+      <button type="button" data-fail="net">Rete/timeout</button>
+      <button type="button" data-fail="zero">Zero repo</button>
+    </div>
+    <div class="alert" id="conn-alert" role="status" hidden></div>
+  </section>
+
+  <!-- 2 · SCOPERTA -->
+  <section class="card" id="discovery" aria-labelledby="h-disc" hidden>
+    <h2 id="h-disc">2 · Progetti e repo accessibili <span class="hint" id="disc-count"></span></h2>
+    <input class="search" id="filter" type="text" placeholder="Cerca per nome…" aria-label="Cerca progetti e repo">
+    <div class="list" id="tree" role="list"></div>
+    <button type="button" id="more" class="hint" style="margin-top:8px" hidden>Mostra altri</button>
+    <div class="alert ok" id="disc-ok" role="status" hidden></div>
+  </section>
+
+  <!-- 3 · SELEZIONATI -->
+  <section class="card" id="selected" aria-labelledby="h-sel" hidden>
+    <h2 id="h-sel">3 · Repo selezionati</h2>
+    <div id="chips" role="list"></div>
+    <div class="manual">
+      <input id="manual" type="text" placeholder="Aggiungi manuale: progetto/repo (es. IFF/web)" aria-label="Risorsa manuale" spellcheck="false">
+      <button type="button" id="btn-manual">Aggiungi</button>
+    </div>
+    <p class="hint">Se la discovery non è disponibile: digita la risorsa nel formato esatto e premi Aggiungi.</p>
+    <div class="alert err" id="sel-alert" role="alert" hidden></div>
+    <div class="summary">
+      <span class="nums" id="summary" role="status"></span>
+      <button class="primary" id="btn-save" type="button">Salva</button>
+    </div>
+    <div class="alert" id="save-alert" role="status" hidden></div>
+  </section>
+</div>
+
+<script>
+'use strict';
+(function(){
+  /* ---------- dati simulati (mai rete) ---------- */
+  const DATA = {
+    datacenter: [
+      { key:'IFF', repos:['web','api','frontend-lib'] },
+      { key:'PAY', repos:['repo-pagamenti','billing'] },
+      { key:'DOCS', repos:['manuale-utente'] },
+      { key:'INFRA', repos:['terraform','k8s-configs'] },
+      { key:'CRM', repos:['leads','browser-extension','webhook-handler'] }
+    ],
+    cloud: [
+      { key:'acme-mobile', repos:['app','api','admin'] },
+      { key:'alfa-team', repos:['sito','mobile'] }
+    ]
+  };
+
+  /* ---------- stato ---------- */
+  let mode = 'datacenter';
+  const state = { selected: [] }; // {risorsa, permesso: 'read'|'write'}
+  const maxVisible = 3;
+
+  /* ---------- dom ---------- */
+  const $ = id => document.getElementById(id);
+  const base = $('base'), token = $('token'), btnDiscover = $('btn-discover'),
+        connAlert = $('conn-alert'), discovery = $('discovery'),
+        filter = $('filter'), tree = $('tree'), moreBtn = $('more'),
+        discOk = $('disc-ok'), selectedCard = $('selected'), chips = $('chips'),
+        manual = $('manual'), btnManual = $('btn-manual'), selAlert = $('sel-alert'),
+        summary = $('summary'), btnSave = $('btn-save'), saveAlert = $('save-alert');
+
+  let visibleLimit = maxVisible;
+
+  /* ---------- validazione locale (stesso gate di chip-editor-core) ---------- */
+  const REPO = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+  const OWNER = { datacenter:/^[A-Za-z][A-Za-z0-9_]{0,31}$/, cloud:/^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$/ };
+  function validateResource(raw){
+    const input = String(raw||'').trim();
+    if(!input) return { ok:false, msg:'Risorsa vuota: usa progetto/repo (es. IFF/web).' };
+    if(/\s/.test(input)) return { ok:false, msg:'Niente spazi: formato progetto/repo (es. IFF/web).' };
+    if(input.includes('://')) return { ok:false, msg:'Solo la voce progetto/repo, senza https://.' };
+    const parts = input.split('/');
+    if(parts.length !== 2 || !parts[0] || !parts[1])
+      return { ok:false, msg:'Formato progetto/repo (es. IFF/web).' };
+    if(!OWNER[mode].test(parts[0])) return { ok:false, msg:'Progetto non valido per questa modalità (es. IFF).' };
+    if(!REPO.test(parts[1])) return { ok:false, msg:'Repository non valido (es. web).' };
+    return { ok:true, value: parts[0] + '/' + parts[1] };
+  }
+
+  /* ---------- alert helper ---------- */
+  function showAlert(el, text, kind){
+    el.textContent = text;
+    el.className = 'alert ' + (kind||'warn');
+    el.hidden = false;
+  }
+  function hideAlert(el){ el.hidden = true; el.textContent = ''; }
+
+  /* ---------- modalità ---------- */
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+    mode = b.dataset.mode;
+    hideAlert(connAlert); hideAlert(saveAlert);
+    if(!discovery.hidden) renderTree();
+    renderChips();
+  }));
+
+  /* ---------- scoperta (simulata) ---------- */
+  btnDiscover.addEventListener('click', () => {
+    hideAlert(connAlert); hideAlert(discOk);
+    if(!token.value.trim()){
+      showAlert(connAlert, 'Inserisci il token per scoprire i repo accessibili.', 'err');
+      token.focus(); return;
+    }
+    const fail = btnDiscover.dataset.fail;
+    if(fail){
+      showAlert(connAlert, failMsg(fail), 'err');
+      discovery.hidden = true; selectedCard.hidden = !!state.selected.length;
+      return;
+    }
+    btnDiscover.disabled = true; btnDiscover.textContent = 'Scoperta…';
+    setTimeout(() => {
+      btnDiscover.disabled = false; btnDiscover.textContent = 'Scopri progetti e repo';
+      resetDiscovery();
+      visibleLimit = maxVisible;
+      const list = DATA[mode];
+      discovery.hidden = false;
+      selectedCard.hidden = false;
+      renderTree();
+      renderChips();
+      showAlert(discOk, 'Trovati ' + list.length + ' progetti accessibili con questo token (simulato).', 'ok');
+    }, 500);
+  });
+
+  function failMsg(f){
+    if(f==='auth') return 'Token non valido o senza permessi (401/403). Controlla il token e lo scope, poi riprova.';
+    if(f==='tls')   return 'Certificato non riconosciuto durante la connessione. Verifica indirizzo HTTPS/CA (tipico nelle reti aziendali).';
+    if(f==='net')   return 'Server non raggiungibile (timeout di rete). Riprova tra poco: nessuna modifica salvata.';
+    return 'Nessun repository visibile con questo token. Aggiungine uno manualmente qui sotto (progetto/repo).';
+  }
+  document.querySelectorAll('.sims button').forEach(b => b.addEventListener('click', () => {
+    btnDiscover.dataset.fail = b.dataset.fail;
+    showAlert(connAlert, 'Simulazione pronta: premi «Scopri progetti e repo» per vederla.', 'warn');
+  }));
+  btnDiscover.addEventListener('click', () => { delete btnDiscover.dataset.fail; });
+
+  function resetDiscovery(){
+    tree.textContent = ''; filter.value = ''; moreBtn.hidden = true; hideAlert(discOk);
+  }
+
+  /* ---------- albero progetti/repo ---------- */
+  function filterFn(r){ return r.toLowerCase().includes(filter.value.trim().toLowerCase()); }
+
+  function renderTree(){
+    tree.textContent = '';
+    const list = DATA[mode];
+    let total = 0;
+    list.forEach(p => {
+      const matchKey = filterFn(p.key);
+      const repos = p.repos.filter(r => filterFn(r));
+      if(!filter.value.trim() || matchKey || repos.length){ total++; }
+    });
+    let shown = 0;
+    list.forEach((p) => {
+      if(!filter.value.trim() && shown >= visibleLimit) return;
+      const matchKey = filterFn(p.key);
+      const repos = p.repos.filter(r => filterFn(r));
+      if(filter.value.trim() && !matchKey && !repos.length) return;
+      if(!filter.value.trim()) shown++;
+      appendProject(p, repos);
+    });
+    const el = document.createElement('p');
+    if(!tree.children.length){
+      el.className = 'empty';
+      el.textContent = filter.value.trim()
+        ? 'Nessun progetto o repo trovato per "' + filter.value.trim() + '".'
+        : (total ? 'Nessun repository.' : 'Nessun repository visibile: aggiungine uno manuale.');
+      tree.appendChild(el);
+    }
+    moreBtn.hidden = !(!filter.value.trim() && shown < list.length);
+    $('disc-count').textContent = '· ' + total + ' progetti';
+  }
+
+  function appendProject(p, repos){
+    const proj = document.createElement('div');
+    proj.className = 'proj';
+    proj.setAttribute('role', 'listitem');
+    const head = document.createElement('button');
+    head.type = 'button'; head.className = 'proj-head';
+    head.innerHTML = '<span class="caret">▶</span> ' + p.key + ' <span class="count">' + p.repos.length + ' repo</span>';
+    head.addEventListener('click', () => proj.classList.toggle('open'));
+    proj.appendChild(head);
+    const box = document.createElement('div'); box.className = 'repos';
+    repos.forEach(r => {
+      const row = document.createElement('div'); row.className = 'repo';
+      const name = document.createElement('span'); name.className = 'name'; name.textContent = r;
+      const add = document.createElement('button');
+      add.type = 'button'; add.className = 'add'; add.textContent = '+';
+      add.setAttribute('aria-label', 'Aggiungi ' + p.key + '/' + r);
+      add.addEventListener('click', () => {
+        addToSelected(p.key + '/' + r);
+        row.style.background = '#e9f5ee';
+        setTimeout(() => row.style.background = '', 600);
+      });
+      row.appendChild(name); row.appendChild(add);
+      box.appendChild(row);
+    });
+    proj.appendChild(box);
+    tree.appendChild(proj);
+  }
+
+  filter.addEventListener('input', renderTree);
+  moreBtn.addEventListener('click', () => {
+    visibleLimit = Infinity;
+    renderTree();
+  });
+
+  /* ---------- righe selezionate ---------- */
+  const PERM_LABEL = { read:'Lettura', write:'Lettura e scrittura (incl. commenti e PR)' };
+
+  function addToSelected(resource){
+    const v = validateResource(resource);
+    if(!v.ok){ showAlert(selAlert, v.msg, 'err'); return; }
+    if(state.selected.some(s => s.risorsa === v.value)){
+      showAlert(selAlert, 'Già presente: ' + v.value + '. Ogni repo si aggiunge una sola volta.', 'err');
+      return;
+    }
+    hideAlert(selAlert);
+    state.selected.push({ risorsa: v.value, permesso: 'read' });
+    renderChips();
+  }
+
+  function renderChips(){
+    chips.textContent = '';
+    state.selected.forEach(s => {
+      const item = document.createElement('div');
+      item.setAttribute('role', 'listitem');
+      item.style.margin = '6px 0';
+      const chip = document.createElement('span'); chip.className = 'chip';
+      const txt = document.createElement('span'); txt.textContent = s.risorsa;
+      const wrap = document.createElement('span'); wrap.className = 'perm';
+      const sel = document.createElement('select');
+      sel.setAttribute('aria-label', 'Permesso per ' + s.risorsa);
+      ['read','write'].forEach(p => {
+        const o = document.createElement('option');
+        o.value = p; o.textContent = PERM_LABEL[p];
+        o.selected = s.permesso === p;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', () => {
+        s.permesso = sel.value; renderSummary();
+      });
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'x'; x.textContent = '×';
+      x.setAttribute('aria-label', 'Rimuovi ' + s.risorsa);
+      x.addEventListener('click', () => {
+        state.selected = state.selected.filter(t => t.risorsa !== s.risorsa);
+        hideAlert(selAlert); renderChips();
+      });
+      wrap.appendChild(sel); chip.appendChild(txt); chip.appendChild(wrap); chip.appendChild(x);
+      item.appendChild(chip); chips.appendChild(item);
+    });
+    selectedCard.hidden = discovery.hidden && !state.selected.length ? true : false;
+    renderSummary();
+  }
+
+  function renderSummary(){
+    if(!state.selected.length){ summary.textContent = 'Nessun repo selezionato.'; btnSave.disabled = true; return; }
+    const n = state.selected.length;
+    const w = state.selected.filter(s => s.permesso === 'write').length;
+    summary.textContent = n + (n === 1 ? ' risorsa' : ' risorse') + ' · ' + (n - w)
+      + ' sola lettura · ' + w + ' con scrittura (PR incluse)';
+    btnSave.disabled = false;
+  }
+
+  /* ---------- inserimento manuale ---------- */
+  btnManual.addEventListener('click', addManual);
+  manual.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); addManual(); } });
+  function addManual(){
+    const v = validateResource(manual.value);
+    if(!v.ok){ showAlert(selAlert, v.msg, 'err'); manual.focus(); return; }
+    if(state.selected.some(s => s.risorsa === v.value)){
+      showAlert(selAlert, 'Già presente: ' + v.value + '.', 'err'); manual.select(); return;
+    }
+    manual.value = ''; hideAlert(selAlert);
+    state.selected.push({ risorsa: v.value, permesso: 'read' });
+    renderChips();
+  }
+
+  /* ---------- salvataggio (blocco con elenco problemi) ---------- */
+  btnSave.addEventListener('click', () => {
+    hideAlert(saveAlert);
+    if(!token.value.trim()){ showAlert(saveAlert, 'Manca il token: aggiungilo nella sezione Connessione.', 'err'); return; }
+    const problems = [];
+    state.selected.forEach(s => { const v = validateResource(s.risorsa); if(!v.ok) problems.push(s.risorsa + ' — ' + v.msg); });
+    const seen = {};
+    state.selected.forEach(s => { if(seen[s.risorsa]) problems.push('Duplicato: ' + s.risorsa); seen[s.risorsa] = true; });
+    if(problems.length){
+      showAlert(saveAlert, 'Salvataggio bloccato — problemi:\n' + problems.join('\n'), 'err');
+      return;
+    }
+    const w = state.selected.filter(s => s.permesso === 'write').length;
+    showAlert(saveAlert, 'Configurazione pronta da salvare: ' + state.selected.length + ' risorse ('
+      + w + ' con scrittura). In anteprima non viene salvato nulla di reale.', 'ok');
+  });
+
+  renderSummary();
+})();
+</script>
+</body>
+</html>
