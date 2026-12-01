@@ -12,7 +12,7 @@
     "check:site:browser": "node scripts/check-download-browser.cjs",
     "check:legacy-client": "node scripts/check-legacy-client-compatibility.cjs",
     "validate": "node scripts/validate-catalog-source.cjs && node scripts/routing-index.cjs check && npm run check:legacy-client",
-    "test": "npm run validate && node --test tests/store.test.cjs tests/catalog-upgrade.test.cjs tests/artifact-retention.test.cjs tests/model-thinking.test.cjs tests/legacy-client-compatibility.test.cjs",
+    "test": "npm run validate && node --test tests/store.test.cjs tests/bitbucket-resources-host.test.cjs tests/catalog-upgrade.test.cjs tests/artifact-retention.test.cjs tests/model-thinking.test.cjs tests/legacy-client-compatibility.test.cjs",
     "validate:before-build": "node scripts/validate-before-build.cjs"
   }
 }

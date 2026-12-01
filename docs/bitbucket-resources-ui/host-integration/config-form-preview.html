@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anteprima integrata — Campo Risorse Bitbucket (modulo Connettori)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 36px 24px 80px;
+    font: 14px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ce-text); background: #f6f5f1;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font: 28px/1.25 Georgia, serif; margin: 6px 0; color: var(--ce-text); }
+  .intro { color: var(--ce-text-muted); font-size: 13px; max-width: 660px; }
+  .connector-panel {
+    background: var(--ce-bg); border: 1px solid var(--ce-border); border-radius: 16px;
+    padding: 26px 26px 22px; margin-top: 26px;
+  }
+  .connector-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .connector-icon {
+    width: 34px; height: 34px; border-radius: 9px; color: #fff !important;
+    background: linear-gradient(135deg, #0052cc, #0e6fd8);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex: 0 0 auto;
+  }
+  .connector-title { font-weight: 700; font-size: 15px; color: var(--ce-text); }
+  .connector-sub { color: var(--ce-text-muted); font-size: 11px; }
+  .field { margin: 14px 0; }
+  .field-label { font-weight: 700; font-size: 12px; color: var(--ce-text-muted); margin-bottom: 6px; }
+  .text-input {
+    width: 100%; border: 1px solid var(--ce-input-border); border-radius: 8px;
+    padding: 9px 10px; font-size: 12px; color: var(--ce-text); background: var(--ce-bg);
+  }
+  .writes-row { margin: 16px 0 0; font-size: 12px; color: var(--ce-text-muted); }
+  #resources-host { margin-top: 4px; }
+  .persisted {
+    margin-top: 22px; background: var(--ce-chip-bg); border: 1px solid var(--ce-border);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .persisted b { font-size: 11px; color: var(--ce-text-muted); }
+  .persisted pre {
+    margin-top: 6px; background: transparent; border: 0; padding: 0; overflow: auto;
+    font-size: 11px; white-space: pre-wrap; color: var(--ce-text);
+  }
+  .limite {
+    margin-top: 24px; font-size: 11px; color: var(--ce-mode-text);
+    background: var(--ce-mode-bg); border: 1px solid var(--ce-focus); border-radius: 10px;
+    padding: 10px 14px;
+  }
+</style>
+<style>
+/* === chip-editor.css (inlined dal file canonico per anteprima self-contained) === */
+:root {
+  --ce-bg: #fffefa; --ce-border: #e4e1d8; --ce-border-soft: #dcd8ce;
+  --ce-input-border: #dedcd3; --ce-focus: #d79b31; --ce-text: #292b2d;
+  --ce-text-muted: #5f625b; --ce-text-soft: #6b6e67; --ce-chip-bg: #f4f2ec;
+  --ce-chip-hover: #eae7de; --ce-mode-bg: #fff0cd; --ce-mode-text: #7a4e10;
+  --ce-danger: #b3261e; --ce-danger-bg: #fdecea; --ce-dark: #292b2d; --ce-dark-hover: #44474a;
+}
+.chip-editor {
+  max-width: 620px; font: 13px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ce-text); background: var(--ce-bg); border: 1px solid var(--ce-border);
+  border-radius: 14px; padding: 18px 20px 16px;
+}
+.chip-editor__head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.chip-editor__label { font-weight: 700; font-size: 12px; color: var(--ce-text-muted); }
+.chip-editor__mode { display: inline-flex; border: 1px solid var(--ce-border-soft); border-radius: 20px; overflow: hidden; }
+.chip-editor__mode-option { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; font-size: 11px; color: var(--ce-text-muted); cursor: pointer; }
+.chip-editor__mode-option input { accent-color: var(--ce-focus); }
+.chip-editor__list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 14px 0 0; padding: 0; min-height: 30px; }
+.chip-editor__chip { display: inline-flex; align-items: center; gap: 6px; background: var(--ce-chip-bg); border: 1px solid var(--ce-border-soft); border-radius: 20px; padding: 4px 6px 4px 12px; font-size: 12px; color: var(--ce-text); max-width: 100%; }
+.chip-editor__chip-text { overflow-wrap: anywhere; }
+.chip-editor__chip.is-invalid { border-color: var(--ce-danger); background: var(--ce-danger-bg); }
+.chip-editor__chip-remove { border: 0; background: none; color: var(--ce-text-soft); font-size: 15px; line-height: 1; padding: 2px 5px; border-radius: 50%; cursor: pointer; }
+.chip-editor__chip-remove:hover { background: var(--ce-chip-hover); color: var(--ce-text); }
+.chip-editor__remove-all, .chip-editor__add { border: 1px solid var(--ce-dark); background: var(--ce-dark); color: #fff; border-radius: 9px; padding: 9px 14px; font-size: 12px; cursor: pointer; }
+.chip-editor__add:hover { background: var(--ce-dark-hover); }
+.chip-editor__row { display: flex; gap: 8px; margin-top: 10px; }
+.chip-editor__input { flex: 1; min-width: 0; border: 1px solid var(--ce-input-border); border-radius: 8px; padding: 9px 10px; font-size: 12px; color: var(--ce-text); background: var(--ce-bg); }
+.chip-editor__hint { font-size: 11px; color: var(--ce-text-muted); margin: 10px 0 0; }
+.chip-editor__error { display: none; font-size: 12px; color: var(--ce-danger); margin: 6px 0 0; font-weight: 600; }
+.chip-editor__error.is-visible { display: block; }
+.chip-editor__summary { font-size: 11px; color: var(--ce-text-soft); margin: 10px 0 0; }
+.chip-editor__copy { margin-top: 12px; background: none; border: 1px solid var(--ce-border-soft); color: var(--ce-text-muted); border-radius: 8px; padding: 7px 12px; font-size: 11px; cursor: pointer; }
+.chip-editor__copy:hover { background: var(--ce-chip-hover); color: var(--ce-text); }
+.chip-editor :focus-visible { outline: 3px solid var(--ce-focus); outline-offset: 2px; }
+@media (max-width: 520px) { .chip-editor { padding: 14px; } .chip-editor__mode { width: 100%; } .chip-editor__mode-option { flex: 1; justify-content: center; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Anteprima integrata — Risorse Bitbucket</h1>
+  <p class="intro">
+    Questo non è la demo separata: replica il <strong>modulo Connettori</strong> con il
+    campo «Resources» montato tramite il wrapper host
+    (<code>resources-chip-field-host.js</code>). Il valore salvato resta una risorsa per riga
+    (stessa serializzazione delle config esistenti, niente migrazione): qui sotto vedi cosa
+    verrebbe persistito e puoi caricare una configurazione salvata.
+  </p>
+
+  <div class="connector-panel">
+    <div class="connector-head">
+      <div class="connector-icon">BB</div>
+      <div>
+        <div class="connector-title"><span id="conn-name">Bitbucket</span></div>
+        <div class="connector-sub"><span id="conn-kind">Connettore · scope repository · risorse = tag</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="instance-url">URL istanza</label>
+      <input class="text-input" id="instance-url" type="text"
+             value="https://api.bitbucket.org" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="field">
+      <div class="field-label">Risorse consentite (una voce = un tag)</div>
+      <div id="resources-host"></div>
+    </div>
+
+    <div class="writes-row">
+      <label><input type="checkbox" id="writes"> Abilita write (commenti pull request) — richiede conferma</label>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="saved-text">Configurazione salvata (riga-per-riga)</label>
+      <textarea class="text-input" id="saved-text" rows="2"
+        placeholder="acme-mobile/app&#10;acme-mobile/api"></textarea>
+      <button type="button" id="load-saved">Carica nelle risorse</button>
+    </div>
+
+    <div class="persisted">
+      <b>Valore che l'host persisterebbe</b> (una risorsa per riga — round-trip con la
+      configurazione salvata, niente migrazione):
+      <pre id="persisted">(vuoto)</pre>
+      <b>Token</b>: <span style="opacity:.75">[non mostrato — resta nell'host, qui solo placeholder]</span>
+    </div>
+  </div>
+
+  <p class="limite">
+    Anteprima locale del modulo integrato, NON il runtime Talia: nessun valore viene salvato
+    né inviato; token e verify «risorsa consentita» appartengono all'host.
+  </p>
+</main>
+
+<script>
+/* === chip-editor-core.js (inlined dal file canonico) === */
+(function () {
+'use strict';
+const OWNER_CLOUD = /^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$/;
+const PROJECT_DC = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
+const REPOSITORY = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+const MODES = {
+  cloud: {
+    id: 'cloud', labelIt: 'Bitbucket Cloud', formatIt: 'proprietario/repository', exampleIt: 'acme-mobile/app',
+    partPatterns: [OWNER_CLOUD, REPOSITORY],
+    messages: {
+      empty: 'Inserisci una risorsa e premi Invio (o usa la virgola).',
+      spaces: 'Niente spazi nel tag: formato proprietario/repository (es. acme-mobile/app).',
+      scheme: 'Incolla solo la voce proprietario/repository, senza https:// né indirizzi.',
+      separator: 'Formato Cloud: proprietario/repository (es. acme-mobile/app). Manca la barra "/" tra proprietario e repository.',
+      separatorMany: 'Un tag contiene una sola barra "/" (es. acme-mobile/app).',
+      ownerEmpty: 'Inserisci il proprietario prima della barra (es. acme-mobile/app).',
+      repoEmpty: 'Inserisci il repository dopo la barra (es. acme-mobile/app).',
+      owner: 'Il proprietario (workspace Cloud) inizia con una lettera o un numero e usa solo lettere, numeri, "-" o "_" (es. acme-mobile).',
+      repo: 'Il repository usa solo lettere, numeri, ".", "-" o "_" e inizia con una lettera o un numero (es. app).',
+      duplicate: 'Già presente: {value}. Ogni risorsa si aggiunge una sola volta.',
+      modeSummary: 'Bitbucket Cloud: proprietario/repository.',
+    },
+  },
+  datacenter: {
+    id: 'datacenter', labelIt: 'Bitbucket Data Center / Server', formatIt: 'progetto/repository', exampleIt: 'PAY/repo-pagamenti',
+    partPatterns: [PROJECT_DC, REPOSITORY],
+    messages: {
+      empty: 'Inserisci una risorsa e premi Invio (o usa la virgola).',
+      spaces: 'Niente spazi nel tag: formato progetto/repository (es. PAY/repo-pagamenti).',
+      scheme: 'Incolla solo la voce progetto/repository, senza https:// né indirizzi.',
+      separator: 'Formato Data Center / Server: progetto/repository (es. PAY/repo-pagamenti). Manca la barra "/" tra progetto e repository.',
+      separatorMany: 'Un tag contiene una sola barra "/" (es. PAY/repo-pagamenti).',
+      ownerEmpty: 'Inserisci il progetto prima della barra (es. PAY/repo-pagamenti).',
+      repoEmpty: 'Inserisci il repository dopo la barra (es. PAY/repo-pagamenti).',
+      owner: 'La chiave di progetto inizia con una lettera e usa solo lettere, numeri o "_" (es. PAY).',
+      repo: 'Il repository usa solo lettere, numeri, ".", "-" o "_" e inizia con una lettera o un numero (es. repo-pagamenti).',
+      duplicate: 'Già presente: {value}. Ogni risorsa si aggiunge una sola volta.',
+      modeSummary: 'Bitbucket Data Center / Server: progetto/repository. Il solo progetto non basta: servono entrambe le parti.',
+    },
+  },
+};
+function message(mode, key, values) {
+  const text = (mode && mode.messages && mode.messages[key]) || key;
+  return text.replace(/\{(\w+)\}/g, (match, name) => (values && values[name] != null ? String(values[name]) : match));
+}
+function validateResource(modeId, raw) {
+  const mode = MODES[modeId] || MODES.cloud;
+  const input = String(raw == null ? '' : raw).trim();
+  if (!input) return { ok: false, code: 'empty', message: message(mode, 'empty'), mode: modeId };
+  if (/\s/.test(input)) return { ok: false, code: 'spaces', message: message(mode, 'spaces'), mode: modeId };
+  if (input.includes('://')) return { ok: false, code: 'scheme', message: message(mode, 'scheme'), mode: modeId };
+  const parts = input.split('/');
+  if (parts.length === 1) return { ok: false, code: 'separator', message: message(mode, 'separator'), mode: modeId };
+  if (parts.length > 2) return { ok: false, code: 'separatorMany', message: message(mode, 'separatorMany'), mode: modeId };
+  const [left, right] = parts;
+  if (!left) return { ok: false, code: 'ownerEmpty', message: message(mode, 'ownerEmpty'), mode: modeId };
+  if (!right) return { ok: false, code: 'repoEmpty', message: message(mode, 'repoEmpty'), mode: modeId };
+  if (!mode.partPatterns[0].test(left)) return { ok: false, code: 'owner', message: message(mode, 'owner'), mode: modeId };
+  if (!mode.partPatterns[1].test(right)) return { ok: false, code: 'repo', message: message(mode, 'repo'), mode: modeId };
+  return { ok: true, code: 'ok', value: `${left}/${right}`, parts: [left, right], message: '', mode: modeId };
+}
+function normalizeResource(modeId, raw) { const r = validateResource(modeId, raw); return r.ok ? r.value : null; }
+function splitPastedText(raw) {
+  return String(raw == null ? '' : raw).split(/[\n,;]/).map((p) => p.trim()).filter(Boolean);
+}
+function collectErrors(modeId, value) {
+  const errors = [];
+  for (const entry of Array.isArray(value) ? value : []) {
+    const r = validateResource(modeId, entry);
+    if (!r.ok) errors.push({ value: entry, code: r.code, message: r.message });
+  }
+  return errors;
+}
+function buildSummary(modeId, value) {
+  const mode = MODES[modeId] || MODES.cloud;
+  const list = Array.isArray(value) ? value : [];
+  const errors = collectErrors(modeId, list);
+  const validCount = list.length - errors.length;
+  const parts = [`${list.length} ${list.length === 1 ? 'risorsa' : 'risorse'}`, `${validCount} valide`];
+  if (errors.length) parts.push(`${errors.length} non valide per ${mode.labelIt}`);
+  return { valid: errors.length === 0, count: list.length, validCount, invalidCount: errors.length, errors, text: parts.join(' · ') };
+}
+const api = { MODES, validateResource, normalizeResource, splitPastedText, collectErrors, buildSummary };
+self.TaliaChipEditorCore = api;
+})();
+</script>
+<script>
+/* === chip-editor.js (inlined dal file canonico) === */
+(function (root) {
+  const core = root.TaliaChipEditorCore;
+  if (!core) throw new Error('TaliaChipEditorCore non trovato');
+  const DEFAULT_STRINGS = {
+    label: 'Risorse consentite (tag)', modeLabel: 'Tipo di Bitbucket',
+    cloudLabel: 'Cloud', datacenterLabel: 'Data Center / Server',
+    placeholder: 'es. acme-mobile/app', add: 'Aggiungi', addAria: 'Aggiungi il tag scritto qui',
+    removeAria: 'Rimuovi {value}', hintMode: 'Formato',
+    hintTrailing: 'premi Invio per aggiungere; ogni tag è una riga del campo Risorse.',
+    summaryAria: 'Sommario risorse', copy: 'Copia elenco',
+    copied: 'Elenco copiato (una risorsa per riga).', invalid: 'non valido per {mode}',
+  };
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function createChipEditor(rootNode, options) {
+    if (!rootNode || !rootNode.appendChild) throw new Error('rootNode deve essere un elemento DOM');
+    const opts = options || {};
+    const strings = Object.assign({}, DEFAULT_STRINGS, opts.strings || {});
+    let mode = opts.mode === 'datacenter' ? 'datacenter' : 'cloud';
+    let value = Array.isArray(opts.value) ? opts.value.map(String) : [];
+    const onChange = typeof opts.onChange === 'function' ? opts.onChange : null;
+    const wrap = el('div', 'chip-editor');
+    wrap.dataset.mode = mode;
+    const head = el('div', 'chip-editor__head');
+    const label = el('span', 'chip-editor__label', strings.label);
+    label.id = `${opts.id || 'ce'}-label`;
+    head.appendChild(label);
+    const modeGroup = el('div', 'chip-editor__mode');
+    modeGroup.setAttribute('role', 'radiogroup');
+    modeGroup.setAttribute('aria-label', strings.modeLabel);
+    const modeOptions = [{ id: 'cloud', label: strings.cloudLabel }, { id: 'datacenter', label: strings.datacenterLabel }];
+    for (const option of modeOptions) {
+      const wrapped = el('label', 'chip-editor__mode-option');
+      const radio = el('input');
+      radio.type = 'radio'; radio.name = `${opts.id || 'ce'}-mode`; radio.value = option.id; radio.checked = mode === option.id;
+      const span = el('span', null, option.label);
+      wrapped.appendChild(radio); wrapped.appendChild(span);
+      radio.addEventListener('change', () => { if (!radio.checked) return; setMode(option.id); input.focus(); });
+      modeGroup.appendChild(wrapped);
+    }
+    head.appendChild(modeGroup);
+    wrap.appendChild(head);
+    const list = el('ul', 'chip-editor__list');
+    list.setAttribute('role', 'list'); list.setAttribute('aria-labelledby', label.id);
+    wrap.appendChild(list);
+    const row = el('div', 'chip-editor__row');
+    const input = el('input', 'chip-editor__input');
+    input.id = `${opts.id || 'ce'}-input`; input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false;
+    input.setAttribute('aria-describedby', `${input.id}-hint ${input.id}-error`);
+    const addButton = el('button', 'chip-editor__add', strings.add);
+    addButton.type = 'button'; addButton.setAttribute('aria-label', strings.addAria);
+    row.appendChild(input); row.appendChild(addButton);
+    wrap.appendChild(row);
+    const hint = el('p', 'chip-editor__hint'); hint.id = `${input.id}-hint`;
+    const error = el('p', 'chip-editor__error'); error.id = `${input.id}-error`; error.setAttribute('role', 'alert');
+    const summary = el('p', 'chip-editor__summary'); summary.setAttribute('role', 'status'); summary.setAttribute('aria-label', strings.summaryAria);
+    wrap.appendChild(hint); wrap.appendChild(error); wrap.appendChild(summary);
+    const copyButton = el('button', 'chip-editor__copy', strings.copy); copyButton.type = 'button';
+    wrap.appendChild(copyButton);
+    function exampleFor(m) { return (core.MODES[m] || core.MODES.cloud).exampleIt; }
+    function renderHint() {
+      const current = core.MODES[mode];
+      hint.textContent = `${strings.hintMode}: ${current.formatIt} (es. ${current.exampleIt}). ${strings.hintTrailing}`;
+      input.placeholder = strings.placeholder.replace('acme-mobile/app', exampleFor(mode));
+    }
+    function render() {
+      list.textContent = '';
+      const errorsByValue = new Map(core.collectErrors(mode, value).map((e) => [e.value, e]));
+      for (const entry of value) {
+        const item = el('li', 'chip-editor__chip'); item.setAttribute('role', 'listitem');
+        const text = el('span', 'chip-editor__chip-text', entry); item.appendChild(text);
+        const remove = el('button', 'chip-editor__chip-remove', '×'); remove.type = 'button';
+        remove.setAttribute('aria-label', strings.removeAria.replace('{value}', entry));
+        const invalid = errorsByValue.get(entry);
+        if (invalid) { item.classList.add('is-invalid'); item.title = invalid.message; remove.setAttribute('aria-label', `${remove.getAttribute('aria-label')} (${strings.invalid.replace('{mode}', core.MODES[mode].labelIt)})`); }
+        remove.addEventListener('click', () => { value = value.filter((item) => item !== entry); render(); input.focus(); emit(); });
+        item.appendChild(remove); list.appendChild(item);
+      }
+      updateStatus();
+    }
+    function updateStatus() {
+      const state = core.buildSummary(mode, value);
+      summary.textContent = opts.summaryPrefix ? `${opts.summaryPrefix} ${state.text}` : state.text;
+      wrap.dataset.valid = String(state.valid); wrap.dataset.count = String(state.count);
+      return state;
+    }
+    function emit() { updateStatus(); if (onChange) onChange({ mode, value: value.slice(), summary: core.buildSummary(mode, value) }); }
+    function showError(text) { error.textContent = text; error.classList.add('is-visible'); }
+    function clearError() { error.textContent = ''; error.classList.remove('is-visible'); }
+    function addFromInput() {
+      const raw = input.value;
+      if (!raw.trim()) { showError(core.MODES[mode].messages.empty); input.focus(); return; }
+      const result = core.validateResource(mode, raw);
+      if (!result.ok) { showError(result.message); input.focus(); input.select(); return; }
+      if (value.includes(result.value)) { showError(core.MODES[mode].messages.duplicate.replace('{value}', result.value)); input.focus(); input.select(); return; }
+      value.push(result.value); input.value = ''; clearError(); render(); emit(); input.focus();
+    }
+    function setMode(next) {
+      if (next === mode) return;
+      mode = next; wrap.dataset.mode = mode;
+      for (const radio of modeGroup.querySelectorAll('input[type="radio"]')) radio.checked = radio.value === mode;
+      const problems = core.collectErrors(mode, value);
+      renderHint(); render(); emit();
+      if (problems.length) showError(`${problems.length} ${problems.length === 1 ? 'tag non valido' : 'tag non validi'} per ${core.MODES[mode].labelIt}: ${problems.map((p) => p.value).join(', ')}.`);
+      else clearError();
+    }
+    function handleKeydown(event) {
+      if (event.key === 'Enter') { event.preventDefault(); addFromInput(); return; }
+      if (event.key === ',' || event.key === ';') { event.preventDefault(); addFromInput(); return; }
+      if (event.key === 'Backspace' && !input.value && value.length) { event.preventDefault(); value = value.slice(0, -1); render(); emit(); }
+    }
+    input.addEventListener('keydown', handleKeydown);
+    input.addEventListener('paste', (event) => {
+      const text = event.clipboardData ? event.clipboardData.getData('text') : '';
+      if (!text) return;
+      event.preventDefault();
+      const tokens = core.splitPastedText(text);
+      let added = 0;
+      for (const token of tokens) {
+        const result = core.validateResource(mode, token);
+        if (result.ok && !value.includes(result.value)) { value.push(result.value); added += 1; }
+      }
+      input.value = '';
+      if (added) { clearError(); render(); emit(); } else { showError('Nessun tag valido nel testo incollato: usa una risorsa per riga o separata da virgola.'); }
+    });
+    addButton.addEventListener('click', addFromInput);
+    copyButton.addEventListener('click', () => {
+      const text = value.join('\n');
+      const done = () => { const previous = copyButton.textContent; copyButton.textContent = strings.copied; setTimeout(() => { copyButton.textContent = previous; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      else fallbackCopy(text, done);
+    });
+    function fallbackCopy(text, done) {
+      try {
+        const area = document.createElement('textarea'); area.value = text; area.setAttribute('readonly', '');
+        area.style.position = 'fixed'; area.style.opacity = '0'; document.body.appendChild(area); area.select();
+        const ok = document.execCommand('copy'); document.body.removeChild(area);
+        if (ok) { done(); return; }
+      } catch (_) {}
+      showError('Copia non disponibile in questa anteprima: seleziona e copia il sommario.');
+    }
+    renderHint(); render();
+    if (rootNode) rootNode.appendChild(wrap);
+    return { getValue: () => value.slice(), setValue(next) { value = Array.isArray(next) ? next.map(String) : []; render(); emit(); }, validate: () => core.buildSummary(mode, value), setMode, getMode: () => mode, root: wrap };
+  }
+  root.TaliaChipEditorRoot = { createChipEditor };
+})(self);
+</script>
+<script>
+/* === resources-chip-field-host.js (inlined dal file canonico) === */
+(function (root) {
+  const core = root.TaliaChipEditorCore;
+  const editorFactory = root.TaliaChipEditorRoot;
+  function serialize(tags) { return (Array.isArray(tags) ? tags : []).filter((t) => typeof t === 'string' && t.trim()).join('\n'); }
+  function parseSaved(text, modeId) {
+    const mode = modeId === 'datacenter' ? 'datacenter' : 'cloud';
+    const lines = String(text == null ? '' : text).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const invalid = []; const tags = [];
+    for (const line of lines) {
+      tags.push(line);
+      const r = core.validateResource(mode, line);
+      if (!r.ok) invalid.push({ value: line, code: r.code, message: r.message });
+    }
+    return { tags, invalid, validCount: tags.length - invalid.length, invalidCount: invalid.length };
+  }
+  function isSyntaxValid(modeId, raw) { return core.validateResource(modeId === 'datacenter' ? 'datacenter' : 'cloud', raw).ok; }
+  function mount(target, options) {
+    if (!target || !target.appendChild) throw new Error('target deve essere un elemento DOM');
+    const opts = options || {};
+    const initial = Array.isArray(opts.value) ? opts.value.map(String) : parseSaved(opts.value || '', opts.mode).tags;
+    const onHostChange = typeof opts.onChange === 'function' ? opts.onChange : null;
+    const editor = editorFactory.createChipEditor(target, {
+      id: opts.id || 'bb-resources',
+      mode: opts.mode === 'datacenter' ? 'datacenter' : 'cloud',
+      value: initial,
+      onChange: (state) => { if (onHostChange) onHostChange({ text: serialize(state.value), tags: state.value.slice(), valid: state.summary.valid }); },
+    });
+    return Object.assign(editor, { getText: () => serialize(editor.getValue()), setFromText: (text) => editor.setValue(parseSaved(text || '', editor.getMode()).tags) });
+  }
+  root.TaliaChipFieldHost = { serialize, parseSaved, isSyntaxValid, mount };
+})(self);
+</script>
+<script>
+(function () {
+  const host = document.getElementById('resources-host');
+  const persisted = document.getElementById('persisted');
+  const saved = document.getElementById('saved-text');
+  const loadBtn = document.getElementById('load-saved');
+  const field = TaliaChipFieldHost.mount(host, {
+    id: 'bb-int', mode: 'cloud', value: 'acme-mobile/app\nacme-mobile/api',
+    onChange: (state) => { persisted.textContent = state.text || '(vuoto)'; },
+  });
+  persisted.textContent = field.getText() || '(vuoto)';
+  loadBtn.addEventListener('click', () => { field.setFromText(saved.value); persisted.textContent = field.getText() || '(vuoto)'; });
+})();
+</script>
+</body>
+</html>

@@ -17,10 +17,33 @@ const MAX_V2_TOTAL_BYTES = 8 * 1024 * 1024;
 const RESERVED_FILE = '_install.json';
 
 // Validazione dei connettori indipendenti, allineata al contratto gia pubblicato su main.
+// Campi di aiuto accettati dall'host (IndependentConnectorHelpField): le spiegazioni
+// localizzate dei campi del modulo arrivano dallo Store senza rilasciare l'app.
+const INDEPENDENT_CONNECTOR_HELP_FIELDS = [
+  'instance_url', 'deployment', 'auth', 'username', 'token', 'resources', 'writes',
+];
+function validFieldHelp(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  for (const [field, texts] of Object.entries(value)) {
+    if (!INDEPENDENT_CONNECTOR_HELP_FIELDS.includes(field)) return false;
+    if (!texts || typeof texts !== 'object' || Array.isArray(texts)) return false;
+    const entries = Object.entries(texts);
+    if (!entries.length || entries.length > 24) return false;
+    for (const [lang, text] of entries) {
+      if (!/^[a-z]{2}(?:-[a-z0-9]{2,3})?$/.test(lang) || typeof text !== 'string' || !text.trim()
+          || text.length > 600 || /[\u0000-\u001f\u007f]/.test(text)) return false;
+    }
+  }
+  return true;
+}
 function validIndependentConnector(manifest, id) {
   const hasKeys = (value, keys) => value && typeof value === 'object' && !Array.isArray(value)
     && Object.keys(value).sort().join(',') === keys;
-  if (!hasKeys(manifest, 'auth,id,operations,schemaVersion,scope') || manifest.schemaVersion !== 1
+  const hasHelp = manifest && typeof manifest === 'object' && Object.hasOwn(manifest, 'field_help');
+  if ((!hasHelp && !hasKeys(manifest, 'auth,id,operations,schemaVersion,scope'))
+      || (hasHelp && !hasKeys(manifest, 'auth,field_help,id,operations,schemaVersion,scope'))
+      || (hasHelp && !validFieldHelp(manifest.field_help))
+      || manifest.schemaVersion !== 1
       || manifest.id !== id || !/^[a-z][a-z0-9-]{0,48}\/[a-z][a-z0-9-]{0,48}$/.test(id)
       || !['bearer', 'basic', 'user_choice'].includes(manifest.auth) || !['space', 'project', 'repository'].includes(manifest.scope)
       || !Array.isArray(manifest.operations) || manifest.operations.length < 1 || manifest.operations.length > 64) return false;
