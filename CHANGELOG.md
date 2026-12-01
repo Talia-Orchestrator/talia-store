@@ -3,19 +3,21 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
-## 0.17.1-main.47.1+7b0d9ae1098c
-
-### Novità
-- Gli agenti possono salvare e aggiornare le proprie app attraverso il flusso di revisione esistente.
-- Dopo un blocco di esecuzione, le scelte possono essere richieste tramite modulo.
+## 0.17.2-main.48.1+9ad6bdc8089b
 
 ### Correzioni
-- **Store su Windows** — corretta la sincronizzazione dei file temporanei durante l'installazione di agenti e skill; la soluzione al caso EPERM segnalato richiede ancora una prova sul PC interessato.
-- **Browser interno** — il consenso esplicito per certificati non validi indica l'errore rilevato e resta legato alla sessione e all'impronta del certificato.
+- **Store su Windows** — corretto un secondo punto di sincronizzazione del registro installazioni che poteva causare EPERM durante l'installazione di agenti e skill. La pipeline verifica installazioni reali su un runner Windows.
 
 ### Note
-- Il salvataggio delle app nella sezione App richiede ancora una verifica completa attraverso l'interfaccia.
-- L'installazione Store su Windows richiede una prova reale sulla versione distribuita.
+- La soluzione al caso segnalato richiede ancora una prova sul PC interessato.
+
+## 0.17.2 — Installazione Store su Windows
+
+### Correzioni
+- **Store su Windows** — corretto un secondo punto di sincronizzazione del registro installazioni che poteva causare EPERM durante l'installazione di agenti e skill. La pipeline verifica installazioni reali su un runner Windows.
+
+### Note
+- La soluzione al caso segnalato richiede ancora una prova sul PC interessato.
 
 ## 0.17.1 — Store, app e browser
 
