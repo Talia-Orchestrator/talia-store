@@ -3,6 +3,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { includeConnectorPackage } = require('./connector-selection.cjs');
 const { spawnSync } = require('node:child_process');
 const { validateRetainedArtifacts } = require('./retained-artifacts.cjs');
 const storeRoot = path.resolve(__dirname, '..');
@@ -13,7 +14,7 @@ const featuredAgents = [
   'ecommerce-researcher',
 ];
 function packageDirs(category, names) {
-  const root = path.join(storeRoot, category);
+  const root = path.join(storeRoot, 'packages', category);
   const selected = names || fs.readdirSync(root).filter((name) => fs.statSync(path.join(root, name)).isDirectory());
   return selected.map((name) => {
     const dir = path.join(root, name);
@@ -24,7 +25,7 @@ function packageDirs(category, names) {
 const packages = [
   ...packageDirs('agents', featuredAgents),
   ...packageDirs('skills'),
-  ...packageDirs('connectors'),
+  ...packageDirs('connectors').filter(includeConnectorPackage),
   ...packageDirs('apps'),
   ...packageDirs('library'),
 ];
