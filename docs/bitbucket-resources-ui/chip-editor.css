@@ -1,0 +1,203 @@
+/* Chip editor delle risorse Bitbucket — coerente con il tema del progetto:
+   fondo caldo, arancio #d79b31 di focus, bordi morbidi, testo scuro. */
+
+:root {
+  --ce-bg: #fffefa;
+  --ce-border: #e4e1d8;
+  --ce-border-soft: #dcd8ce;
+  --ce-input-border: #dedcd3;
+  --ce-focus: #d79b31;
+  --ce-text: #292b2d;
+  --ce-text-muted: #5f625b;
+  --ce-text-soft: #6b6e67;
+  --ce-chip-bg: #f4f2ec;
+  --ce-chip-hover: #eae7de;
+  --ce-mode-bg: #fff0cd;
+  --ce-mode-text: #7a4e10;
+  --ce-danger: #b3261e;
+  --ce-danger-bg: #fdecea;
+  --ce-dark: #292b2d;
+  --ce-dark-hover: #44474a;
+}
+
+.chip-editor {
+  max-width: 620px;
+  font: 13px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ce-text);
+  background: var(--ce-bg);
+  border: 1px solid var(--ce-border);
+  border-radius: 14px;
+  padding: 18px 20px 16px;
+}
+
+.chip-editor__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.chip-editor__label {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ce-text-muted);
+}
+
+.chip-editor__mode {
+  display: inline-flex;
+  border: 1px solid var(--ce-border-soft);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chip-editor__mode-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: var(--ce-text-muted);
+  cursor: pointer;
+}
+
+.chip-editor__mode-option:has(input:checked) {
+  background: var(--ce-mode-bg);
+  color: var(--ce-mode-text);
+  font-weight: 700;
+}
+
+.chip-editor__mode-option input {
+  accent-color: var(--ce-focus);
+}
+
+.chip-editor__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  min-height: 30px;
+}
+
+.chip-editor__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ce-chip-bg);
+  border: 1px solid var(--ce-border-soft);
+  border-radius: 20px;
+  padding: 4px 6px 4px 12px;
+  font-size: 12px;
+  color: var(--ce-text);
+  max-width: 100%;
+}
+
+.chip-editor__chip-text {
+  overflow-wrap: anywhere;
+}
+
+.chip-editor__chip.is-invalid {
+  border-color: var(--ce-danger);
+  background: var(--ce-danger-bg);
+}
+
+.chip-editor__chip-remove {
+  border: 0;
+  background: none;
+  color: var(--ce-text-soft);
+  font-size: 15px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.chip-editor__chip-remove:hover {
+  background: var(--ce-chip-hover);
+  color: var(--ce-text);
+}
+
+.chip-editor__remove-all,
+.chip-editor__add {
+  border: 1px solid var(--ce-dark);
+  background: var(--ce-dark);
+  color: #fff;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.chip-editor__add:hover {
+  background: var(--ce-dark-hover);
+}
+
+.chip-editor__row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip-editor__input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--ce-input-border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 12px;
+  color: var(--ce-text);
+  background: var(--ce-bg);
+}
+
+.chip-editor__hint {
+  font-size: 11px;
+  color: var(--ce-text-muted);
+  margin: 10px 0 0;
+}
+
+.chip-editor__error {
+  display: none;
+  font-size: 12px;
+  color: var(--ce-danger);
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+
+.chip-editor__error.is-visible {
+  display: block;
+}
+
+.chip-editor__summary {
+  font-size: 11px;
+  color: var(--ce-text-soft);
+  margin: 10px 0 0;
+}
+
+.chip-editor__copy {
+  margin-top: 12px;
+  background: none;
+  border: 1px solid var(--ce-border-soft);
+  color: var(--ce-text-muted);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.chip-editor__copy:hover {
+  background: var(--ce-chip-hover);
+  color: var(--ce-text);
+}
+
+.chip-editor :focus-visible {
+  outline: 3px solid var(--ce-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .chip-editor { padding: 14px; }
+  .chip-editor__mode { width: 100%; }
+  .chip-editor__mode-option { flex: 1; justify-content: center; }
+}

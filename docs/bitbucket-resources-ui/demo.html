@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo — Editor a tag per le risorse Bitbucket</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px 80px;
+    font: 14px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ce-text);
+    background: #f6f5f1;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font: 30px/1.2 Georgia, serif; margin: 8px 0; color: var(--ce-text); }
+  .intro { color: var(--ce-text-muted); font-size: 13px; max-width: 640px; }
+  .demo-card {
+    background: var(--ce-bg);
+    border: 1px solid var(--ce-border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+  .out {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--ce-text-muted);
+  }
+  .out pre {
+    background: var(--ce-chip-bg);
+    border: 1px solid var(--ce-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    overflow: auto;
+    font-size: 11px;
+    white-space: pre-wrap;
+  }
+  .limite {
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--ce-mode-text);
+    background: var(--ce-mode-bg);
+    border: 1px solid var(--ce-focus);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+</style>
+<link rel="stylesheet" href="chip-editor.css">
+</head>
+<body>
+<main>
+  <h1>Risorse Bitbucket come tag</h1>
+  <p class="intro">
+    Anteprima del componente per il campo «Resources» dei connettori Bitbucket
+    Cloud e Data Center. Ogni voce diventa un tag con aggiunta/rimozione
+    immediata e messaggio d'errore spiegato. Demo statica: qui sotto nessun
+    valore viene inviato o salvato; in-app l'host rimane l'unica fonte della
+    allowlist delle risorse.
+  </p>
+
+  <div class="demo-card" id="editor-host"></div>
+
+  <div class="out">
+    <strong>Valore corrente</strong> (una riga = una risorsa):
+    <pre id="output">(vuoto)</pre>
+  </div>
+
+  <p class="limite">
+    Questa è una demo ispezionabile, non il runtime dell'host: la verifica
+    finale «risorsa consentita» appartiene all'host (errore «risorsa non valida
+    o non tra quelle consentite») e qui non viene simulata.
+  </p>
+</main>
+
+<script src="chip-editor-core.js"></script>
+<script src="chip-editor.js"></script>
+<script>
+  (function () {
+    const host = document.getElementById('editor-host');
+    const out = document.getElementById('output');
+    const editor = TaliaChipEditorRoot.createChipEditor(host, {
+      id: 'bb',
+      mode: 'cloud',
+      value: ['acme-mobile/app', 'acme-mobile/api'],
+      onChange: (state) => {
+        out.textContent = state.value.join('\n') || '(vuoto)';
+      },
+    });
+    // aggiorna l'output all'avvio
+    const state = editor.validate();
+    out.textContent = editor.getValue().join('\n') || '(vuoto)';
+  })();
+</script>
+</body>
+</html>

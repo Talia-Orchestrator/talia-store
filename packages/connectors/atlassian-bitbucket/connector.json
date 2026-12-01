@@ -30,6 +30,24 @@
         "method": "GET",
         "route": "/2.0/repositories/{scope}/pullrequests/{item}"
       }
-    ]
+    ],
+    "field_help": {
+      "instance_url": {
+        "it": "Base HTTPS di Bitbucket Cloud: https://api.bitbucket.org (nessuna credenziale nell'indirizzo).",
+        "en": "Bitbucket Cloud HTTPS base: https://api.bitbucket.org (no credentials in the address)."
+      },
+      "resources": {
+        "it": "Formato Cloud: proprietario/repository (es. acme-mobile/app), una voce per riga — ogni riga è un tag. Il proprietario è il workspace Bitbucket Cloud; ogni voce deve corrispondere a una risorsa consentita, altrimenti compare «risorsa non valida o non tra quelle consentite».",
+        "en": "Cloud format: owner/repository (e.g. acme-mobile/app), one entry per line — each line is a tag. The owner is the Bitbucket Cloud workspace; every entry must match an allowed resource, otherwise \u201cinvalid resource or not among the allowed ones\u201d appears."
+      },
+      "token": {
+        "it": "App password / PAT Bitbucket con accesso in lettura ai repository selezionati.",
+        "en": "Bitbucket app password / PAT with read access to the selected repositories."
+      },
+      "writes": {
+        "it": "Inutile per la sola lettura; abilitalo solo se vuoi i commenti alle pull request previa conferma.",
+        "en": "Not needed for read-only; enable only if you want pull request comments behind confirmation."
+      }
+    }
   }
 }

@@ -83,6 +83,36 @@ test('packer validates scoped independent connector manifests', () => {
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
 });
 
+test('packer accepts host-supported field_help guidance and guards it strictly', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'talia-connector-help-'));
+  try {
+    const metadata = { id: 'talia-connectors/fixture', kind: 'connector', version: '1.0.0',
+      name: 'Fixture', description: 'HTTPS scoped connector', publisher: 'talia-connectors', license: 'MIT' };
+    fs.writeFileSync(path.join(directory, 'talia-extension.json'), JSON.stringify(metadata));
+    for (const file of ['LICENSE', 'NOTICE', 'README.md']) fs.writeFileSync(path.join(directory, file), 'Fixture');
+    const base = { schemaVersion: 1, id: metadata.id, auth: 'user_choice', scope: 'repository',
+      operations: [{ id: 'list', method: 'GET', route: '/2.0/repositories/{owner}/{repository}/pullrequests' }] };
+    const file = path.join(directory, 'connector.json');
+    const packer = require('../tools/talia-catalog-pack.cjs');
+    const pack = definition => {
+      fs.writeFileSync(file, JSON.stringify({ schemaVersion: 1, independent_connector: definition }));
+      return packer.buildCatalogV3([directory]);
+    };
+    const withHelp = { ...base,
+      field_help: { resources: { it: 'Usa proprietario/repository (es. PROGETTO/repo)', en: 'Use owner/repository (e.g. PROJECT/repo)' } } };
+    const result = pack(withHelp);
+    const out = JSON.parse(JSON.parse(result.artifacts[0].bytes).packages[0].files['connector.json']).independent_connector;
+    assert.deepEqual(out.field_help, withHelp.field_help);
+    assert.equal(out.operations.length, base.operations.length);
+    // i campi di aiuto difettosi devono essere rifiutati chiudendo il pacchetto.
+    for (const candidate of [
+      { ...withHelp, field_help: { resources: { XX: 'lang non valido' } } },
+      { ...withHelp, field_help: { bogus: { it: 'field non ammesso' } } },
+      { ...withHelp, field_help: { resources: { it: '' } } },
+    ]) assert.throws(() => pack(candidate), /invalid independent connector manifest/);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
 test('public store includes only the approved categories and canonical agent set', () => {
   assert.deepEqual([catalog.format, catalog.version], ['talia-extension-catalog', 3]);
   const counts = Object.fromEntries(['agent', 'skill', 'connector', 'app', 'library'].map((kind) => [kind, catalog.packages.filter((pkg) => pkg.kind === kind).length]));
@@ -246,4 +276,38 @@ test('SolidCraft is distributed as a portable template, not a configured local i
   assert.equal(connector.template.transport_kind, 'stdio');
   assert.equal(connector.template.documentation_url, 'https://docs.solidcraft.io/guide/mcp.html');
   assert.deepEqual(Object.keys(connector).sort(), ['schemaVersion', 'template']);
+});
+
+test('Bitbucket resources guidance ships as tags and a strict local format gate', () => {
+  const packer = require('../tools/talia-catalog-pack.cjs');
+  const chipCore = require('../docs/bitbucket-resources-ui/chip-editor-core.js');
+  // 1) entrambi i pacchetti Bitbucket passano il packer (round-trip) e guidano il campo resources.
+  for (const slug of ['atlassian-bitbucket', 'atlassian-bitbucket-datacenter']) {
+    const directory = path.join(root, 'packages/connectors', slug);
+    const result = packer.buildCatalogV3([directory]);
+    assert.equal(result.artifacts.length, 1);
+    const payload = JSON.parse(result.catalogBytes);
+    assert.equal(payload.packages[0].id, `talia-connectors/${slug}`);
+    const artifact = JSON.parse(result.artifacts[0].bytes.toString('utf8')).packages[0];
+    const definition = JSON.parse(artifact.files['connector.json']).independent_connector;
+    assert.ok(definition.field_help.resources.it.includes('per riga'), slug);
+  }
+  // 2) le guide parlano del formato esatto: Cloud proprietario/repository, DC progetto/repository.
+  const cloudHelp = JSON.parse(fs.readFileSync(path.join(root, 'packages/connectors/atlassian-bitbucket/connector.json'), 'utf8')).independent_connector.field_help.resources;
+  const dcHelp = JSON.parse(fs.readFileSync(path.join(root, 'packages/connectors/atlassian-bitbucket-datacenter/connector.json'), 'utf8')).independent_connector.field_help.resources;
+  assert.match(cloudHelp.it, /proprietario\/repository/);
+  assert.match(dcHelp.it, /progetto\/repository/);
+  // 3) il gate sintattico dei tag (chip) è fail-closed: mai più permissivo del formato.
+  for (const valid of ['acme-mobile/app', 'a/b', 'acme/app.v2', 'PROGETTO/repo']) {
+    assert.equal(chipCore.validateResource('cloud', valid).ok, true, valid);
+  }
+  for (const invalid of ['progetto', 'acme mobile/app', 'https://api.bitbucket.org/2.0/repositories/x/y', 'a/b/c', '/b', 'a/']) {
+    assert.equal(chipCore.validateResource('cloud', invalid).ok, false, invalid);
+  }
+  assert.equal(chipCore.validateResource('datacenter', 'PAY/repo-pagamenti').ok, true);
+  assert.equal(chipCore.validateResource('datacenter', 'PAY').ok, false, 'la sola chiave progetto non è una risorsa');
+  assert.deepEqual(chipCore.splitPastedText('a/b\nc/d,e;f/g'), ['a/b', 'c/d', 'e', 'f/g']);
+  const summary = chipCore.buildSummary('cloud', ['a/b', 'x y']);
+  assert.equal(summary.valid, false);
+  assert.equal(summary.invalidCount, 1);
 });

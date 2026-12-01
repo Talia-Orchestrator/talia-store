@@ -29,6 +29,24 @@
         "method": "GET",
         "route": "/rest/api/1.0/projects/{owner}/repos/{repository}/pull-requests/{item}"
       }
-    ]
+    ],
+    "field_help": {
+      "instance_url": {
+        "it": "Base HTTPS della tua istanza Bitbucket Data Center / Server (es. https://bitbucket.azienda.it), senza credenziali nell'indirizzo.",
+        "en": "HTTPS base of your Bitbucket Data Center / Server instance (e.g. https://bitbucket.acme.com), no credentials in the address."
+      },
+      "resources": {
+        "it": "Formato Data Center / Server: progetto/repository (es. PAY/repo-pagamenti), una voce per riga — ogni riga è un tag. Progetto e repository vanno insieme: la sola chiave di progetto non è una risorsa valida. Ogni voce deve corrispondere a una risorsa consentita, altrimenti compare «risorsa non valida o non tra quelle consentite».",
+        "en": "Data Center / Server format: project/repository (e.g. PAY/repo-pagamenti), one entry per line — each line is a tag. Project and repository go together: the project key alone is not a valid resource. Every entry must match an allowed resource, otherwise \u201cinvalid resource or not among the allowed ones\u201d appears."
+      },
+      "token": {
+        "it": "PAT Bitbucket Data Center / Server con accesso in lettura ai repository selezionati (senza email).",
+        "en": "Bitbucket Data Center / Server PAT with read access to the selected repositories (no email)."
+      },
+      "writes": {
+        "it": "Inutile per la sola lettura; abilitalo solo se vuoi i commenti alle pull request previa conferma.",
+        "en": "Not needed for read-only; enable only if you want pull request comments behind confirmation."
+      }
+    }
   }
 }
