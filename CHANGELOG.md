@@ -3,30 +3,33 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
-## 0.17.0-main.43.1+fb8cb811e659
+## 0.17.1-main.47.1+7b0d9ae1098c
 
 ### Novità
-- **Worktree Git** — nuova scheda Git del pannello chat con aree Worktree e Rami, dashboard di divergenza e diff fra worktree e rami, creazione di un worktree su richiesta e associazione di un checkout Git alla chat come cartella di lavoro.
-- **Cartelle autorizzate** — concedi a una cartella l'accesso in sola lettura o in lettura e scrittura, per un progetto, per una chat o per tutte le chat.
-- **Consenso nell'app** — la richiesta di accesso a una cartella arriva in una finestra interna di Talia con percorso, motivo, livello e ambito, al posto del dialogo di sistema.
-- **Cartelle nella barra laterale** — pannello «Cartelle» unificato con i soli tre ambiti, senza voci duplicate.
-- **Percorsi di progetto** — i file delle chat di progetto restano nella cartella del progetto, non in quella personale.
-- **Provider e Pensiero** — Gemini con login Google o abbonamento Antigravity, classificazione del ragionamento su OpenRouter e capacità Pensiero allineata sui modelli con cataloghi aggiornati.
-- **Partecipanti e Team** — salva il team o salva con nome, editor dedicato e preset versionati.
-- **Comando evoluto (opzionale)** — prompt progressivo del Commander con budget di round, condensazione della cronologia e stime di contesto per turno.
-- **Moduli e input** — slider singolo o a intervallo e input nativi condivisi tra chat e agenti.
-- **Canale Alfa** — prerelease private, profilo macOS dedicato, pacchetto Debian e avvio con marchio Talia-Alfa.
-- **Scorciatoie da menu** — assegna `#`, `@` e `/` e ripristini i valori iniziali dalle Impostazioni.
+- Gli agenti possono salvare e aggiornare le proprie app attraverso il flusso di revisione esistente.
+- Dopo un blocco di esecuzione, le scelte possono essere richieste tramite modulo.
 
 ### Correzioni
-- **Chat di gruppo** — un agente può entrare in una chat occupata e il messaggio si accoda, senza perdere l'invio.
-- **Interfaccia** — la barra laterale non scorre né lampeggia al cambio di modello o alla rimozione di un agente.
-- **Store e connettori** — i pacchetti incompatibili col tuo Talia sono bloccati con invito ad aggiornare l'app; nei moduli dei connettori compaiono caselle, campi a scelta multipla e URL precompilati.
-- **Focus** — riquadri come il task browser o il catalogo modelli non sottraggono più la tastiera alla chat.
+- **Store su Windows** — corretta la sincronizzazione dei file temporanei durante l'installazione di agenti e skill; la soluzione al caso EPERM segnalato richiede ancora una prova sul PC interessato.
+- **Browser interno** — il consenso esplicito per certificati non validi indica l'errore rilevato e resta legato alla sessione e all'impronta del certificato.
 
 ### Note
-- Versione candidata Alfa: distribuita come prerelease privata e soggetta a verifica su macOS, Windows e Linux prima di considerarla stabile.
-- Il selettore worktree nel frontend non è ancora verificato a schermo; verifica runtime di inventario, deduplicazione e chat associate da completare.
+- Il salvataggio delle app nella sezione App richiede ancora una verifica completa attraverso l'interfaccia.
+- L'installazione Store su Windows richiede una prova reale sulla versione distribuita.
+
+## 0.17.1 — Store, app e browser
+
+### Novità
+- Gli agenti possono salvare e aggiornare le proprie app attraverso il flusso di revisione esistente.
+- Dopo un blocco di esecuzione, le scelte possono essere richieste tramite modulo.
+
+### Correzioni
+- **Store su Windows** — corretta la sincronizzazione dei file temporanei durante l'installazione di agenti e skill; la soluzione al caso EPERM segnalato richiede ancora una prova sul PC interessato.
+- **Browser interno** — il consenso esplicito per certificati non validi indica l'errore rilevato e resta legato alla sessione e all'impronta del certificato.
+
+### Note
+- Il salvataggio delle app nella sezione App richiede ancora una verifica completa attraverso l'interfaccia.
+- L'installazione Store su Windows richiede una prova reale sulla versione distribuita.
 
 ## 0.17.0 — Lavoro su Git, cartelle consapevoli e canale Alfa
 
