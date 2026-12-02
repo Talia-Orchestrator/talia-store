@@ -38,7 +38,7 @@
       },
       "resources": {
         "it": "Formato Cloud: proprietario/repository (es. acme-mobile/app), una voce per riga — ogni riga è un tag. Il proprietario è il workspace Bitbucket Cloud; ogni voce deve corrispondere a una risorsa consentita, altrimenti compare «risorsa non valida o non tra quelle consentite».",
-        "en": "Cloud format: owner/repository (e.g. acme-mobile/app), one entry per line — each line is a tag. The owner is the Bitbucket Cloud workspace; every entry must match an allowed resource, otherwise \u201cinvalid resource or not among the allowed ones\u201d appears."
+        "en": "Cloud format: owner/repository (e.g. acme-mobile/app), one entry per line — each line is a tag. The owner is the Bitbucket Cloud workspace; every entry must match an allowed resource, otherwise “invalid resource or not among the allowed ones” appears."
       },
       "token": {
         "it": "App password / PAT Bitbucket con accesso in lettura ai repository selezionati.",
@@ -48,6 +48,23 @@
         "it": "Inutile per la sola lettura; abilitalo solo se vuoi i commenti alle pull request previa conferma.",
         "en": "Not needed for read-only; enable only if you want pull request comments behind confirmation."
       }
+    },
+    "discovery": {
+      "steps": [
+        {
+          "route": "/2.0/repositories",
+          "listPath": [
+            "values"
+          ],
+          "resourcePath": [
+            "full_name"
+          ],
+          "pagination": "cloud",
+          "query": {
+            "role": "member"
+          }
+        }
+      ]
     }
   }
 }

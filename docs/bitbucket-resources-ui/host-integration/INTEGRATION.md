@@ -1,6 +1,9 @@
 # Integrazione nel modulo Connettori — campo Risorse a tag/chip
 
-Stato: worktree `fix/bitbucket-dedupe-corporate` (store). Nessun commit/push.
+Stato: worktree `fix/bitbucket-dedupe-corporate` (store, history). **Stato aggiornato
+(dic. 2026)**: il wrapper è integrato nel modulo host reale e la **release host
+0.18.0** è pubblicata con discovery + selettore per-repo; i pacchetti Store con il
+contratto `discovery` sono in `feature/bitbucket_discovery_store_20261202`.
 Complementa `../README.md` e `../bitbucket-connector-dedupe.md`: qui si integra
 l'editor a tag **come campo del modulo Connettori**, non come demo separata.
 

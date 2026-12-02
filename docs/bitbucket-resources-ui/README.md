@@ -1,6 +1,11 @@
 # Risorse Bitbucket come tag — componente e demo
 
-Stato: worktree `fix/bitbucket-dedupe-corporate` (store). Nessun commit/push.
+Stato: worktree `fix/bitbucket-dedupe-corporate` (store, history). **Stato aggiornato
+(dic. 2026)**: il componente è montato nel modulo host reale e la **release host
+0.18.0** (tag `v0.18.0-main.49.1`, build `46298caa`) è pubblicata con discovery e
+permessi per-repo; i pacchetti Store Cloud 1.4.0 / DC 1.3.0 con `discovery` e
+permessi per-repo sono in `feature/bitbucket_discovery_store_20261202`, con gate
+aperto a 0.18.0 (`minHostVersion >= 0.18.0`) in attesa di build+firma catalogo.
 Questa nota accompagna [bitbucket-connector-dedupe.md](../bitbucket-connector-dedupe.md)
 e risponde alla richiesta: «hai migliorato la UI/UX? gli oggetti dovrebbero essere tag».
 
