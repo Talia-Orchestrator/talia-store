@@ -2,7 +2,7 @@
 
 Connector for Bitbucket Data Center e Server (istanza aziendale), limitato ai
 repository selezionati. Supporta letture e, dietro conferma esplicita, commenti
-alle pull request.
+alle pull request con **permessi per repository**.
 
 ## Risorse (campo «Resources»)
 
@@ -16,6 +16,25 @@ Il campo liste di risorse accetta la forma **progetto/repository** (es.
 
 Per Bitbucket Cloud usare il connettore `atlassian-bitbucket` (indirizzo
 `https://api.bitbucket.org` e `proprietario/repository`).
+
+## Discovery dei repository (1.3.0)
+
+Con un token valido il connettore **scopre i repository accessibili** in due
+passi: `GET /rest/api/latest/projects` (progetti visibili) quindi
+`GET /rest/api/latest/projects/{key}/repos` (repository del progetto;
+paginazione Data Center `nextPageStart`, limitata e delimitata dal runtime).
+Le voci sono `progetto/repository` e possono essere aggiunte al campo Risorse
+dal selettore. Se la discovery non è disponibile (host precedente al contratto
+`discovery`), il campo resta un elenco di righe da compilare a mano.
+
+## Permessi per repository
+
+- **Default = Lettura** per ogni repository aggiunto.
+- **Lettura e scrittura** (commenti alle pull request, sempre con conferma) è
+  una scelta **esplicita per repository**, mai globale.
+- Gli host precedenti al contratto per-repo vedono il connettore in **sola
+  lettura** (fail-closed: nessuna elevazione implicita delle configurazioni
+  esistenti).
 
 ## Configurazione
 

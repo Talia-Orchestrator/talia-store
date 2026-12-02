@@ -39,14 +39,18 @@ function validFieldHelp(value) {
 function validIndependentConnector(manifest, id) {
   const hasKeys = (value, keys) => value && typeof value === 'object' && !Array.isArray(value)
     && Object.keys(value).sort().join(',') === keys;
-  const hasHelp = manifest && typeof manifest === 'object' && Object.hasOwn(manifest, 'field_help');
-  if ((!hasHelp && !hasKeys(manifest, 'auth,id,operations,schemaVersion,scope'))
-      || (hasHelp && !hasKeys(manifest, 'auth,field_help,id,operations,schemaVersion,scope'))
+  if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) return false;
+  const hasHelp = Object.hasOwn(manifest, 'field_help');
+  const hasDiscovery = Object.hasOwn(manifest, 'discovery');
+  const expectedKeys = ['auth', 'id', 'operations', 'schemaVersion', 'scope']
+    .concat(hasHelp ? ['field_help'] : [], hasDiscovery ? ['discovery'] : []).sort().join(',');
+  if (!hasKeys(manifest, expectedKeys)
       || (hasHelp && !validFieldHelp(manifest.field_help))
       || manifest.schemaVersion !== 1
       || manifest.id !== id || !/^[a-z][a-z0-9-]{0,48}\/[a-z][a-z0-9-]{0,48}$/.test(id)
       || !['bearer', 'basic', 'user_choice'].includes(manifest.auth) || !['space', 'project', 'repository'].includes(manifest.scope)
       || !Array.isArray(manifest.operations) || manifest.operations.length < 1 || manifest.operations.length > 64) return false;
+  if (hasDiscovery && (manifest.scope !== 'repository' || !validDiscovery(manifest.discovery))) return false;
   const ids = new Set();
   for (const operation of manifest.operations) {
     if (!(hasKeys(operation, 'id,method,route') || hasKeys(operation, 'id,method,route,scopeQuery') || hasKeys(operation, 'bodyTextPath,id,method,route') || hasKeys(operation, 'id,method,route,scopeWrite') || hasKeys(operation, 'id,method,route,scopeRead')) || typeof operation.id !== 'string'
@@ -86,6 +90,58 @@ function validIndependentConnector(manifest, id) {
     ids.add(operation.id);
   }
   return true;
+}
+
+// Validazione del contratto `discovery`, allineata al backend host
+// (independent-connector-manifest.ts): closed-object, solo scope repository,
+// route GET senza query nel percorso (query separate), pagination cloud|datacenter.
+const DISCOVERY_PATH_KEY = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
+const DISCOVERY_QUERY_KEY = /^[A-Za-z0-9_-]{1,64}$/;
+const DISCOVERY_SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,79}$/;
+function validDiscoveryPath(value) {
+  if (!Array.isArray(value) || value.length < 1 || value.length > 4) return false;
+  return value.every(part => typeof part === 'string' && DISCOVERY_PATH_KEY.test(part)
+    && !['constructor', 'prototype', '__proto__'].includes(part.toLowerCase()));
+}
+function validDiscoveryStep(value, index) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)
+    || Object.getPrototypeOf(value) !== Object.prototype) return false;
+  const keys = Object.keys(value).sort().join(',');
+  if (!['listPath,pagination,resourcePath,route',
+    'listPath,pagination,query,resourcePath,route'].includes(keys)) return false;
+  const { route, pagination, query } = value;
+  if (typeof route !== 'string' || route.length < 2 || route.length > 512
+    || !route.startsWith('/') || route.includes('?') || route.includes('#')) return false;
+  const segments = route.slice(1).split('/');
+  if (segments.some(segment => segment === '' || segment === '.' || segment === '..'
+    || /%|\\|:/.test(segment))) return false;
+  const valueCount = segments.filter(segment => segment === '{value}').length;
+  if (index === 0 ? valueCount !== 0 : valueCount !== 1) return false;
+  if (segments.some(segment => segment !== '{value}' && !DISCOVERY_SEGMENT.test(segment))) return false;
+  if (pagination !== 'cloud' && pagination !== 'datacenter') return false;
+  if (!validDiscoveryPath(value.listPath) || !validDiscoveryPath(value.resourcePath)) return false;
+  if (Object.hasOwn(value, 'query')) {
+    if (!query || typeof query !== 'object' || Array.isArray(query)
+      || Object.getPrototypeOf(query) !== Object.prototype) return false;
+    const entries = Object.entries(query);
+    if (!entries.length || entries.length > 8) return false;
+    for (const [key, entry] of entries) {
+      if (typeof entry !== 'string' || !DISCOVERY_QUERY_KEY.test(key)
+        || !DISCOVERY_QUERY_KEY.test(entry)) return false;
+    }
+  }
+  return true;
+}
+function validDiscovery(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)
+    || Object.getPrototypeOf(value) !== Object.prototype) return false;
+  const keys = Object.keys(value).sort().join(',');
+  if (!['steps', 'maxItems,steps', 'pageSize,steps', 'maxItems,pageSize,steps'].includes(keys)) return false;
+  if (!Array.isArray(value.steps) || value.steps.length < 1 || value.steps.length > 3) return false;
+  const { maxItems, pageSize } = value;
+  if (maxItems !== undefined && (!Number.isInteger(maxItems) || maxItems < 1 || maxItems > 10000)) return false;
+  if (pageSize !== undefined && (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 1000)) return false;
+  return value.steps.every((step, index) => validDiscoveryStep(step, index));
 }
 
 function fail(message) {

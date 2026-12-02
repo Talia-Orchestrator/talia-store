@@ -198,7 +198,8 @@ test('Atlassian packages use independent scoped manifests', () => {
   for (const slug of ['atlassian-confluence', 'atlassian-jira', 'atlassian-bitbucket', 'atlassian-bitbucket-datacenter']) {
     const id = `talia-connectors/${slug}`;
     const item = catalog.packages.find(pkg => pkg.id === id);
-    assert.equal(item?.minHostVersion, '0.15.0');
+    const expectedMinHost = slug.startsWith('atlassian-bitbucket') ? '0.18.0' : '0.15.0';
+    assert.equal(item?.minHostVersion, expectedMinHost);
     const { packages: [pkg] } = JSON.parse(fs.readFileSync(path.join(root, item.artifact.url), 'utf8'));
     const manifest = JSON.parse(pkg.files['connector.json']).independent_connector;
     assert.equal(manifest.id, id);
@@ -310,4 +311,58 @@ test('Bitbucket resources guidance ships as tags and a strict local format gate'
   const summary = chipCore.buildSummary('cloud', ['a/b', 'x y']);
   assert.equal(summary.valid, false);
   assert.equal(summary.invalidCount, 1);
+});
+
+test('packer accepts the discovery contract only in the exact backend shape', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'talia-connector-discovery-'));
+  try {
+    const metadata = { id: 'talia-connectors/fixture', kind: 'connector', version: '1.0.0',
+      name: 'Fixture', description: 'HTTPS scoped connector', publisher: 'talia-connectors', license: 'MIT' };
+    fs.writeFileSync(path.join(directory, 'talia-extension.json'), JSON.stringify(metadata));
+    for (const file of ['LICENSE', 'NOTICE', 'README.md']) fs.writeFileSync(path.join(directory, file), 'Fixture');
+    const packer = require('../tools/talia-catalog-pack.cjs');
+    const pack = definition => {
+      fs.writeFileSync(path.join(directory, 'connector.json'),
+        JSON.stringify({ schemaVersion: 1, independent_connector: definition }));
+      return packer.buildCatalogV3([directory]);
+    };
+    const base = { schemaVersion: 1, id: metadata.id, auth: 'user_choice', scope: 'repository',
+      operations: [{ id: 'list', method: 'GET', route: '/2.0/repositories/{scope}/pullrequests' }] };
+    // Cloud: route senza query nel percorso, query separata.
+    const cloud = { ...base,
+      discovery: { steps: [{ route: '/2.0/repositories', listPath: ['values'], resourcePath: ['full_name'], pagination: 'cloud', query: { role: 'member' } }] } };
+    assert.doesNotThrow(() => pack(cloud), 'cloud discovery deve essere accettato');
+    // Data Center: due passi con {value}.
+    const dc = { ...base,
+      discovery: { steps: [
+        { route: '/rest/api/latest/projects', listPath: ['values'], resourcePath: ['key'], pagination: 'datacenter' },
+        { route: '/rest/api/latest/projects/{value}/repos', listPath: ['values'], resourcePath: ['slug'], pagination: 'datacenter' },
+      ] } };
+    assert.doesNotThrow(() => pack(dc), 'dc discovery deve essere accettato');
+    for (const candidate of [
+      { ...cloud, discovery: { steps: [{ route: '/2.0/repositories?role=member', listPath: ['values'], resourcePath: ['full_name'], pagination: 'cloud' }] } },
+      { ...cloud, discovery: { steps: [{ route: '/2.0/repositories', listPath: ['values'], resourcePath: ['full_name'], pagination: 'unknown' }] } },
+      { ...cloud, discovery: { steps: [{ route: '/2.0/repositories', listPath: ['values'], resourcePath: ['__proto__'], pagination: 'cloud' }] } },
+      { ...cloud, discovery: { steps: [{ route: '/2.0/repositories', listPath: ['values'], resourcePath: ['full_name'], pagination: 'cloud', query: {} }] } },
+      { ...cloud, discovery: { maxItems: 0, steps: [{ route: '/2.0/repositories', listPath: ['values'], resourcePath: ['full_name'], pagination: 'cloud' }] } },
+      { ...cloud, discovery: { steps: [{ route: 'https://api.bitbucket.org/2.0/repositories', listPath: ['values'], resourcePath: ['full_name'], pagination: 'cloud' }] } },
+      { ...base, scope: 'project', discovery: cloud.discovery },
+      { ...cloud, discovery: { steps: [{ route: '/x/{value}', listPath: ['values'], resourcePath: ['full_name'], pagination: 'cloud' }, { route: '/y/{value}', listPath: ['values'], resourcePath: ['slug'], pagination: 'cloud' }] } },
+      { ...cloud, discovery: { steps: [{ route: '/2.0/repositories', listPath: ['values'], resourcePath: ['full_name'], pagination: 'cloud' }], extra: true } },
+    ]) assert.throws(() => pack(candidate), /invalid independent connector manifest/, JSON.stringify(candidate).slice(0, 80));
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('published Bitbucket packages carry the exact discovery contract and versions', () => {
+  const cloud = JSON.parse(fs.readFileSync(path.join(root, 'packages/connectors/atlassian-bitbucket/connector.json'), 'utf8')).independent_connector;
+  const dc = JSON.parse(fs.readFileSync(path.join(root, 'packages/connectors/atlassian-bitbucket-datacenter/connector.json'), 'utf8')).independent_connector;
+  const cloudExt = JSON.parse(fs.readFileSync(path.join(root, 'packages/connectors/atlassian-bitbucket/talia-extension.json'), 'utf8'));
+  const dcExt = JSON.parse(fs.readFileSync(path.join(root, 'packages/connectors/atlassian-bitbucket-datacenter/talia-extension.json'), 'utf8'));
+  assert.equal(cloudExt.version, '1.4.0');
+  assert.equal(dcExt.version, '1.3.0');
+  assert.deepEqual(cloud.discovery, { steps: [{ route: '/2.0/repositories', listPath: ['values'], resourcePath: ['full_name'], pagination: 'cloud', query: { role: 'member' } }] });
+  assert.deepEqual(dc.discovery, { steps: [
+    { route: '/rest/api/latest/projects', listPath: ['values'], resourcePath: ['key'], pagination: 'datacenter' },
+    { route: '/rest/api/latest/projects/{value}/repos', listPath: ['values'], resourcePath: ['slug'], pagination: 'datacenter' },
+  ] });
 });

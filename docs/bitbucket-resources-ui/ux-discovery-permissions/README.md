@@ -1,8 +1,18 @@
 # Connettore Bitbucket — scoperta progetti, aggiunta con `+` e permessi per repo
 
-Stato: **proposta UX + anteprima interattiva simulata**. Nessun codice host toccato,
-nessuna chiamata reale. Cartella: `docs/bitbucket-resources-ui/ux-discovery-permissions/`
-(worktree store `fix/bitbucket-dedupe-corporate`, nessun commit/push).
+Stato: **proposta UX + anteprima interattiva simulata** (PR #42, merged su
+`origin/main`). Cartella: `docs/bitbucket-resources-ui/ux-discovery-permissions/`.
+
+> **Stato aggiornato (dic. 2026)** — La proposta è stata implementata come
+> contratto reale: backend host (`discovery`, permessi per-repo) e frontend
+> (`resource-store.js`, chip + selettore) in worktree `bitbucket-discovery-backend-20261202`
+> (branch `feature/bitbucket_discovery_backend_20261202`), **non rilasciati**.
+> I pacchetti Store (Cloud 1.4.0 / DC 1.3.0) con il campo `discovery` sono in
+> questa branch di lavoro (`feature/bitbucket_discovery_store_20261202`), con
+> **pubblicazione bloccata dal gate** `scripts/discovery-publish-gate.cjs` finché
+> nessuna release host supporta il contratto. Le sezioni sotto descrivono la
+> proposta originale; il contratto finale è in `docs/bitbucket-connector-discovery-backend.md`
+> (host) e nei `connector.json` dei pacchetti.
 
 ## Cosa significa «tag» (dichiarato)
 
@@ -82,11 +92,13 @@ Endpoint verificati su fonti ufficiali Atlassian (dic. 2026):
 
 - **Data Center**: `GET /rest/api/latest/projects` (solo progetti con
   `PROJECT_VIEW`) → `GET /rest/api/latest/projects/{key}/repos`; paginazione
-  `start`/`limit` + `isLastPage`/`nextPageStart`.
-- **Cloud**: `GET /2.0/user/permissions/repositories` (repo + permesso utente,
-  paginazione `page`/`pagelen`/`next`). ⚠️ **Deprecazione annunciata da Atlassian**
-  (CHANGE-2770, sostituto admin-only): il piano Cloud prevede il monitoraggio e un
-  fallback `GET /2.0/repositories?role=member` (elenco repo visibili).
+  `start`/`limit` + `isLastPage`/`nextPageStart`. È il contratto pubblicato
+  (due passi: `projects.key` → `repos.slug`).
+- **Cloud**: `GET /2.0/user/permissions/repositories` è **rimosso**
+  (CHANGE-2770 → 404/410). Il contratto pubblicato usa il sostituto documentato
+  **`GET /2.0/repositories` con query `role=member`** (elenco dei repository
+  visibili al token, scopo `read:repository:bitbucket`); nel manifest la query
+  è separata dal percorso: `route:"/2.0/repositories"` + `query:{role:"member"}`.
 
 ## Piano d'integrazione nel vero form (fasi)
 
@@ -102,13 +114,14 @@ Endpoint verificati su fonti ufficiali Atlassian (dic. 2026):
 ## Limiti dichiarati
 
 - **Anteprima ≠ runtime**: `preview.html` è statica e simulata (dati finti, nessuna
-  chiamata di rete). L'host vero del modulo Connettori non è in questo workspace
-  (`src/main/features/connectors/*`, `src/renderer/modules/resource-store.js`): il
-  mount sul form reale resta da fare lì con quei contratti.
+  chiamata di rete). Il contratto runtime reale è implementato nell'host e
+  **pubblicato nella release 0.18.0** (tag `v0.18.0-main.49.1`, build `46298caa`):
+  discovery e permessi per-repo sono disponibili negli host ≥ 0.18.0.
 - Rete corporate/istanza reale **non verificabili da qui**; nessuna affermazione di
   accesso dimostrato.
-- Il formato di persistenza del permesso è una **proposta**, da confermare con l'host.
-- La deprecazione dell'endpoint Cloud è un rischio pianificato, non risolto qui.
+- La **pubblicazione Store** dei pacchetti con `discovery` (Cloud 1.4.0 / DC 1.3.0)
+  richiede `minHostVersion >= 0.18.0` (gate aperto alla release host reale):
+  gli host precedenti (validator closed-object) rifiuterebbero il manifest.
 
 ## File consegnati
 

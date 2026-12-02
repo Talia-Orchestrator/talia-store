@@ -37,7 +37,7 @@
       },
       "resources": {
         "it": "Formato Data Center / Server: progetto/repository (es. PAY/repo-pagamenti), una voce per riga — ogni riga è un tag. Progetto e repository vanno insieme: la sola chiave di progetto non è una risorsa valida. Ogni voce deve corrispondere a una risorsa consentita, altrimenti compare «risorsa non valida o non tra quelle consentite».",
-        "en": "Data Center / Server format: project/repository (e.g. PAY/repo-pagamenti), one entry per line — each line is a tag. Project and repository go together: the project key alone is not a valid resource. Every entry must match an allowed resource, otherwise \u201cinvalid resource or not among the allowed ones\u201d appears."
+        "en": "Data Center / Server format: project/repository (e.g. PAY/repo-pagamenti), one entry per line — each line is a tag. Project and repository go together: the project key alone is not a valid resource. Every entry must match an allowed resource, otherwise “invalid resource or not among the allowed ones” appears."
       },
       "token": {
         "it": "PAT Bitbucket Data Center / Server con accesso in lettura ai repository selezionati (senza email).",
@@ -47,6 +47,30 @@
         "it": "Inutile per la sola lettura; abilitalo solo se vuoi i commenti alle pull request previa conferma.",
         "en": "Not needed for read-only; enable only if you want pull request comments behind confirmation."
       }
+    },
+    "discovery": {
+      "steps": [
+        {
+          "route": "/rest/api/latest/projects",
+          "listPath": [
+            "values"
+          ],
+          "resourcePath": [
+            "key"
+          ],
+          "pagination": "datacenter"
+        },
+        {
+          "route": "/rest/api/latest/projects/{value}/repos",
+          "listPath": [
+            "values"
+          ],
+          "resourcePath": [
+            "slug"
+          ],
+          "pagination": "datacenter"
+        }
+      ]
     }
   }
 }

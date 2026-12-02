@@ -1,0 +1,94 @@
+'use strict';
+/**
+ * Gate di pubblicazione del contratto `discovery` per i connettori Bitbucket.
+ *
+ * Il runtime host che valida e usa `discovery` (backend + frontend) è
+ * pubblicato nella release host 0.18.0 (tag v0.18.0-main.49.1, build
+ * 46298caa, verificata: artefatti + checksum pubblici su talia-store).
+ * Gli host precedenti (validator closed-object) rifiutano il manifest e i
+ * pacchetti con `discovery` richiedono minHostVersion >= 0.18.0.
+ *
+ * Regola fail-closed: finché HOST_DISCOVERY_SUPPORT_VERSION è null, qualsiasi
+ * pacchetto con `discovery` blocca la validazione/pubblicazione dello Store con
+ * un errore esplicito. Quando una release host supporterà il contratto, aggiornare
+ * questa costante alla versione SemVer esatta di quella release e il gate
+ * richiederà minHostVersion >= tale versione.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+
+/** Versione minima host che supporta il contratto `discovery` (null = nessuna ancora). */
+const HOST_DISCOVERY_SUPPORT_VERSION = '0.18.0';
+
+function parseSemver(value) {
+  const match = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/.exec(String(value).trim());
+  if (!match) return null;
+  return { major: Number(match[1]), minor: Number(match[2]), patch: Number(match[3]), prerelease: match[4] || null };
+}
+function compareSemver(a, b) {
+  const av = parseSemver(a);
+  const bv = parseSemver(b);
+  if (!av || !bv) return null;
+  for (const key of ['major', 'minor', 'patch']) {
+    if (av[key] !== bv[key]) return av[key] < bv[key] ? -1 : 1;
+  }
+  if (av.prerelease === bv.prerelease) return 0;
+  if (av.prerelease === null) return 1; // release > prerelease
+  if (bv.prerelease === null) return -1;
+  return av.prerelease < bv.prerelease ? -1 : 1;
+}
+
+function readManifest(packageDirectory) {
+  const connectorPath = path.join(packageDirectory, 'connector.json');
+  let connector;
+  try { connector = JSON.parse(fs.readFileSync(connectorPath, 'utf8')); }
+  catch (_) { return null; }
+  return connector && typeof connector === 'object'
+    && connector.independent_connector && typeof connector.independent_connector === 'object'
+    ? connector.independent_connector : null;
+}
+
+/** Restituisce gli id dei pacchetti (directory) che dichiarano `discovery`. */
+function discoveryPackages(packageDirectories) {
+  const out = [];
+  for (const directory of packageDirectories) {
+    const manifest = readManifest(directory);
+    if (manifest && Object.hasOwn(manifest, 'discovery')) out.push({ directory, manifest });
+  }
+  return out;
+}
+
+/**
+ * Lancia un errore se la pubblicazione del contratto `discovery` non è consentita.
+ * `supportVersion` (default: la costante) è la versione minima host che supporta
+ * il contratto; parametrizzato per i test senza toccare la costante reale.
+ */
+function assertDiscoveryPublishable(packageDirectories, supportVersion = HOST_DISCOVERY_SUPPORT_VERSION) {
+  const withDiscovery = discoveryPackages(packageDirectories);
+  if (!withDiscovery.length) return;
+  if (supportVersion === null) {
+    throw new Error(
+      `Pubblicazione bloccata: ${withDiscovery.map(entry => entry.manifest.id).join(', ')} dichiarano ` +
+      `"discovery", ma nessuna release host supporta ancora il contratto ` +
+      `(HOST_DISCOVERY_SUPPORT_VERSION = null). Non pubblicare finché la release host ` +
+      `che valida discovery non è rilasciata e il gate non è aggiornato a quella versione.`
+    );
+  }
+  const support = parseSemver(supportVersion);
+  if (!support) throw new Error(`supportVersion "${supportVersion}" non è SemVer valida.`);
+  for (const entry of withDiscovery) {
+    const id = entry.manifest.id;
+    const extension = JSON.parse(fs.readFileSync(path.join(entry.directory, 'talia-extension.json'), 'utf8'));
+    const minHostVersion = extension.minHostVersion;
+    if (minHostVersion === undefined) {
+      throw new Error(`${id}: dichiara "discovery" ma non ha minHostVersion: richiesta >= ${supportVersion} (release host con supporto discovery).`);
+    }
+    const cmp = compareSemver(minHostVersion, supportVersion);
+    if (cmp === null) throw new Error(`${id}: minHostVersion "${minHostVersion}" non è SemVer valida.`);
+    if (cmp < 0) {
+      throw new Error(`${id}: minHostVersion ${minHostVersion} precede la release host con supporto discovery (${supportVersion}): alzare minHostVersion.`);
+    }
+  }
+}
+
+module.exports = { HOST_DISCOVERY_SUPPORT_VERSION, assertDiscoveryPublishable, discoveryPackages, compareSemver };
