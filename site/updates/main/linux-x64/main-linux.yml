@@ -1,19 +1,19 @@
 {
-  "version": "0.17.2-main.48.1",
+  "version": "0.18.0-main.49.1",
   "files": [
     {
-      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.17.2-main.48.1/Talia-0.17.2-main.48.1-linux-x86_64.AppImage",
-      "sha512": "OLbLuXDHNVjK0GG/zqBl143G/I9ZFaXtOwilQ1HXvKiTqBJzpk9+FVGFY2WO2wZd+FW4CEHESwi4nQiN4LF8LA==",
-      "size": 539914062,
-      "blockMapSize": 560994
+      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.0-main.49.1/Talia-0.18.0-main.49.1-linux-x86_64.AppImage",
+      "sha512": "HmnLPRGT0juOOmfHp0VuzNuM06Qx3pjpYqme/b0lEzAZLSNLrhw2JFY3K7DDscFd1ZOzp60HVFJRJVcKl+YNSQ==",
+      "size": 539918672,
+      "blockMapSize": 561508
     },
     {
-      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.17.2-main.48.1/Talia-0.17.2-main.48.1-linux-amd64.deb",
-      "sha512": "vIz1wt1J3J+cBlFM6JT9H/sQU0ANqQAWEUH9ZRrapRYzjEUdlCs9GZAZpAYz22us1AKbJWBRI64O2iAgoNgoPw==",
-      "size": 429571480
+      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.0-main.49.1/Talia-0.18.0-main.49.1-linux-amd64.deb",
+      "sha512": "VX8hYnBw6kMyCgpeLNKmUk6q6sR5KnLk94ojZXkUW9KU3uaWELEmNOhRfXzk7MV3Hw37qE7wV1/81BIXFCoRFQ==",
+      "size": 429580328
     }
   ],
-  "path": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.17.2-main.48.1/Talia-0.17.2-main.48.1-linux-x86_64.AppImage",
-  "sha512": "OLbLuXDHNVjK0GG/zqBl143G/I9ZFaXtOwilQ1HXvKiTqBJzpk9+FVGFY2WO2wZd+FW4CEHESwi4nQiN4LF8LA==",
-  "releaseDate": "2026-12-01T14:14:15.272Z"
+  "path": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.0-main.49.1/Talia-0.18.0-main.49.1-linux-x86_64.AppImage",
+  "sha512": "HmnLPRGT0juOOmfHp0VuzNuM06Qx3pjpYqme/b0lEzAZLSNLrhw2JFY3K7DDscFd1ZOzp60HVFJRJVcKl+YNSQ==",
+  "releaseDate": "2026-12-02T07:28:17.125Z"
 }

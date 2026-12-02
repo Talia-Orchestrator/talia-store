@@ -3,13 +3,33 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
-## 0.17.2-main.48.1+9ad6bdc8089b
+## 0.18.0-main.49.1+46298caaf9cf
+
+### Novità
+- **Connection per-repository** — i connettori Bitbucket Cloud e Data Center possono ora elencare le risorse tramite discovery (`owner/repository` su Cloud; `project` e `project/repository` su Data Center), aggiungerle con il pulsante **+** e assegnare per ciascuna **Lettura** o **Lettura e scrittura**.
+- **Enforcement per-repo** — le scritture su una risorsa senza permesso vengono rifiutate (`connector_operation_not_allowed`); il default è sola lettura e gli aggiornamenti legacy vengono migrati a sola lettura, senza elevazione implicita.
+- **Primo setup token → discovery** — il token appena digitato viene usato subito per la discovery (bozza cifrata protetta), senza richiedere un binding preliminare.
 
 ### Correzioni
-- **Store su Windows** — corretto un secondo punto di sincronizzazione del registro installazioni che poteva causare EPERM durante l'installazione di agenti e skill. La pipeline verifica installazioni reali su un runner Windows.
+- **Discovery sicura** — solo GET HTTPS stesso origin, redirect disabilitati, pagine limitate, `pageSize`/`pagelen`/`limit` applicati, allowlist fail-closed e nessuna elevazione oltre il token.
 
 ### Note
-- La soluzione al caso segnalato richiede ancora una prova sul PC interessato.
+- Il collaudo end-to-end su rete Bitbucket reale resta a carico dell'utente; i test automatici usano forme mock.
+- La release host abilita la UX di discovery; gli host precedenti mantengono il fallback fail-closed (sola lettura).
+
+## 0.18.0 — Discovery e permessi per-repository Bitbucket
+
+### Novità
+- **Connection per-repository** — i connettori Bitbucket Cloud e Data Center possono ora elencare le risorse tramite discovery (`owner/repository` su Cloud; `project` e `project/repository` su Data Center), aggiungerle con il pulsante **+** e assegnare per ciascuna **Lettura** o **Lettura e scrittura**.
+- **Enforcement per-repo** — le scritture su una risorsa senza permesso vengono rifiutate (`connector_operation_not_allowed`); il default è sola lettura e gli aggiornamenti legacy vengono migrati a sola lettura, senza elevazione implicita.
+- **Primo setup token → discovery** — il token appena digitato viene usato subito per la discovery (bozza cifrata protetta), senza richiedere un binding preliminare.
+
+### Correzioni
+- **Discovery sicura** — solo GET HTTPS stesso origin, redirect disabilitati, pagine limitate, `pageSize`/`pagelen`/`limit` applicati, allowlist fail-closed e nessuna elevazione oltre il token.
+
+### Note
+- Il collaudo end-to-end su rete Bitbucket reale resta a carico dell'utente; i test automatici usano forme mock.
+- La release host abilita la UX di discovery; gli host precedenti mantengono il fallback fail-closed (sola lettura).
 
 ## 0.17.2 — Installazione Store su Windows
 
