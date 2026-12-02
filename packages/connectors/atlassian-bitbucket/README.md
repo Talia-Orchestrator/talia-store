@@ -17,7 +17,7 @@ Il campo liste di risorse accetta la forma **proprietario/repository** (es.
 Per Bitbucket Server / Data Center usare il connettore dedicato
 `atlassian-bitbucket-datacenter` (indirizzo dell'istanza e `progetto/repository`).
 
-## Discovery dei repository (1.4.0)
+## Discovery dei repository (1.4.1)
 
 Con un token valido il connettore **scopre i repository accessibili** via
 `GET /2.0/repositories?role=member` (solo i repository visibili al token,

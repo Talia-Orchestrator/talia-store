@@ -758,35 +758,35 @@
     {
       "id": "talia-connectors/atlassian-bitbucket",
       "kind": "connector",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "name": "Bitbucket Cloud",
       "description": "Connector for Bitbucket Cloud, limited to selected repository resources. The resources field uses owner/repository (e.g. PROJECT/repo). Supports pull request comments with confirmation.",
       "publisher": "talia-connectors",
       "license": "MIT",
-      "digest": "sha256:8544839b5613a8cd44256a868b87025a6b474569ab61bd4efcea89652a2401ae",
+      "digest": "sha256:38fdb4d6f0f5c219eff5bedd8180569b64a31e11038dd0c119909d4bf0d6c70c",
       "description_it": "Connettore per Bitbucket Cloud, limitato alle risorse selezionate. Il campo risorse usa proprietario/repository (es. PROGETTO/repo). Consente commenti alle pull request previa conferma.",
-      "minHostVersion": "0.18.0",
+      "minHostVersion": "0.18.0-main.49.1",
       "artifact": {
-        "url": "artifacts/talia-connectors-atlassian-bitbucket-1.4.0.json",
-        "sha256": "sha256:8f91d57e12fbd79555f67309c2fe43498570d3f6e0263d8fb4dbf92a00c1ba9c",
-        "size": 7113
+        "url": "artifacts/talia-connectors-atlassian-bitbucket-1.4.1.json",
+        "sha256": "sha256:d3642cfb83f27f2131463f3e9da46374b1217de0d187b0bdd51f5986326106ca",
+        "size": 7123
       }
     },
     {
       "id": "talia-connectors/atlassian-bitbucket-datacenter",
       "kind": "connector",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "name": "Bitbucket Data Center",
       "description": "Connector for Bitbucket Data Center / Server, limited to selected repository resources. The resources field uses project/repository (e.g. PROJECT/repo). Supports pull request comments with confirmation.",
       "publisher": "talia-connectors",
       "license": "MIT",
-      "digest": "sha256:ce83f43136b2c3963fdc34b5f1fdc8f33411726e4ad1205e10d51f3eab2c9b59",
+      "digest": "sha256:eb034cda7ee443d7bb534ecbb0e5fc2e173583dbcb54fb03a03b528167035812",
       "description_it": "Connettore per Bitbucket Data Center / Server, limitato alle risorse selezionate. Il campo risorse usa progetto/repository (es. PROGETTO/repo). Consente commenti alle pull request previa conferma.",
-      "minHostVersion": "0.18.0",
+      "minHostVersion": "0.18.0-main.49.1",
       "artifact": {
-        "url": "artifacts/talia-connectors-atlassian-bitbucket-datacenter-1.3.0.json",
-        "sha256": "sha256:ec31e07beeaf5e2a48d468a61ee4f2a55e3ad18bf0a87a10c47297a45228081d",
-        "size": 7906
+        "url": "artifacts/talia-connectors-atlassian-bitbucket-datacenter-1.3.1.json",
+        "sha256": "sha256:319a59b53463943373517a53c4643c1fde808e343ef7c1787c0476abf7687c11",
+        "size": 7916
       }
     },
     {
