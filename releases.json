@@ -1,7 +1,65 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T23:00:55.012Z",
+  "generatedAt": "2026-12-02T07:37:08.476Z",
   "releases": [
+    {
+      "version": "0.18.0-main.49.1+46298caaf9cf",
+      "baseVersion": "0.18.0",
+      "channel": "main",
+      "publishedAt": "2026-12-02T07:36:28Z",
+      "tag": "v0.18.0-main.49.1",
+      "releaseUrl": "https://github.com/Talia-Orchestrator/talia-store/releases/tag/v0.18.0-main.49.1",
+      "commit": "46298caaf9cf8eb4ca1744e33a5fbe6f19564765",
+      "runNumber": 49,
+      "runAttempt": 1,
+      "platforms": {
+        "darwin-arm64": {
+          "automaticUpdate": false,
+          "files": [
+            {
+              "name": "Talia-0.18.0-main.49.1-mac-arm64.dmg",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.0-main.49.1/Talia-0.18.0-main.49.1-mac-arm64.dmg",
+              "size": 488929903,
+              "sha256": "c4b7ba99a84119b6cba4d9fbfe37f04626a24101d14341fcc8a12621285d907e"
+            }
+          ]
+        },
+        "win32-x64": {
+          "automaticUpdate": false,
+          "files": [
+            {
+              "name": "Talia-0.18.0-main.49.1-win-x64-portable.exe",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.0-main.49.1/Talia-0.18.0-main.49.1-win-x64-portable.exe",
+              "size": 371765049,
+              "sha256": "7bae988408bec7fa86802384052bb42190cd1e585a9ae78c1d07762047b06934"
+            },
+            {
+              "name": "Talia-0.18.0-main.49.1-win-x64-setup.exe",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.0-main.49.1/Talia-0.18.0-main.49.1-win-x64-setup.exe",
+              "size": 415378572,
+              "sha256": "d04379a06953a561bc8f90ad904e01ddfc760b19291db575db74b46f23452de6"
+            }
+          ]
+        },
+        "linux-x64": {
+          "automaticUpdate": true,
+          "files": [
+            {
+              "name": "Talia-0.18.0-main.49.1-linux-amd64.deb",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.0-main.49.1/Talia-0.18.0-main.49.1-linux-amd64.deb",
+              "size": 429580328,
+              "sha256": "98943761c511c012174cfceba04225f95252812d46bc65bc7cd7a1b330e9722b"
+            },
+            {
+              "name": "Talia-0.18.0-main.49.1-linux-x86_64.AppImage",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.0-main.49.1/Talia-0.18.0-main.49.1-linux-x86_64.AppImage",
+              "size": 539918672,
+              "sha256": "b47c295f630a76f051425e72586de22ab9ededd189b7427fee60990b631674bc"
+            }
+          ]
+        }
+      }
+    },
     {
       "version": "0.17.2-main.48.1+9ad6bdc8089b",
       "baseVersion": "0.17.2",
