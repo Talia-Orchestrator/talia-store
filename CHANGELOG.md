@@ -3,6 +3,18 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## Store 2026-12-02 — Fix compatibilità `minHostVersion` (no rebuild app)
+
+- I pacchetti `atlassian-bitbucket` 1.4.1 e `atlassian-bitbucket-datacenter` 1.3.1
+  dichiarano ora `minHostVersion = 0.18.0-main.49.1` (build prerelease esatta della
+  release host pubblicata). Il minimo stabile `0.18.0` precedente non era mai
+  soddisfatto dal confronto semver dell'app (prerelease < stabile) e mostrava
+  "Aggiorna l'app" anche con Talia 0.18.0 installata.
+- Gate `HOST_DISCOVERY_SUPPORT_VERSION` allineato alla stessa build; ora richiede
+  uguaglianza con la build esatta (non più `>=`).
+- Nessuna modifica host, nessun nuovo build/release app; la firma catalogo va
+  rigenerata alla pubblicazione.
+
 ## 0.18.0-main.49.1+46298caaf9cf
 
 ### Novità

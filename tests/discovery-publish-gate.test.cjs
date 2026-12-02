@@ -19,8 +19,8 @@ function fixture({ discovery = true, minHostVersion = '0.15.0', scope = 'reposit
   return directory;
 }
 
-test('la costante reale di produzione è la release host di supporto (0.18.0)', () => {
-  assert.equal(HOST_DISCOVERY_SUPPORT_VERSION, '0.18.0');
+test('la costante reale di produzione è la build prerelease esatta della release host (0.18.0-main.49.1)', () => {
+  assert.equal(HOST_DISCOVERY_SUPPORT_VERSION, '0.18.0-main.49.1');
 });
 
 test('discoveryPackages individua solo i pacchetti con discovery', () => {
@@ -44,14 +44,17 @@ test('gate fail-closed: senza supportVersion dichiarato (null) la pubblicazione 
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
 });
 
-test('gate di produzione: minHostVersion precedente alla release host blocca, >= 0.18.0 passa', () => {
-  const tooOld = fixture({ minHostVersion: '0.15.0' });
-  const current = fixture({ minHostVersion: '0.18.0' });
+test('gate di produzione: minHostVersion stabile 0.18.0 o build precedente bloccano, build esatta 0.18.0-main.49.1 passa', () => {
+  const stable = fixture({ minHostVersion: '0.18.0' });
+  const olderBuild = fixture({ minHostVersion: '0.18.0-main.49.0' });
+  const current = fixture({ minHostVersion: '0.18.0-main.49.1' });
   try {
-    assert.throws(() => assertDiscoveryPublishable([tooOld]), /precede la release host con supporto discovery/);
+    assert.throws(() => assertDiscoveryPublishable([stable]), /non corrisponde alla release host con supporto discovery/);
+    assert.throws(() => assertDiscoveryPublishable([olderBuild]), /non corrisponde alla release host con supporto discovery/);
     assert.doesNotThrow(() => assertDiscoveryPublishable([current]));
   } finally {
-    fs.rmSync(tooOld, { recursive: true, force: true });
+    fs.rmSync(stable, { recursive: true, force: true });
+    fs.rmSync(olderBuild, { recursive: true, force: true });
     fs.rmSync(current, { recursive: true, force: true });
   }
 });
@@ -61,7 +64,7 @@ test('a supporto dichiarato, il gate richiede minHostVersion >= release host', (
   const exact = fixture({ minHostVersion: '0.18.0' });
   const missing = fixture({ discovery: false });
   try {
-    assert.throws(() => assertDiscoveryPublishable([tooOld], '0.18.0'), /precede la release host con supporto discovery/);
+    assert.throws(() => assertDiscoveryPublishable([tooOld], '0.18.0'), /non corrisponde alla release host con supporto discovery/);
     assert.doesNotThrow(() => assertDiscoveryPublishable([exact], '0.18.0'));
     assert.doesNotThrow(() => assertDiscoveryPublishable([exact, missing], '0.18.0'));
     assert.doesNotThrow(() => assertDiscoveryPublishable([missing]));
@@ -69,5 +72,18 @@ test('a supporto dichiarato, il gate richiede minHostVersion >= release host', (
     fs.rmSync(tooOld, { recursive: true, force: true });
     fs.rmSync(exact, { recursive: true, force: true });
     fs.rmSync(missing, { recursive: true, force: true });
+  }
+});
+
+test('regressione 2026-12-02: build esatta passa, stabile 0.18.0 o build precedente bloccano (fix via Store, no rebuild app)', () => {
+  const exact = fixture({ minHostVersion: '0.18.0-main.49.1' });
+  const olderBuild = fixture({ minHostVersion: '0.18.0-main.49.0' });
+  const stable = fixture({ minHostVersion: '0.18.0' });
+  try {
+    assert.doesNotThrow(() => assertDiscoveryPublishable([exact]));
+    assert.throws(() => assertDiscoveryPublishable([olderBuild]), /non corrisponde alla release host con supporto discovery/);
+    assert.throws(() => assertDiscoveryPublishable([stable]), /non corrisponde alla release host con supporto discovery/);
+  } finally {
+    for (const directory of [exact, olderBuild, stable]) fs.rmSync(directory, { recursive: true, force: true });
   }
 });

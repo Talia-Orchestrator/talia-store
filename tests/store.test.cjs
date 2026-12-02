@@ -198,7 +198,7 @@ test('Atlassian packages use independent scoped manifests', () => {
   for (const slug of ['atlassian-confluence', 'atlassian-jira', 'atlassian-bitbucket', 'atlassian-bitbucket-datacenter']) {
     const id = `talia-connectors/${slug}`;
     const item = catalog.packages.find(pkg => pkg.id === id);
-    const expectedMinHost = slug.startsWith('atlassian-bitbucket') ? '0.18.0' : '0.15.0';
+    const expectedMinHost = slug.startsWith('atlassian-bitbucket') ? '0.18.0-main.49.1' : '0.15.0';
     assert.equal(item?.minHostVersion, expectedMinHost);
     const { packages: [pkg] } = JSON.parse(fs.readFileSync(path.join(root, item.artifact.url), 'utf8'));
     const manifest = JSON.parse(pkg.files['connector.json']).independent_connector;
@@ -358,8 +358,8 @@ test('published Bitbucket packages carry the exact discovery contract and versio
   const dc = JSON.parse(fs.readFileSync(path.join(root, 'packages/connectors/atlassian-bitbucket-datacenter/connector.json'), 'utf8')).independent_connector;
   const cloudExt = JSON.parse(fs.readFileSync(path.join(root, 'packages/connectors/atlassian-bitbucket/talia-extension.json'), 'utf8'));
   const dcExt = JSON.parse(fs.readFileSync(path.join(root, 'packages/connectors/atlassian-bitbucket-datacenter/talia-extension.json'), 'utf8'));
-  assert.equal(cloudExt.version, '1.4.0');
-  assert.equal(dcExt.version, '1.3.0');
+  assert.equal(cloudExt.version, '1.4.1');
+  assert.equal(dcExt.version, '1.3.1');
   assert.deepEqual(cloud.discovery, { steps: [{ route: '/2.0/repositories', listPath: ['values'], resourcePath: ['full_name'], pagination: 'cloud', query: { role: 'member' } }] });
   assert.deepEqual(dc.discovery, { steps: [
     { route: '/rest/api/latest/projects', listPath: ['values'], resourcePath: ['key'], pagination: 'datacenter' },

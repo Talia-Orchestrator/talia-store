@@ -15,7 +15,7 @@ cambia nello Store.
 Campo opzionale di `independent_connector`, **solo `scope: repository`**,
 closed-object (chiavi sconosciute → `catalog_invalid_connector_manifest`).
 
-### Cloud — `atlassian-bitbucket` 1.4.0
+### Cloud — `atlassian-bitbucket` 1.4.1
 
 ```jsonc
 "discovery": {
@@ -34,7 +34,7 @@ closed-object (chiavi sconosciute → `catalog_invalid_connector_manifest`).
   `role=member` elenca solo i repository visibili al token.
 - 1 passo → risorsa `owner/repository` (`full_name`).
 
-### Data Center — `atlassian-bitbucket-datacenter` 1.3.0
+### Data Center — `atlassian-bitbucket-datacenter` 1.3.1
 
 ```jsonc
 "discovery": { "steps": [
@@ -65,14 +65,18 @@ closed-object (chiavi sconosciute → `catalog_invalid_connector_manifest`).
 
 `scripts/discovery-publish-gate.cjs` + `scripts/check-publish-gate.cjs`:
 
-- `HOST_DISCOVERY_SUPPORT_VERSION = '0.18.0'` (release host di supporto reale,
-  verificata) → il gate richiede `minHostVersion >= 0.18.0` per ogni pacchetto
-  con `discovery`; una versione precedente blocca con errore esplicito.
+- `HOST_DISCOVERY_SUPPORT_VERSION = '0.18.0-main.49.1'` (build prerelease esatta
+  della release host pubblicata, verificata) → il gate richiede
+  `minHostVersion == '0.18.0-main.49.1'` per ogni pacchetto con `discovery`;
+  un valore diverso (stabile `0.18.0` incluso) blocca con errore esplicito:
+  la build pubblicata espone la versione prerelease e il confronto semver
+  dell'app (prerelease < stabile) non soddisferebbe mai un minimo stabile.
 - Regola fail-closed conservata: se la costante fosse `null` (nessuna release
   host di supporto), qualsiasi pacchetto con `discovery` blocca la pubblicazione.
-- `minHostVersion` dei pacchetti è ora **0.18.0** (la release host che valida il
-  contratto); gli host precedenti (validator closed-object) rifiutano il manifest
-  e i pacchetti restano non installabili su di essi, come da fail-closed.
+- `minHostVersion` dei pacchetti è ora **0.18.0-main.49.1** (la build prerelease
+  esatta pubblicata che valida il contratto; vedi §8 per il fix 2026-12-02);
+  gli host precedenti (validator closed-object) rifiutano il manifest e i
+  pacchetti restano non installabili su di essi, come da fail-closed.
 
 Motivo del gate: gli host attuali validano il manifest con **closed-object**
 (`catalog_invalid_connector_manifest` per chiavi sconosciute). Pubblicare
@@ -93,11 +97,11 @@ sugli host attuali.
 
 | File | Modifica |
 | --- | --- |
-| `packages/connectors/atlassian-bitbucket/connector.json` | + `discovery` (Cloud), versione → 1.4.0 |
-| `packages/connectors/atlassian-bitbucket/talia-extension.json` | version → 1.4.0 |
+| `packages/connectors/atlassian-bitbucket/connector.json` | + `discovery` (Cloud), versione → 1.4.1 |
+| `packages/connectors/atlassian-bitbucket/talia-extension.json` | version → 1.4.1 |
 | `packages/connectors/atlassian-bitbucket/README.md` | discovery + permessi per-repo |
-| `packages/connectors/atlassian-bitbucket-datacenter/connector.json` | + `discovery` (DC), versione → 1.3.0 |
-| `packages/connectors/atlassian-bitbucket-datacenter/talia-extension.json` | version → 1.3.0 |
+| `packages/connectors/atlassian-bitbucket-datacenter/connector.json` | + `discovery` (DC), versione → 1.3.1 |
+| `packages/connectors/atlassian-bitbucket-datacenter/talia-extension.json` | version → 1.3.1 |
 | `packages/connectors/atlassian-bitbucket-datacenter/README.md` | discovery + permessi per-repo |
 | `tools/talia-catalog-pack.cjs` | validazione contratto `discovery` (allineata backend) |
 | `scripts/discovery-publish-gate.cjs` | gate fail-closed di pubblicazione |
@@ -114,9 +118,10 @@ firma, sorgenti host (lavoro Architect in corso), frontend host.
 
 - `npm test` (validate + suite): packer accetta i nuovi manifest, rifiuta le
   varianti invalide di `discovery`, conteggi catalogo invariati (52 connettori).
-- `node --test tests/discovery-publish-gate.test.cjs`: costante reale = 0.18.0,
-  minHostVersion precedente blocca, >= 0.18.0 passa; parametro `null` (nessuna
-  release) blocca ancora (fail-closed).
+- `node --test tests/discovery-publish-gate.test.cjs`: costante reale =
+  0.18.0-main.49.1, minHostVersion stabile 0.18.0 o build precedente bloccano,
+  build esatta passa; parametro `null` (nessuna release) blocca ancora
+  (fail-closed).
 - `node scripts/check-publish-gate.cjs`: esito esplicito del gate (atteso OK con
   minHostVersion 0.18.0).
 - `node scripts/validate-catalog-source.cjs`: fallisce finché `catalog.json` non
@@ -133,3 +138,29 @@ firma, sorgenti host (lavoro Architect in corso), frontend host.
    rewrite in questa fase.
 4. **Test discovery su rete reale**: istanza Bitbucket + token utente, a carico
    dell'utente dopo la release host.
+
+## 8. Fix 2026-12-02 — compatibilità `minHostVersion` senza rebuild app
+
+Evidenza utente: Talia **0.18.0** installata (release `v0.18.0-main.49.1`) e Store
+che continua a mostrare "Aggiorna l'app (Talia 0.18.0 o superiore)". Causa
+demonstrata (QA, riproduttore `qa/bitbucket-minhost-semver-repro/`): la build CI
+espone la versione prerelease `0.18.0-main.49.1` e il confronto semver dell'app
+(`compareVersions`, prerelease < stabile) non soddisfa `minHostVersion: "0.18.0"`
+stabile → `satisfies=false` → `catalog_incompatible_host`.
+
+Correzione **solo Store** (nessun rebuild/release app), come richiesto dall'utente:
+
+- `packages/connectors/atlassian-bitbucket/talia-extension.json` (1.4.1) e
+  `packages/connectors/atlassian-bitbucket-datacenter/talia-extension.json` (1.3.1):
+  `minHostVersion` → **`0.18.0-main.49.1`**.
+- `scripts/discovery-publish-gate.cjs`: `HOST_DISCOVERY_SUPPORT_VERSION` →
+  **`0.18.0-main.49.1`**; il gate ora richiede **uguaglianza** con la build esatta
+  (prima `>=`), così il valore stabile 0.18.0 non può più passare senza soddisfare
+  il confronto dell'app.
+- Test aggiornati + regressione dedicata (stabile 0.18.0 blocca, build esatta passa).
+
+Compatibilità verificata con la logica reale dell'app: runtime
+`0.18.0-main.49.1+sha` vs min `0.18.0-main.49.1` → compatibile; host 0.17.2 →
+incompatibile (corretto); host 0.19.0-main → compatibile. Limite dichiarato: la
+normalizzazione strutturale del canale `main` nei sorgenti host (prerelease →
+core stabile) resta da pianificare per una release host futura.

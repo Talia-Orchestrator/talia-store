@@ -17,7 +17,7 @@ Il campo liste di risorse accetta la forma **progetto/repository** (es.
 Per Bitbucket Cloud usare il connettore `atlassian-bitbucket` (indirizzo
 `https://api.bitbucket.org` e `proprietario/repository`).
 
-## Discovery dei repository (1.3.0)
+## Discovery dei repository (1.3.1)
 
 Con un token valido il connettore **scopre i repository accessibili** in due
 passi: `GET /rest/api/latest/projects` (progetti visibili) quindi

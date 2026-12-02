@@ -5,20 +5,25 @@
  * Il runtime host che valida e usa `discovery` (backend + frontend) è
  * pubblicato nella release host 0.18.0 (tag v0.18.0-main.49.1, build
  * 46298caa, verificata: artefatti + checksum pubblici su talia-store).
- * Gli host precedenti (validator closed-object) rifiutano il manifest e i
- * pacchetti con `discovery` richiedono minHostVersion >= 0.18.0.
+ * La build pubblicata espone la versione prerelease 0.18.0-main.49.1
+ * (canale main): il confronto semver dell'app tratta prerelease < stabile,
+ * quindi un minimo stabile "0.18.0" non sarebbe mai soddisfatto dall'host
+ * 0.18.0 reale. Il gate richiede minHostVersion == 0.18.0-main.49.1 (build
+ * esatta); gli host precedenti (validator closed-object) rifiutano il manifest.
  *
  * Regola fail-closed: finché HOST_DISCOVERY_SUPPORT_VERSION è null, qualsiasi
  * pacchetto con `discovery` blocca la validazione/pubblicazione dello Store con
  * un errore esplicito. Quando una release host supporterà il contratto, aggiornare
- * questa costante alla versione SemVer esatta di quella release e il gate
- * richiederà minHostVersion >= tale versione.
+ * questa costante alla versione SemVer esatta di quella release (build prerelease
+ * inclusa) e il gate richiederà minHostVersion uguale a tale versione: la build
+ * pubblicata è prerelease 0.18.0-main.49.1 e un minimo stabile 0.18.0 risulterebbe
+ * sempre insoddisfatto dal confronto semver dell'app (prerelease < stabile).
  */
 const fs = require('node:fs');
 const path = require('node:path');
 
 /** Versione minima host che supporta il contratto `discovery` (null = nessuna ancora). */
-const HOST_DISCOVERY_SUPPORT_VERSION = '0.18.0';
+const HOST_DISCOVERY_SUPPORT_VERSION = '0.18.0-main.49.1';
 
 function parseSemver(value) {
   const match = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/.exec(String(value).trim());
@@ -85,8 +90,8 @@ function assertDiscoveryPublishable(packageDirectories, supportVersion = HOST_DI
     }
     const cmp = compareSemver(minHostVersion, supportVersion);
     if (cmp === null) throw new Error(`${id}: minHostVersion "${minHostVersion}" non è SemVer valida.`);
-    if (cmp < 0) {
-      throw new Error(`${id}: minHostVersion ${minHostVersion} precede la release host con supporto discovery (${supportVersion}): alzare minHostVersion.`);
+    if (cmp !== 0) {
+      throw new Error(`${id}: minHostVersion ${minHostVersion} non corrisponde alla release host con supporto discovery (${supportVersion}): la build pubblicata è prerelease e il confronto semver dell'app richiede la build esatta.`);
     }
   }
 }

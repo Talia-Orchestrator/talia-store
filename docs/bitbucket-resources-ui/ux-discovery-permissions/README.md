@@ -7,7 +7,7 @@ Stato: **proposta UX + anteprima interattiva simulata** (PR #42, merged su
 > contratto reale: backend host (`discovery`, permessi per-repo) e frontend
 > (`resource-store.js`, chip + selettore) in worktree `bitbucket-discovery-backend-20261202`
 > (branch `feature/bitbucket_discovery_backend_20261202`), **non rilasciati**.
-> I pacchetti Store (Cloud 1.4.0 / DC 1.3.0) con il campo `discovery` sono in
+> I pacchetti Store (Cloud 1.4.1 / DC 1.3.1) con il campo `discovery` sono in
 > questa branch di lavoro (`feature/bitbucket_discovery_store_20261202`), con
 > **pubblicazione bloccata dal gate** `scripts/discovery-publish-gate.cjs` finché
 > nessuna release host supporta il contratto. Le sezioni sotto descrivono la
@@ -119,9 +119,11 @@ Endpoint verificati su fonti ufficiali Atlassian (dic. 2026):
   discovery e permessi per-repo sono disponibili negli host ≥ 0.18.0.
 - Rete corporate/istanza reale **non verificabili da qui**; nessuna affermazione di
   accesso dimostrato.
-- La **pubblicazione Store** dei pacchetti con `discovery` (Cloud 1.4.0 / DC 1.3.0)
-  richiede `minHostVersion >= 0.18.0` (gate aperto alla release host reale):
-  gli host precedenti (validator closed-object) rifiuterebbero il manifest.
+- La **pubblicazione Store** dei pacchetti con `discovery` (Cloud 1.4.1 / DC 1.3.1)
+  richiede `minHostVersion == 0.18.0-main.49.1` (build prerelease esatta della
+  release host reale; fix 2026-12-02: un minimo stabile 0.18.0 non è soddisfatto
+  dal confronto semver dell'app). Gli host precedenti (validator closed-object)
+  rifiuterebbero il manifest.
 
 ## File consegnati
 
