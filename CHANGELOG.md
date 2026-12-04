@@ -3,6 +3,18 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.19.0 — Aggiornamenti Nightly più chiari
+
+### Novità
+
+- **Notifiche Nightly facoltative** — In Impostazioni → Generali puoi includere gli avvisi per le versioni Nightly. L'opzione è disattivata per impostazione predefinita e si applica al riavvio; controllare gli aggiornamenti non avvia il download.
+- **Versioni distinte** — Le nuove Nightly usano un numero diverso dalle Stabili e terminano con `-N`, per esempio `0.19.1-N`. La versione visibile e gli avvisi indicano chiaramente Nightly. I nuovi pacchetti mantengono il nome e l'identità di Talia.
+- **Ritorno alla Stabile** — Se disattivi le Nightly mentre ne usi una più recente, Talia non torna automaticamente indietro: attende una Stabile uguale o successiva. Le installazioni Alfa già presenti restano separate e i loro dati non vengono uniti automaticamente.
+
+### Verifiche e limiti
+
+- I test automatici verificano filtri, preferenze, testi e pipeline; il passaggio completo attraverso una Nightly pubblicata e le installazioni reali sui sistemi supportati richiedono ancora un collaudo.
+
 ## 0.18.1 — Profili, copie personali e permessi più precisi
 
 Queste note descrivono le principali modifiche dalla versione stabile precedente, comprese le funzionalità sperimentate nel canale Alfa.
