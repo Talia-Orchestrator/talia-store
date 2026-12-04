@@ -366,3 +366,17 @@ test('accepts tagged stable releases and excludes preview releases', async () =>
   };
   assert.deepEqual(await fetchReleaseRecordsWithGh(REPOSITORY, { runGh }), []);
 });
+
+
+test('Nightly -N releases are excluded from the stable site and never downloaded', async () => {
+  const preview = record();
+  preview.release.tag_name = 'v0.18.2-N';
+  preview.release.prerelease = true;
+  preview.manifest.channel = 'preview';
+  assert.deepEqual(buildDownloadIndex([preview]).releases, []);
+  const runGh = args => {
+    if (args[0] === 'api') return JSON.stringify([preview.release]);
+    throw new Error('nightly manifest must not be downloaded');
+  };
+  assert.deepEqual(await fetchReleaseRecordsWithGh(REPOSITORY, { runGh }), []);
+});
