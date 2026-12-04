@@ -345,3 +345,24 @@ test('ritira le anteprime 0.16 solo quando tutti e quattro i download sono dispo
   }
   assert.deepEqual(versions().sort(), ['0.15.2', '0.16.3']);
 });
+
+test('accepts tagged stable releases and excludes preview releases', async () => {
+  const stable = JSON.parse(JSON.stringify(record()).replaceAll(TAG, 'v0.7.0'));
+  stable.manifest.version = '0.7.0';
+  stable.release.prerelease = false;
+  assert.equal(parseManifest(stable.manifest, stable.release.tag_name).version, '0.7.0');
+  assert.equal(buildDownloadIndex([stable]).releases.length, 1);
+  const bad = structuredClone(stable);
+  bad.release.prerelease = true;
+  assert.throws(() => buildDownloadIndex([bad]), /prerelease state/);
+  const preview = structuredClone(stable);
+  preview.release.tag_name = 'v0.8.0-beta.1';
+  preview.release.prerelease = true;
+  preview.manifest.channel = 'preview';
+  assert.deepEqual(buildDownloadIndex([preview]).releases, []);
+  const runGh = args => {
+    if (args[0] === 'api') return JSON.stringify([preview.release]);
+    throw new Error('preview manifest must not be downloaded');
+  };
+  assert.deepEqual(await fetchReleaseRecordsWithGh(REPOSITORY, { runGh }), []);
+});
