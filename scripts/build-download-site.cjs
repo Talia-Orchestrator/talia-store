@@ -98,7 +98,7 @@ function normalizeRelease(record, repository) {
   const release = record && record.release;
   const manifest = record && record.manifest;
   if (!release || release.draft || typeof release.prerelease !== 'boolean' || !manifest) return null;
-  if (release.prerelease && /^v[0-9]+\.[0-9]+\.[0-9]+(?:-beta\.[0-9]+|-N)$/.test(release.tag_name || '')) return null;
+  if (release.prerelease && /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-beta\.[0-9]+|-N)$/.test(release.tag_name || '')) return null;
   if (typeof release.tag_name !== 'string' || typeof release.published_at !== 'string'
     || !Number.isFinite(Date.parse(release.published_at)) || !Array.isArray(release.assets)) {
     fail('GitHub release metadata is invalid');
@@ -185,7 +185,7 @@ async function fetchReleaseRecordsWithGh(repository, options = {}) {
   const records = [];
   for (const release of releases) {
     if (!release || release.draft || typeof release.prerelease !== 'boolean' || !Array.isArray(release.assets)) continue;
-    if (release.prerelease && /^v[0-9]+\.[0-9]+\.[0-9]+(?:-beta\.[0-9]+|-N)$/.test(release.tag_name || '')) continue;
+    if (release.prerelease && /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-beta\.[0-9]+|-N)$/.test(release.tag_name || '')) continue;
     const manifestAsset = release.assets.find(asset => asset && asset.name === 'release-manifest.json');
     if (!manifestAsset) continue;
     if (typeof release.tag_name !== 'string' || typeof manifestAsset.browser_download_url !== 'string'
