@@ -77,9 +77,10 @@ function parseManifest(manifest, tagName, repository = DEFAULT_REPOSITORY) {
   const escapedBase = manifest.baseVersion.replaceAll('.', '\\.');
   const legacyVersion = new RegExp(`^${escapedBase}\\+main\\.${manifest.runNumber}\\.${manifest.runAttempt}\\.${manifest.commit.slice(0, 12)}$`);
   const orderedVersion = new RegExp(`^${escapedBase}-main\\.${manifest.runNumber}\\.${manifest.runAttempt}\\+${manifest.commit.slice(0, 12)}$`);
-  const expectedTag = `v${manifest.baseVersion}-main.${manifest.runNumber}.${manifest.runAttempt}`;
+  const taggedStable = manifest.version === manifest.baseVersion && tagName === `v${manifest.baseVersion}`;
+  const expectedTag = taggedStable ? `v${manifest.baseVersion}` : `v${manifest.baseVersion}-main.${manifest.runNumber}.${manifest.runAttempt}`;
   const expectedReleaseUrl = `https://github.com/${repository}/releases/tag/${encodeURIComponent(expectedTag)}`;
-  if (typeof manifest.version !== 'string' || (!legacyVersion.test(manifest.version) && !orderedVersion.test(manifest.version))
+  if (typeof manifest.version !== 'string' || (!taggedStable && !legacyVersion.test(manifest.version) && !orderedVersion.test(manifest.version))
     || tagName !== expectedTag || canonicalReleaseUrl(manifest.releaseUrl, repository) !== expectedReleaseUrl) {
     fail('release tag and version do not match manifest metadata');
   }
@@ -96,12 +97,14 @@ function githubAssetUrl(url, repository) {
 function normalizeRelease(record, repository) {
   const release = record && record.release;
   const manifest = record && record.manifest;
-  if (!release || release.draft || release.prerelease !== true || !manifest) return null;
+  if (!release || release.draft || typeof release.prerelease !== 'boolean' || !manifest) return null;
+  if (release.prerelease && /-beta\.[0-9]+$/.test(release.tag_name || '')) return null;
   if (typeof release.tag_name !== 'string' || typeof release.published_at !== 'string'
     || !Number.isFinite(Date.parse(release.published_at)) || !Array.isArray(release.assets)) {
     fail('GitHub release metadata is invalid');
   }
   parseManifest(manifest, release.tag_name, repository);
+  if (manifest.buildSource !== 'local' && release.prerelease !== (release.tag_name !== `v${manifest.baseVersion}`)) fail('release prerelease state does not match tag');
   const assets = new Map();
   for (const asset of release.assets) {
     if (!asset || typeof asset.name !== 'string' || !Number.isSafeInteger(asset.size) || asset.size < 0
@@ -181,7 +184,8 @@ async function fetchReleaseRecordsWithGh(repository, options = {}) {
   if (!Array.isArray(releases)) fail('GitHub releases response must be an array');
   const records = [];
   for (const release of releases) {
-    if (!release || release.draft || release.prerelease !== true || !Array.isArray(release.assets)) continue;
+    if (!release || release.draft || typeof release.prerelease !== 'boolean' || !Array.isArray(release.assets)) continue;
+    if (release.prerelease && /-beta\.[0-9]+$/.test(release.tag_name || '')) continue;
     const manifestAsset = release.assets.find(asset => asset && asset.name === 'release-manifest.json');
     if (!manifestAsset) continue;
     if (typeof release.tag_name !== 'string' || typeof manifestAsset.browser_download_url !== 'string'
