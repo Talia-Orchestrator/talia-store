@@ -3,22 +3,22 @@
   "releases": [
     {
       "schemaVersion": 1,
-      "version": "0.18.1",
-      "baseVersion": "0.18.1",
+      "version": "0.19.0",
+      "baseVersion": "0.19.0",
       "channel": "main",
-      "commit": "86d9f559d57458d6b1cd181bc9a221a7819683cb",
-      "runNumber": 51,
+      "commit": "a6e7bcebbc8ed9a50fe4aba0181582276f0ec2f9",
+      "runNumber": 52,
       "runAttempt": 1,
-      "publishedAt": "2026-12-04T16:34:23Z",
-      "releaseUrl": "https://github.com/Talia-Orchestrator/talia-store/releases/tag/v0.18.1",
+      "publishedAt": "2026-12-04T18:16:27Z",
+      "releaseUrl": "https://github.com/Talia-Orchestrator/talia-store/releases/tag/v0.19.0",
       "platforms": {
         "darwin-arm64": {
           "files": [
             {
-              "name": "Talia-0.18.1-mac-arm64.dmg",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.1/Talia-0.18.1-mac-arm64.dmg",
-              "size": 489080118,
-              "sha256": "f4c8085350bc16a42ccfa55919a54f224e513722649697e9a522d7bf3493f97f"
+              "name": "Talia-0.19.0-mac-arm64.dmg",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.19.0/Talia-0.19.0-mac-arm64.dmg",
+              "size": 489101656,
+              "sha256": "edf3ac39da046c23460be4be46c60618d3a3fd7547b74da83ed98a8e798c0886"
             }
           ],
           "automaticUpdate": false
@@ -26,16 +26,16 @@
         "win32-x64": {
           "files": [
             {
-              "name": "Talia-0.18.1-win-x64-portable.exe",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.1/Talia-0.18.1-win-x64-portable.exe",
-              "size": 374869228,
-              "sha256": "89cd1855be4197d5de0766bdd7e9e3e1401fa30c5626b590cb7303ac9dc4fb90"
+              "name": "Talia-0.19.0-win-x64-portable.exe",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.19.0/Talia-0.19.0-win-x64-portable.exe",
+              "size": 374898875,
+              "sha256": "8be89319a04855169861a32b80c77a4dd742007747e2ae07c56b2dca36e83b2a"
             },
             {
-              "name": "Talia-0.18.1-win-x64-setup.exe",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.1/Talia-0.18.1-win-x64-setup.exe",
-              "size": 419154961,
-              "sha256": "221dc3188a65719ce4b797ee712966ddece964842d4de9683a46cc09ba3a6584"
+              "name": "Talia-0.19.0-win-x64-setup.exe",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.19.0/Talia-0.19.0-win-x64-setup.exe",
+              "size": 419158342,
+              "sha256": "209b2c532a1c8d74c62987a405921d149d2935dc962f2340a2ad15d2d05f2b20"
             }
           ],
           "automaticUpdate": false
@@ -43,16 +43,16 @@
         "linux-x64": {
           "files": [
             {
-              "name": "Talia-0.18.1-linux-amd64.deb",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.1/Talia-0.18.1-linux-amd64.deb",
-              "size": 429707248,
-              "sha256": "4b102c2dfdebfde25d073c61217709680cdcf129b79b95409afba9d47510b500"
+              "name": "Talia-0.19.0-linux-amd64.deb",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.19.0/Talia-0.19.0-linux-amd64.deb",
+              "size": 429712124,
+              "sha256": "11757767734ddd6cfb0ff85b993a7fba2f249a7c4a4f86c07db36dc9d55565e5"
             },
             {
-              "name": "Talia-0.18.1-linux-x86_64.AppImage",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.18.1/Talia-0.18.1-linux-x86_64.AppImage",
-              "size": 540078971,
-              "sha256": "1200fb95d5630cf642736a55e4a7745c27595307079a4e53040dac64eebf7dc9"
+              "name": "Talia-0.19.0-linux-x86_64.AppImage",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.19.0/Talia-0.19.0-linux-x86_64.AppImage",
+              "size": 540086413,
+              "sha256": "1ed727fc98ede616976cfeb133923ef599919b2817a5afe4eb1ccb11be6fc241"
             }
           ],
           "automaticUpdate": true
