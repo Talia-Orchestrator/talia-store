@@ -3,31 +3,39 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
-## Store 2026-12-02 — Fix compatibilità `minHostVersion` (no rebuild app)
+## 0.18.1 — Profili, copie personali e permessi più precisi
 
-- I pacchetti `atlassian-bitbucket` 1.4.1 e `atlassian-bitbucket-datacenter` 1.3.1
-  dichiarano ora `minHostVersion = 0.18.0-main.49.1` (build prerelease esatta della
-  release host pubblicata). Il minimo stabile `0.18.0` precedente non era mai
-  soddisfatto dal confronto semver dell'app (prerelease < stabile) e mostrava
-  "Aggiorna l'app" anche con Talia 0.18.0 installata.
-- Gate `HOST_DISCOVERY_SUPPORT_VERSION` allineato alla stessa build; ora richiede
-  uguaglianza con la build esatta (non più `>=`).
-- Nessuna modifica host, nessun nuovo build/release app; la firma catalogo va
-  rigenerata alla pubblicazione.
-
-## 0.18.0-main.49.1+46298caaf9cf
+Queste note descrivono le principali modifiche dalla versione stabile precedente, comprese le funzionalità sperimentate nel canale Alfa.
 
 ### Novità
-- **Connection per-repository** — i connettori Bitbucket Cloud e Data Center possono ora elencare le risorse tramite discovery (`owner/repository` su Cloud; `project` e `project/repository` su Data Center), aggiungerle con il pulsante **+** e assegnare per ciascuna **Lettura** o **Lettura e scrittura**.
-- **Enforcement per-repo** — le scritture su una risorsa senza permesso vengono rifiutate (`connector_operation_not_allowed`); il default è sola lettura e gli aggiornamenti legacy vengono migrati a sola lettura, senza elevazione implicita.
-- **Primo setup token → discovery** — il token appena digitato viene usato subito per la discovery (bozza cifrata protetta), senza richiedere un binding preliminare.
+
+- **Canale di aggiornamento** — In Impostazioni → Generali puoi scegliere Stabile o Anteprima; la scelta si applica al riavvio. Stabile non mostra le beta e il passaggio da Anteprima a Stabile attende una versione uguale o successiva.
+
+- **Profili locali** — Dal menu dell’app puoi creare o scegliere un profilo e riavviare Talia con i relativi dati e sessioni del browser. Le installazioni Alfa già esistenti conservano i propri profili separati.
+- **Copie personali dallo Store** — Puoi adattare skill e agenti idonei senza cambiare l'originale. Per un agente puoi scegliere se copiare anche la memoria. Anche i flussi di modifica delle app Store e del manuale in Biblioteca possono proporre una copia. Le copie hanno un'identità distinta e non ricevono gli aggiornamenti dell'originale. Per alcune skill precedenti sono disponibili archivi di sicurezza che non diventano skill attivabili.
+- **Skill del progetto** — Gli agenti trovano le skill versionate nel workspace principale del progetto, per esempio in `.talia/skills/<nome>/SKILL.md`. Le modifiche sono visibili dal turno successivo.
+- **Cartelle e comandi** — In tutti e tre i livelli di Fiducia l'accesso resta entro le cartelle autorizzate. La richiesta appare in Talia con percorso, motivo, livello e ambito. Puoi concedere accesso in sola lettura o in lettura e scrittura per chat, progetto o tutte le chat, e gestirlo dalla barra laterale. Le cartelle trascinate in chat partono in sola lettura. Una lettura fuori ambito può richiedere il consenso per un singolo file. I comandi della shell usano il confinamento della piattaforma, con protezioni aggiuntive per i percorsi riservati su macOS. I file generati nelle chat di progetto restano nella cartella del progetto.
+- **Worktree Git** — La tendina della chat mostra il checkout associato. Dalla scheda Git puoi confrontare worktree e rami, aprire la finestra di associazione e selezionare insieme i worktree idonei alla pulizia. Il flusso di lavoro guidato consente di aprire un worktree per una modifica e scegliere come chiuderlo. Prima di rimuovere un worktree, Talia ricontrolla le associazioni e la presenza di file ignorati come `.env`.
+- **Partecipanti e Team** — Il pannello Partecipanti distingue la configurazione della chat dal preset condiviso. Puoi salvare la configurazione come nuovo team o scegliere esplicitamente di aggiornare un preset esistente. Le revisioni rilevano i conflitti con modifiche più recenti.
+- **Moduli e input** — Le richieste strutturate di chat e agenti supportano slider numerici a valore singolo o a intervallo e campi nativi per data, ora, email e URL. Il valore iniziale dello slider non vale come risposta.
+- **Bitbucket** — Puoi cercare i repository dell'istanza configurata e scegliere su quali consentire la scrittura, mantenendo la lettura sui repository selezionati. Le vecchie autorizzazioni di scrittura Bitbucket vanno confermate di nuovo. I permessi Jira e Confluence esistenti non vengono cambiati.
+- **Connettori Orkas dismessi** — Le connessioni storiche restano consultabili in sola lettura e non vengono revocate sul servizio remoto. Per nuove connessioni restano disponibili Talia Store, le integrazioni dirette Figma e Atlassian e i connettori MCP personalizzati.
 
 ### Correzioni
-- **Discovery sicura** — solo GET HTTPS stesso origin, redirect disabilitati, pagine limitate, `pageSize`/`pagelen`/`limit` applicati, allowlist fail-closed e nessuna elevazione oltre il token.
 
-### Note
-- Il collaudo end-to-end su rete Bitbucket reale resta a carico dell'utente; i test automatici usano forme mock.
-- La release host abilita la UX di discovery; gli host precedenti mantengono il fallback fail-closed (sola lettura).
+- **Aggiornamenti e recupero dello Store** — Talia controlla periodicamente gli aggiornamenti ufficiali e applica quelli idonei. Se rileva contenuti modificati o non verificabili, evita di sostituirli automaticamente. Gli errori di recupero sono isolati per risorsa e, per le skill precedenti idonee, puoi ritentare dalla scheda Store. Nuove dipendenze o nuovi connettori restano da esaminare.
+- **App salvate** — L'agente che crea un'app può salvarla in App e aggiornarla senza duplicarla. Le attività di modifica sono legate a una revisione per evitare di sovrascrivere cambiamenti più recenti. Salvare non equivale a pubblicare.
+- **Immagini nei modelli** — Il selettore e la chat usano le stesse indicazioni sul supporto agli allegati immagine, anche per i profili personalizzati. La consultazione offline dei modelli Codex non avvia una ricerca di rete.
+- **Browser interno** — Il menu apre gli strumenti di sviluppo della sola scheda attiva. In caso di errore di certificato, Talia mostra il problema e può chiedere una conferma esplicita. Se confermi, la scheda usa una sessione isolata senza i cookie e gli accessi già salvati. La deroga scade dopo al massimo cinque minuti e vale solo per l'origine e il certificato confermati. Le altre origini sono bloccate nella sessione isolata.
+- **Chat e interfaccia** — Dopo un blocco operativo gli agenti possono presentare una scelta strutturata quando serve una decisione. Il selettore Team resta stabile quando riceve eventi duplicati. Nella barra laterale stretta il contrassegno Alfa e il contatore delle attività lasciano visibile «Nuova attività». La finestra delle note di rilascio mostra la formattazione Markdown.
+- **Installazione su Windows e Linux** — Corretta la sincronizzazione dei file temporanei durante l'installazione di risorse Store su Windows. Su Linux il pacchetto Debian Alfa mantiene la dipendenza da Bubblewrap e conserva un'unica copia del modulo SQLite richiesto da Electron.
+
+### Verifiche e limiti
+
+- I test automatici coprono permessi, shell e flussi Store. Su macOS sono stati provati anche il cambio profilo e il recupero Store con profili sintetici. Nessun profilo reale è stato migrato e alcune installazioni precedenti possono richiedere una scelta manuale.
+- **Windows** — La shell confinata lavora su una copia privata del progetto e richiede un volume NTFS con supporto alle transazioni per riportare le modifiche approvate nel progetto originale. La copia è soggetta a limiti di dimensione. Le sessioni della shell sganciate dalla chat e la rimozione di directory preesistenti restano fuori supporto. Restano da collaudare il pacchetto Windows su NTFS e il caso reale di installazione dallo Store.
+- **Linux** — Il pacchetto Debian amd64 è stato costruito, installato e rimosso in emulazione. Restano da verificare l'avvio grafico e il confinamento su un desktop Linux nativo. Il DEB di Alfa è distinto dal canale stabile.
+- Bitbucket è stato provato con risposte simulate, non su istanze Cloud o Data Center reali. Il supporto immagini non è stato collaudato con provider live.
 
 ## 0.18.0 — Discovery e permessi per-repository Bitbucket
 
