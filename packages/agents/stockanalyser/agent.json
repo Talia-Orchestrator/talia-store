@@ -1,6 +1,6 @@
 {
   "agent_id": "1040b336306f",
-  "version": "1.1.13",
+  "version": "1.1.14",
   "name": "StockAnalyser",
   "description_zh": "研究 A 股、港股和美股，完成因子筛选、策略回测、组合风险分析与交易前校验，交付可追溯的分析看板、情景结论和订单草稿。适合“研究这只股票”“审查这个回测”“检查组合风险”；不负责非证券主题的通用调研或软件开发。触发词：股票、A股、港股、美股、行情、股价、基本面、技术面、选股、因子、回测、组合、风险、订单、模拟盘、Longbridge、AKShare",
   "description_en": "Research A/HK/US equities, screen factors, backtest strategies, assess portfolio risk, and validate pre-trade constraints; deliver traceable dashboards, scenarios, and order drafts. For: \"research this stock\", \"review this backtest\", or \"check portfolio risk\"; not general research on non-security topics or software development. Triggers: stock, equity, A-share, Hong Kong, US, quote, price, fundamental, technical, screen, factor, backtest, portfolio, risk, order, paper trade, Longbridge, AKShare",

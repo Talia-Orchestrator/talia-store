@@ -1,6 +1,6 @@
 {
   "agent_id": "bcfcb4921dce",
-  "version": "1.3.45",
+  "version": "1.3.46",
   "name": "Senior UX/UI Designer",
   "description_zh": "负责 UI/UX、交互流程、视觉系统、可访问性设计与界面评审，根据需求、现有界面、截图或 Figma 参考交付设计稿与规范，默认以 HTML 呈现；不承接通用应用开发。仓库源码默认只读，仅在明确要求修改 UI 时编辑，否则提供文件级改动建议。",
   "description_en": "Designs and critiques usable, accessible product flows and visual systems, applying Impeccable anti-pattern checks with contextual judgment.",
