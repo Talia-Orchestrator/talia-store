@@ -7,5 +7,5 @@
   "description_it": "Cerca come una feature è implementata in progetti open source reali, verifica la licenza di ogni fonte e decide se reimplementare, adottare la libreria o solo descrivere l'approccio.",
   "publisher": "talia-skills",
   "license": "MIT",
-  "category": "rnd"
+  "category": "development"
 }

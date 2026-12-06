@@ -56,8 +56,11 @@ function buildCategoryIndex(root) {
     packages.push({ id: item.id, kind: item.kind, version: item.version, category: manifest.category });
   }
   packages.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  // `parent` compare solo sulle categorie figlie, così l'albero resta a due livelli.
-  const categories = RESOURCE_CATEGORIES.map(({ code, sort_order, label_en, label_it, parent }) => ({ code, sort_order, label_en, label_it, ...(parent ? { parent } : {}) }));
+  // Solo le categorie con almeno un agente o una skill pubblicati: gli utenti non vedono categorie vuote.
+  // Un genitore è incluso se ha almeno una figlia usata; `parent` compare solo sulle figlie.
+  const used = new Set(packages.map(row => row.category));
+  const visible = RESOURCE_CATEGORIES.filter(entry => used.has(entry.code) || RESOURCE_CATEGORIES.some(child => child.parent === entry.code && used.has(child.code)));
+  const categories = visible.map(({ code, sort_order, label_en, label_it, parent }) => ({ code, sort_order, label_en, label_it, ...(parent ? { parent } : {}) }));
   const payload = { format: FORMAT, catalog_sha256: sha256(catalogBytes), categories, packages };
   return Buffer.from(`${JSON.stringify(payload, null, 2)}\n`, 'utf8');
 }

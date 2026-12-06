@@ -7,7 +7,7 @@
   "description_it": "Traduce obiettivi, comportamento esistente e problemi utente in requisiti e criteri di accettazione verificabili senza inventare lo scope.",
   "publisher": "talia-agents",
   "license": "MIT",
-  "category": "rnd",
+  "category": "development",
   "dependencies": [
     {
       "kind": "skill",

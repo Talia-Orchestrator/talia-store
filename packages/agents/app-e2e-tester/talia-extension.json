@@ -7,7 +7,7 @@
   "description_it": "Verifica percorsi utente e regressioni, isola i guasti e riporta prove con limiti precisi.",
   "publisher": "talia-agents",
   "license": "MIT",
-  "category": "rnd",
+  "category": "development",
   "dependencies": [
     {
       "kind": "skill",

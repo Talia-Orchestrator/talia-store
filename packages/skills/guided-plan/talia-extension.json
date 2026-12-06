@@ -6,6 +6,6 @@
   "description": "Guide a request into a confirmed action plan: ask targeted questions, gather requirements, present the plan, then execute it on approval or save the prompt for later.",
   "publisher": "talia-skills",
   "license": "MIT",
-  "category": "general",
+  "category": "documents",
   "description_it": "Guida una richiesta verso un piano di azione confermato: raccoglie requisiti e domande mirate, presenta il piano e lo esegue soltanto dopo approvazione."
 }
