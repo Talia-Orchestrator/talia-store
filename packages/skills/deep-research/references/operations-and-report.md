@@ -27,7 +27,7 @@ After every fetch batch, append one JSON object for every attempted call to
 `fetch_ledger.jsonl`, including failed, cached, or repeated attempts, then run:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" deep-research caps -- --op account --plan caps_plan.json --fetch-ledger fetch_ledger.jsonl --out account_output.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" deep-research caps -- --op account --plan caps_plan.json --fetch-ledger fetch_ledger.jsonl --out account_output.json
 ```
 
 Each valid fetch row consumes one fetch attempt under that saved budget; search
@@ -189,7 +189,7 @@ payload merely to remove non-material warnings.
 Generate the compact report once with:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" deep-research citations -- --op verify --input citations_input.json --out citations_output.json --report-out RESEARCH-<topic>.md
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" deep-research citations -- --op verify --input citations_input.json --out citations_output.json --report-out RESEARCH-<topic>.md
 ```
 
 Replace `<topic>` with a short slug of this research question, so the report

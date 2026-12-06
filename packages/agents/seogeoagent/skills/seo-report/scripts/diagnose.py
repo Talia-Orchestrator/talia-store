@@ -149,7 +149,7 @@ def _run_samples(urls: list[str], out_dir: Path) -> list[dict]:
 def main(argv: list[str]) -> dict:
     parser = argparse.ArgumentParser(prog="seo-report diagnose")
     parser.add_argument("--crawl", required=True, help="existing root seo-crawl JSON")
-    parser.add_argument("--out-dir", default=".orkas-seo-audit")
+    parser.add_argument("--out-dir", default=".talia-seo-audit")
     parser.add_argument("--sample-url", action="append", default=[])
     parser.add_argument("--include-cwv", action="store_true")
     args = parser.parse_args(argv)

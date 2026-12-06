@@ -63,7 +63,7 @@ not synthesize one narration blob and describe it afterward.
    present. Record line status/paths and the top-level draft/video paths in the
    plan. Never pre-bake one large narration file.
 5. **Self-check before presenting.** Validate the plan with
-   `"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" stage-plan video_plan -- --op validate --plan project/plan.json`.
+   `"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" stage-plan video_plan -- --op validate --plan project/plan.json`.
    Every narration line must have a produced path and an observed-frame/transcript-aligned
    window, coverage must approximate the whole clip, and
    `project/render/video.mp4` must exist.

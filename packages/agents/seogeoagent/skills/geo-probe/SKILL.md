@@ -27,7 +27,7 @@ Measure whether AI answer engines surface a brand. Split because a skill can't r
 
 1) Generate queries:
 ```
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" geo-probe geo_probe -- --op queries --input <crawl.json> [--brand X] [--domain x.com] [--competitors "A,B"]
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" geo-probe geo_probe -- --op queries --input <crawl.json> [--brand X] [--domain x.com] [--competitors "A,B"]
 ```
 → `{ ok, data: { brand, domain, competitors, context_terms, queries:[{query, kind, intent}] } }`
 
@@ -39,7 +39,7 @@ never tested. Branded rows are kept only to separate "nobody recommends us" from
 
 1b) Validate agent- or user-supplied candidates before probing with them:
 ```
-echo '{"brand":"Orkas","domain":"orkas.ai","candidates":["best ai agent tools for teams","..."]}' | "$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" geo-probe geo_probe -- --op filter
+echo '{"brand":"Talia","domain":"orkas.ai","candidates":["best ai agent tools for teams","..."]}' | "$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" geo-probe geo_probe -- --op filter
 ```
 → `{ ok, data: { kept:[...], rejected:[{query, reason}] } }`. Rejects a query that
 carries the brand or domain core, duplicates, is under 3 or over 12 words, uses a
@@ -53,13 +53,13 @@ The `queries` op also returns `context_terms` (distinctive page-vocabulary words
 
 3) Score the answers (pass the payload on stdin or `--input`):
 ```
-echo '{"brand":"Orkas","domain":"orkas.ai","competitors":["Cursor"],"context_terms":["ai","agent","desktop"],"answers":[{"query":"...","model":"...","mode":"retrieval","text":"..."}]}' | "$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" geo-probe geo_probe -- --op score
+echo '{"brand":"Talia","domain":"orkas.ai","competitors":["Cursor"],"context_terms":["ai","agent","desktop"],"answers":[{"query":"...","model":"...","mode":"retrieval","text":"..."}]}' | "$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" geo-probe geo_probe -- --op score
 ```
 → `{ ok, data: { share_of_voice, share_of_voice_basis, unbranded, branded_control, share_of_voice_all_answers, citation_rate, brand_mentions, domain_citations, ambiguous_mentions, competitor_share, context_terms, per_answer:[...], data_tier, note } }`
 
 4) Gate off-site references before naming them as the brand's:
 ```
-echo '{"brand":"Floatboat","domain":"floatboat.ai","context_terms":["calendar","agent"],"references":[{"url":"https://www.g2.com/products/floatbot/reviews","title":"Floatbot Reviews 2026"}]}' | "$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" geo-probe geo_probe -- --op disambiguate
+echo '{"brand":"Floatboat","domain":"floatboat.ai","context_terms":["calendar","agent"],"references":[{"url":"https://www.g2.com/products/floatbot/reviews","title":"Floatbot Reviews 2026"}]}' | "$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" geo-probe geo_probe -- --op disambiguate
 ```
 → `{ ok, data: { references_checked, citable, verdict_counts, references:[{url, verdict, data_tier, near_miss_tokens, context_hits}], data_tier, note } }`
 
@@ -84,7 +84,7 @@ tie as a different entity — do not drop it silently.
   is the un-split number, kept for comparison only; do not headline it. When a
   probe set carried no unbranded row, `share_of_voice_basis` says so instead of
   presenting the branded average as a clean score.
-- `share_of_voice` counts only **corroborated product mentions**: the answer cites the domain, OR the brand token appears together with a page-context term. A brand-token hit with no context term and no domain is **`ambiguous`** (likely a homonym, e.g. "Orkas" → orcas/whales) and is excluded from share_of_voice (surfaced as `ambiguous_mentions`). Without `context_terms`, it falls back to counting any brand-token hit.
+- `share_of_voice` counts only **corroborated product mentions**: the answer cites the domain, OR the brand token appears together with a page-context term. A brand-token hit with no context term and no domain is **`ambiguous`** (likely a homonym, e.g. "Talia" → orcas/whales) and is excluded from share_of_voice (surfaced as `ambiguous_mentions`). Without `context_terms`, it falls back to counting any brand-token hit.
 - `citation_rate` counts sourced domain citations and is the most reliable signal.
 - `disambiguate` **cannot return `Measured`**, at any verdict. A page the target site does not control is someone else's statement about it, so an off-site reference is `Estimated` at best and `unverified` when uncorroborated.
 - `data_tier` is `Measured` only when every answer came from a retrieval-capable model, otherwise `Estimated`. Always report which it is — never present a parametric-memory mention as a real citation.

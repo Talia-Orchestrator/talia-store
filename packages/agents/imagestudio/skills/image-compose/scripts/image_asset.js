@@ -259,10 +259,10 @@ async function externalTransform(root, request, kind) {
   const temporary = `${output}.${process.pid}.${Date.now()}.tmp${path.extname(output) || '.png'}`;
   let command; let args; let engine;
   if (kind === 'remove_background') {
-    command = safeCommand(process.env.ORKAS_REMBG_BIN, 'ORKAS_REMBG_BIN', 'rembg');
+    command = safeCommand(process.env.TALIA_REMBG_BIN, 'TALIA_REMBG_BIN', 'rembg');
     args = ['i', input, temporary]; engine = 'rembg';
   } else {
-    command = safeCommand(process.env.ORKAS_REALESRGAN_BIN, 'ORKAS_REALESRGAN_BIN');
+    command = safeCommand(process.env.TALIA_REALESRGAN_BIN, 'TALIA_REALESRGAN_BIN');
     const scale = integer(request.scale === undefined ? 4 : request.scale, 'scale', 2, 4);
     const model = String(request.model || 'realesrgan-x4plus').trim();
     if (!/^[A-Za-z0-9._-]{1,80}$/.test(model)) fail('E_IMAGE_ASSET_ARGUMENT', 'model is invalid');
@@ -288,9 +288,9 @@ async function externalTransform(root, request, kind) {
 
 async function capabilities() {
   const sharp = await sharpFactory();
-  const rembg = await runCommand(safeCommand(process.env.ORKAS_REMBG_BIN, 'ORKAS_REMBG_BIN', 'rembg'), ['--version'], 2_000);
-  let realesrgan = { ok: false, detail: 'ORKAS_REALESRGAN_BIN is not configured' };
-  if (String(process.env.ORKAS_REALESRGAN_BIN || '').trim()) realesrgan = await runCommand(safeCommand(process.env.ORKAS_REALESRGAN_BIN, 'ORKAS_REALESRGAN_BIN'), ['-v'], 2_000);
+  const rembg = await runCommand(safeCommand(process.env.TALIA_REMBG_BIN, 'TALIA_REMBG_BIN', 'rembg'), ['--version'], 2_000);
+  let realesrgan = { ok: false, detail: 'TALIA_REALESRGAN_BIN is not configured' };
+  if (String(process.env.TALIA_REALESRGAN_BIN || '').trim()) realesrgan = await runCommand(safeCommand(process.env.TALIA_REALESRGAN_BIN, 'TALIA_REALESRGAN_BIN'), ['-v'], 2_000);
   return {
     ok: true,
     op: 'capabilities',

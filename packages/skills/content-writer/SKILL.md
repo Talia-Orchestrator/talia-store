@@ -95,7 +95,7 @@ snippets as discovery only, not evidence.
   Never invent a date or treat a bare snippet as retrieved evidence. A
   successful same-turn write needs no verification read.
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" content-writer research_gate -- RESEARCH_LEDGER.json --format json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" content-writer research_gate -- RESEARCH_LEDGER.json --format json
 ```
 
 - Run the gate once after the final collection ledger when the packaged runner

@@ -40,8 +40,8 @@ Declare one final source: `entry` for an HTML composition, or `raster_source` fo
 Do not add native `image_studio` operations for authoring libraries. Run these private skill scripts through the generic skill runner; they can ship independently from the application security kernel:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" image-compose structured_visual -- --project project/image --input chart.json --output assets/chart.svg
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" image-compose image_asset -- --project project/image --request asset-request.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" image-compose structured_visual -- --project project/image --input chart.json --output assets/chart.svg
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" image-compose image_asset -- --project project/image --request asset-request.json
 ```
 
 Use `structured_visual` for deterministic `diagram`, `bar`, `line`, and `donut` SVGs. Read [structured-visuals.md](references/structured-visuals.md) before writing its JSON input. The output is static local SVG with no script, CDN, browser library, or model call. Use it for Mermaid/ECharts-class needs when a structured chart or graph is enough; author custom SVG when the visual idea needs an irregular editorial composition.
@@ -51,7 +51,7 @@ Use `image_asset` with a project-local request JSON:
 - `capabilities`: report Sharp, optional `rembg`, and optional host-configured Real-ESRGAN.
 - `process`: Sharp-backed orientation, resize, crop, extend, rotate, blur/sharpen, flatten/trim, format conversion, and compositing.
 - `remove_background`: use host-managed `rembg` only when capability evidence says available.
-- `upscale`: use host-managed `ORKAS_REALESRGAN_BIN` only when capability evidence says available. This is local enhancement and does not consume the paid image-generation budget.
+- `upscale`: use host-managed `TALIA_REALESRGAN_BIN` only when capability evidence says available. This is local enhancement and does not consume the paid image-generation budget.
 
 Never install packages, download weights, or start a service. Keep input, request, and output paths inside the project. Prefer a new output path; set `overwrite:true` only for an explicitly replaceable intermediate.
 

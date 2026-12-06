@@ -104,7 +104,7 @@ const HAND_OFF = {
  *  no environment value. Without one (standalone use, an older host) a single
  *  budget spans runs and resets only when the check passes. */
 function currentRunKey() {
-  const token = String(process.env.ORKAS_RUN_TOKEN || '').trim();
+  const token = String(process.env.TALIA_RUN_TOKEN || '').trim();
   return token ? crypto.createHash('sha256').update(token).digest('hex').slice(0, 16) : '';
 }
 

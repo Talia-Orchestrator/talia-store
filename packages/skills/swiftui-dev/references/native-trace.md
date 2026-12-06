@@ -13,7 +13,7 @@ Required:
 - `xcrun xctrace` for recording and exporting traces.
 - `xcrun atos` for symbolication.
 - `vmmap` to find the runtime `__TEXT` load address.
-- A working Orkas Skill Runner; it selects Python 3 for the included `.py` scripts.
+- A working Talia Skill Runner; it selects Python 3 for the included `.py` scripts.
 - App binary with matching symbols.
 - Permission to launch or attach to the target process.
 
@@ -46,24 +46,24 @@ test -x /path/App.app/Contents/MacOS/App
 
 The PID check must succeed, and the reported process executable must resolve to the app binary whose symbols will be used. When a dSYM is supplied, compare its UUID with the app binary using `dwarfdump --uuid` before recording; do not interpret symbolicated hotspots when the UUIDs differ.
 
-All included scripts must be invoked through the standard Orkas Skill Runner. Do not bypass it with a direct interpreter invocation or a relative path into the skill's script directory.
+All included scripts must be invoked through the standard Talia Skill Runner. Do not bypass it with a direct interpreter invocation or a relative path into the skill's script directory.
 
 3. Record Time Profiler:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" swiftui-dev record_time_profiler -- --attach <pid> --trace /tmp/App.trace --duration 90s
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" swiftui-dev record_time_profiler -- --attach <pid> --trace /tmp/App.trace --duration 90s
 ```
 
 or:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" swiftui-dev record_time_profiler -- --launch /path/App.app/Contents/MacOS/App --trace /tmp/App.trace --duration 90s
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" swiftui-dev record_time_profiler -- --launch /path/App.app/Contents/MacOS/App --trace /tmp/App.trace --duration 90s
 ```
 
 4. Extract samples:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" swiftui-dev extract_time_samples -- --trace /tmp/App.trace --output /tmp/time-sample.xml
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" swiftui-dev extract_time_samples -- --trace /tmp/App.trace --output /tmp/time-sample.xml
 ```
 
 5. Get runtime `__TEXT` load address while the app is running:
@@ -81,7 +81,7 @@ vmmap <pid> | grep -m1 "__TEXT"
 6. Symbolicate and rank hotspots:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" swiftui-dev top_hotspots -- --samples /tmp/time-sample.xml \
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" swiftui-dev top_hotspots -- --samples /tmp/time-sample.xml \
   --binary /path/App.app/Contents/MacOS/App \
   --load-address 0x100000000 \
   --top 30

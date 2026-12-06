@@ -39,7 +39,7 @@ separate setup command.
 For the Agent's fixed audit workspace, the canonical first call is:
 
 ```
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-crawl crawl -- "<url>" --out .orkas-seo-audit/crawl.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-crawl crawl -- "<url>" --out .talia-seo-audit/crawl.json
 ```
 
 A terminal HTTP 4xx is evidence and is not retried. A transient network or 5xx
@@ -47,7 +47,7 @@ failure gets at most one retry for the exact URL; after that, record the
 coverage limitation instead of switching tools or broadening the request.
 
 ```
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-crawl crawl -- <url> [--timeout 20] [--user-agent "<ua>"] [--no-robots]
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-crawl crawl -- <url> [--timeout 20] [--user-agent "<ua>"] [--no-robots]
 ```
 
 - `<url>` (required): absolute http(s) URL.
@@ -69,7 +69,7 @@ coverage limitation instead of switching tools or broadening the request.
 For a local source file or an APPLY re-test, use the same shipped Skill Runner:
 
 ```
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-crawl crawl -- --file <html-file> [--base-url <verified-target-origin>]
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-crawl crawl -- --file <html-file> [--base-url <verified-target-origin>]
 ```
 
 - `--file` reads local HTML without network access, so `status_code`, `https`, `is_indexable`, `redirect_chain` and `response_time_ms` come back `null` and the page carries `source: "file"`. Downstream leaves the dimensions that need those fields unscored and names them; report them as not assessed, never as passing.
@@ -77,7 +77,7 @@ For a local source file or an APPLY re-test, use the same shipped Skill Runner:
   redirects, reachability, or indexability. Guide the user to request a live
   check for those HTTP facts; do not present that suggestion as a check of
   indexing, rankings, traffic, or conversion.
-- `--base-url` resolves relative links and canonicals against the target site's verified origin. Derive that origin from the user's URL, crawl result, Search Console property, or repository configuration; never substitute an unrelated example domain. `https://orkas.ai` and `https://orkas.work` are valid only for those Orkas-owned targets.
+- `--base-url` resolves relative links and canonicals against the target site's verified origin. Derive that origin from the user's URL, crawl result, Search Console property, or repository configuration; never substitute an unrelated example domain. `https://orkas.ai` and `https://talia.work` are valid only for those Talia-owned targets.
 - Before an APPLY write, read the real source, show the per-file diff/TODO/leading indicator, and obtain confirmation unless the user already authorized those specific batch edits.
 
 ## Expected output

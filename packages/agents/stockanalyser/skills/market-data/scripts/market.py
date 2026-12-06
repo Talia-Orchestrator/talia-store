@@ -18,7 +18,7 @@ from stock import StockError, _emit, normalize_symbol
 
 TENCENT_URL = "https://qt.gtimg.cn/q={symbol}"
 SINA_URL = "https://hq.sinajs.cn/list={symbol}"
-USER_AGENT = "Mozilla/5.0 (compatible; Orkas-StockAnalyser/1.0)"
+USER_AGENT = "Mozilla/5.0 (compatible; Talia-StockAnalyser/1.0)"
 PROVIDERS = ("tencent", "sina")
 
 

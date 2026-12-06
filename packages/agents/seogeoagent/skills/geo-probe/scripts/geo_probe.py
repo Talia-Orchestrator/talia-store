@@ -1,6 +1,6 @@
 """geo-probe — GEO visibility probe, split into deterministic halves.
 
-A Python skill cannot reach Orkas's in-process provider_catalog, so the AGENT
+A Python skill cannot reach Talia's in-process provider_catalog, so the AGENT
 supplies the model answers (it calls its own model / web_search per query).
 This skill does the two deterministic halves:
 
@@ -78,7 +78,7 @@ def _topic_terms(page: dict, limit: int = 3) -> list[str]:
 
 def context_terms(crawl_obj: dict, brand: str, domain: str, limit: int = 10) -> list[str]:
     """Distinctive page-vocabulary terms used to disambiguate the brand from a
-    homonym (e.g. 'Orkas' the AI product vs 'orcas' the whale): a brand-token
+    homonym (e.g. 'Talia' the AI product vs 'orcas' the whale): a brand-token
     hit only counts as a real product mention if the answer also carries one of
     these terms (or cites the domain)."""
     page, _ = _data_page(crawl_obj)
@@ -138,8 +138,8 @@ def _topic_terms_excluding_brand(page: dict, brand: str, domain: str, limit: int
     """Topic words with the brand and domain core removed.
 
     `_topic_terms` reads the title and H1, which is exactly where a brand name
-    lives — so the naive topic for "Orkas — multi-agent desktop app" is
-    "orkas multi-agent", and every "unbranded" query built from it silently
+    lives — so the naive topic for "Talia — multi-agent desktop app" is
+    "talia multi-agent", and every "unbranded" query built from it silently
     carries the brand. Caught by smoke-testing the generator before its tests.
     """
     drop = set(_WORD_RE.findall((brand or "").lower()))
@@ -336,7 +336,7 @@ def score_answers(payload: dict) -> dict:
             cited_n += 1
         elif m_brand:
             # With context terms, a brand token needs corroboration or it is a
-            # likely homonym (e.g. "Orkas" -> orcas/whales) -> ambiguous, excluded.
+            # likely homonym (e.g. "Talia" -> orcas/whales) -> ambiguous, excluded.
             if (not context) or corroborated:
                 kind = "mentioned"
                 mentioned_n += 1

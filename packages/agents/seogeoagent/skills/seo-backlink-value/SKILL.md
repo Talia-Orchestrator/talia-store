@@ -70,18 +70,18 @@ order and record the source of every value in `sources`:
 
 Evaluate one offer (payload on stdin or `--input <file>`):
 ```
-echo '{"domain":"example-blog.com","link_type":"guest_post","quoted_price_usd":150,"metrics":{"dr":45,"monthly_traffic":30000,"organic_share":0.62,"traffic_trend":0.05,"domain_age_years":6,"relevance":"high"}}' | "$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-backlink-value backlink_value -- --op evaluate
+echo '{"domain":"example-blog.com","link_type":"guest_post","quoted_price_usd":150,"metrics":{"dr":45,"monthly_traffic":30000,"organic_share":0.62,"traffic_trend":0.05,"domain_age_years":6,"relevance":"high"}}' | "$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-backlink-value backlink_value -- --op evaluate
 ```
 With public proxies instead of provider metrics:
 ```
-echo '{"domain":"example-blog.com","link_type":"guest_post","quoted_price_usd":150,"proxies":{"tranco_rank":120000,"tranco_history":[{"date":"2026-08-10","rank":131000},{"date":"2026-09-08","rank":120000}],"rdap_registration":"2018-04-02T00:00:00Z","site_results":860}}' | "$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-backlink-value backlink_value -- --op evaluate
+echo '{"domain":"example-blog.com","link_type":"guest_post","quoted_price_usd":150,"proxies":{"tranco_rank":120000,"tranco_history":[{"date":"2026-08-10","rank":131000},{"date":"2026-09-08","rank":120000}],"rdap_registration":"2018-04-02T00:00:00Z","site_results":860}}' | "$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-backlink-value backlink_value -- --op evaluate
 ```
 → `{ ok, data: { domain, link_type, type_multiplier, metrics, metric_sources:{metric: "supplied"|"<provider>"|"tranco_rank_proxy"|"tranco_history_proxy"|"rdap"|"site_search_proxy"}, gate:{status:"pass"|"avoid"|"insufficient_evidence", reasons[], missing_metrics[]}, quality:{score, tier, components}, market:{bracket, dr_tier, traffic_tier, guest_post_band_usd:{p25, median, p75}, data_tier, basis}, adjustments:[{code, factor, detail}], value_band_usd:{p25, median, p75}, quoted_price_usd, quote:{verdict, detail}, data_tier:"observed_market"|"reference_table"|"public_proxy"|"insufficient_evidence", notes[] } }`
 
 Rank several offers (a shared `market_prices` list applies to every candidate
 that has none of its own):
 ```
-echo '{"market_prices":[90,120,150,220,400],"candidates":[{"domain":"a.example","quoted_price_usd":120,"metrics":{...}},{"domain":"b.example","metrics":{...}}]}' | "$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-backlink-value backlink_value -- --op rank
+echo '{"market_prices":[90,120,150,220,400],"candidates":[{"domain":"a.example","quoted_price_usd":120,"metrics":{...}},{"domain":"b.example","metrics":{...}}]}' | "$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-backlink-value backlink_value -- --op rank
 ```
 → `{ ok, data: { candidates:[{...evaluate result, rank}], buy[], negotiate[], avoid[], needs_metrics[] } }` — passing sites first by quality per dollar, then sites missing metrics, then vetoed sites.
 

@@ -46,8 +46,8 @@ class IntentTest(unittest.TestCase):
 
 class CollectTest(unittest.TestCase):
     def test_own_brand_and_domain_are_discovery_noise(self):
-        got = collect([], [h("orkas review"), h("orkas.ai pricing"), h("best agent tools")],
-                      brand="Orkas", domain="orkas.ai")
+        got = collect([], [h("talia review"), h("orkas.ai pricing"), h("best agent tools")],
+                      brand="Talia", domain="orkas.ai")
         self.assertEqual([r["query"] for r in got["records"]], ["best agent tools"])
         reasons = " ".join(r["reason"] for r in got["rejected"])
         self.assertIn("own brand", reasons)

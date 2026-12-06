@@ -1,7 +1,7 @@
 # blockframe — candy neobrutalist blocks
 
 Adapted from the HyperFrames frame preset `blockframe` (heygen-com/hyperframes,
-Apache-2.0, see `LICENSE-hyperframes.txt`). Changed for Orkas VideoStudio: local
+Apache-2.0, see `LICENSE-hyperframes.txt`). Changed for Talia VideoStudio: local
 font stacks with CJK faces, px sizes with the 22px floor, approved-copy casing,
 and a motion section.
 

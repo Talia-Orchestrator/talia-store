@@ -13,13 +13,13 @@ Run through the available shell tool and the standard Skill runner. Replace
 `adjust-pvalues`, or `exact-total`:
 
 ```sh
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" data-analysis <script> -- --input calculation-input.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" data-analysis <script> -- --input calculation-input.json
 ```
 
 On Windows PowerShell:
 
 ```powershell
-& $env:ORKAS_NODE "$env:ORKAS_PC_DIR/bin/run-skill.cjs" data-analysis <script> -- --input calculation-input.json
+& $env:TALIA_NODE "$env:TALIA_PC_DIR/bin/run-skill.cjs" data-analysis <script> -- --input calculation-input.json
 ```
 
 Use `--json '<JSON object>'` instead of `--input` for small inputs, especially

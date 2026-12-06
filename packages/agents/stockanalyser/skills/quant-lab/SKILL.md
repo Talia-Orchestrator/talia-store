@@ -19,7 +19,7 @@ The compact core supports `sma_cross`, `momentum`, and `rsi_reversion` as
 transparent baselines:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" market-data stock -- backtest --input history.json --strategy sma_cross --fast 20 --slow 60 --cost-bps 8 --slippage-bps 5 --include-series --output result.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" market-data stock -- backtest --input history.json --strategy sma_cross --fast 20 --slow 60 --cost-bps 8 --slippage-bps 5 --include-series --output result.json
 ```
 
 Use the baselines to test a claim, not to stretch the engine into an unsupported

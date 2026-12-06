@@ -35,7 +35,7 @@ For a bounded end-to-end diagnosis, first run `seo-crawl --out` so its compact
 summary supplies representative links, then call this orchestrator once:
 
 ```
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-report diagnose -- --crawl .orkas-seo-audit/crawl.json --out-dir .orkas-seo-audit [--sample-url <url> ...] [--include-cwv]
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-report diagnose -- --crawl .talia-seo-audit/crawl.json --out-dir .talia-seo-audit [--sample-url <url> ...] [--include-cwv]
 ```
 
 It runs root tech/content/schema/GEO/opportunity analysis, audits at most five
@@ -48,7 +48,7 @@ paths. Use `write_file` for the returned `action_plan_md`.
 For report-only assembly from existing inputs:
 
 ```
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-report report -- --audit <audit.json> [--crawl <crawl.json>] [--opportunities <opportunities.json>] [--geo-probe <geo-probe.json>] [--plan <ACTION-PLAN.md>] [--out <dashboard.json>]
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-report report -- --audit <audit.json> [--crawl <crawl.json>] [--opportunities <opportunities.json>] [--geo-probe <geo-probe.json>] [--plan <ACTION-PLAN.md>] [--out <dashboard.json>]
 ```
 
 - `--audit` path to the `seo-tech-audit` JSON (omit or `-` to read stdin).

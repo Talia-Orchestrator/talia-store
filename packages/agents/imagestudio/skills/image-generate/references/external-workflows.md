@@ -6,7 +6,7 @@ All files below stay inside the image project. Endpoints and credentials are hos
 
 Use API-format JSON exported by the user's working ComfyUI installation. Accepted forms are the raw prompt graph, `{ "workflow": { ... } }`, or `{ "prompt": { ... } }`. Optional top-level `output_node_id` and `output_index` select the output deterministically.
 
-Real-ESRGAN, SAM/SAM2, GroundingDINO, IP-Adapter, and ControlNet may be used only when the exported graph already contains working nodes and the host has the corresponding models. Never synthesize a graph around guessed custom-node class names. Orkas dispatches the graph but does not install or certify its nodes.
+Real-ESRGAN, SAM/SAM2, GroundingDINO, IP-Adapter, and ControlNet may be used only when the exported graph already contains working nodes and the host has the corresponding models. Never synthesize a graph around guessed custom-node class names. Talia dispatches the graph but does not install or certify its nodes.
 
 ## InvokeAI
 

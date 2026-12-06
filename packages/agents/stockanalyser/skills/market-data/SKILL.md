@@ -60,9 +60,9 @@ Run only through the private Skill runner, with one runner command per tool
 call:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" market-data market -- quote --symbol 600519.SH
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" market-data history -- fetch --symbol 600519.SH --start 2025-01-01 --end 2026-08-28 --adjust qfq --output history.json
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" market-data stock -- normalize-symbol --symbol 600519
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" market-data market -- quote --symbol 600519.SH
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" market-data history -- fetch --symbol 600519.SH --start 2025-01-01 --end 2026-08-28 --adjust qfq --output history.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" market-data stock -- normalize-symbol --symbol 600519
 ```
 
 `market quote` returns normalized price fields plus source, provider symbol,

@@ -21,7 +21,7 @@ The six Skills are user-task boundaries, not workflow stages. Only the relevant
 Skill plus `market-data` should be loaded for a request. All numeric operations
 share `market-data/scripts/stock.py`, which uses the Python standard library.
 Current quotes use free Tencent/Sina HTTP APIs. The history adapter pins AKShare
-inside the Skill runner's isolated dependency cache, never as an Orkas-wide
+inside the Skill runner's isolated dependency cache, never as a Talia-wide
 dependency. Connected broker data stays behind the connector boundary.
 
 ## Open-source design lineage

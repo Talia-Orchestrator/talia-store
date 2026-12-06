@@ -7,7 +7,7 @@ description_en: Write and render HTML video compositions (manifest, timeline ani
 
 # stage-compose
 
-Author an Orkas HTML composition and turn it into video. In Orkas, lint,
+Author a Talia HTML composition and turn it into video. In Talia, lint,
 inspect, snapshot, draft, and export run through built-in `video_studio`.
 
 All COMPOSE stops and authorization transitions belong to `gate-control`. This
@@ -118,7 +118,7 @@ files need the corresponding repair, rather than restarting the whole sequence.
    delivery, not visual authoring/inspect/snapshot.
 7. Author visual DOM/CSS/SVG and deterministic tweens in the scaffold. Build the
    resolved visible frame first, then animate into it. Keep each scene's tweens
-   inside its `ORKAS-SCENE-MOTION-BEGIN/END` block and target only that section;
+   inside its `TALIA-SCENE-MOTION-BEGIN/END` block and target only that section;
    cross-scene/outside code may render but loses attribution and incremental
    reuse.
 8. Run `composition.inspect`. Repair all independent blocking findings together,

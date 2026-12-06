@@ -15,7 +15,7 @@ the resulting file through the existing output tools.
 The constructor uses the existing Python runtime, no service or installation:
 
 ```sh
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" ecommerce-listing compose_copy -- copy.json --output result.md
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" ecommerce-listing compose_copy -- copy.json --output result.md
 ```
 
 The JSON has exactly `statements` and `parts`. Statements are keyed by your
