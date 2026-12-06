@@ -7,7 +7,7 @@
   "description_it": "Crea, legge, modifica, controlla ed elabora in batch file Word/DOCX, Excel/XLSX, PowerPoint/PPTX, compatibili WPS e PDF, incluse conversioni CSV, formule, grafici e formattazione. Non per presentazioni di alto design da zero o deliverable non office.",
   "publisher": "talia-agents",
   "license": "MIT",
-  "category": "office",
+  "category": "documents",
   "dependencies": [
     {
       "kind": "skill",

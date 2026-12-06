@@ -35,7 +35,7 @@ The Library holds material for retrieval. The working folder is where you author
 | A development plan someone can implement | [App Development Team](skills/app-development-team/team.json) with [Guided Plan](skills/guided-plan/SKILL.md) | Have the analyst clarify the requirement, the architect lay out the dependencies and the tester define how to check the result. Review the plan before implementation. |
 | A presentation built from an approved report | [Presentation specialist](agents/pptmaker/) with the [PowerPoint skill](skills/office-ppt/SKILL.md) | Specify the audience, the decision they need to make and the requested file format. Ask for a slide outline first, then review the exported file in your presentation app. |
 
-The app development bundle is one example you can inspect in full. Its descriptor names seven required roles covering analysis, architecture, UI design, frontend, backend, operations and end-to-end testing. Product Manager is optional. On a compatible host the installed preset becomes a local team you can adapt. [Inspect the preset](agents/app-architetto/team-preset.json)
+The app development bundle is one example you can inspect in full. Its descriptor names seven required roles covering analysis, architecture, UI design, frontend, backend, operations and end-to-end testing. Product Manager and Security Engineer are optional; Security Engineer covers threat modeling, secure code review, dependency audit and penetration tests within the application's authorized scope. On a compatible host the installed preset becomes a local team you can adapt. [Inspect the preset](agents/app-architetto/team-preset.json)
 
 ## Bring the workflow back next week
 
@@ -80,7 +80,7 @@ The configured anonymous source URL is:
 
 Unauthenticated downloads require the repository and its `main` branch contents to be public. Relative artifact URLs resolve under the same `main/` origin. Talia verifies the signed index and the selected artifact bytes; package installation still requires explicit review and approval. No GitHub account, token, or sign-in is required by clients. The URL is configured in the Talia desktop source; this workspace checkout does not publish it or prove that the remote URL is live. Publication requires pushing the reviewed files to the public repository.
 
-Agent and skill manifests declare a `category` code from the packer registry, for example `it-security` (IT/Security). Categories are published in the separate signed `category-index.signature.json`, bound to the exact catalog hash, so released clients keep reading `catalog.json` unchanged. See [resource categories](docs/resource-categories.md).
+Agent and skill manifests declare a `category` code from the packer registry, for example `security` (Security). Categories are published in the separate signed `category-index.signature.json`, bound to the exact catalog hash, so released clients keep reading `catalog.json` unchanged. See [resource categories](docs/resource-categories.md).
 
 `public-key.txt` contains the verification key shipped by Talia desktop. The corresponding private key is never stored here or in the other resource repositories. `catalog.signature.json` is generated separately from `catalog.json` after catalog QA.
 

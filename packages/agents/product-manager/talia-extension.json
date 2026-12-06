@@ -7,7 +7,7 @@
   "description_it": "Dà priorità a risultati, scope e release usando evidenze sugli utenti, vincoli e compromessi espliciti; opzionale per lavori di prodotto più ampi.",
   "publisher": "talia-agents",
   "license": "MIT",
-  "category": "rnd",
+  "category": "development",
   "dependencies": [
     {
       "kind": "skill",

@@ -7,7 +7,7 @@
   "description_it": "Crea e modifica video da brief, immagini o video di riferimento, inclusa ricreazione, explainer, animazione, footage generato, avatar ed edit semantici. Gestisce sottotitoli, voiceover, trimming, highlights, formati verticali, localizzazione, doppiaggio, mix e denoise; non deliverable solo audio.",
   "publisher": "talia-agents",
   "license": "MIT",
-  "category": "creation",
+  "category": "design",
   "routing_tags": [
     "media.video",
     "media.editing"

@@ -10,7 +10,7 @@
     "talia-agents/app-devops",
     "talia-agents/app-e2e-tester"
   ],
-  "optionalAgentPackages": ["talia-agents/product-manager"],
+  "optionalAgentPackages": ["talia-agents/product-manager", "talia-agents/security-engineer"],
   "skillPackages": [],
   "connectorPackages": []
 }

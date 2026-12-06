@@ -7,7 +7,7 @@
   "description_it": "Implementa requisiti chiari, PRD, issue, bug o design in un repository, consegnando modifiche al codice, test e verifiche. Gestisce anche design tecnico, decisioni di architettura, refactoring, code review, debug di performance e riparazione di CI/test.",
   "publisher": "talia-agents",
   "license": "MIT",
-  "category": "rnd",
+  "category": "development",
   "dependencies": [
     {
       "kind": "skill",

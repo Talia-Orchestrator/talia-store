@@ -5,22 +5,26 @@ Le categorie raggruppano agenti e skill nello Store, così le risorse restano fa
 ## Dove si dichiarano
 
 - Il registro chiuso è `RESOURCE_CATEGORIES` in `tools/talia-catalog-pack.cjs`: codice stabile, ordine ed etichette `label_en` e `label_it`.
-- Ogni manifest `talia-extension.json` di agente o skill può dichiarare `"category": "<codice>"`. Il packer rifiuta codici non registrati, categorie su altri tipi di pacchetto e, per gli agenti, un valore diverso dal campo `category` di `agent.json`.
+- Ogni manifest `talia-extension.json` di agente o skill può dichiarare `"category": "<codice>"`. Il packer rifiuta codici non registrati e categorie su altri tipi di pacchetto.
 - Nello Store ogni skill pubblicata deve avere una categoria; per gli agenti è facoltativa.
 - I repository `talia-skills` e `talia-agents` usano lo stesso packer nei loro `npm test`, quindi un codice errato fallisce già nel repository sorgente.
 
-| Codice | Etichetta IT | Etichetta EN | Uso |
+| Codice | Etichetta IT | Etichetta EN | Contenuto |
 | --- | --- | --- | --- |
-| `education` | Istruzione | Education | formazione e didattica |
-| `ecommerce` | E-commerce | E-commerce | cataloghi, listing, vendite e recensioni |
-| `rnd` | Ricerca e sviluppo | R&D | sviluppo software, prodotto, UI e repository |
-| `it-security` | IT/Sicurezza | IT/Security | sicurezza informatica: threat modeling, revisione del codice, dipendenze, penetration test, report |
-| `creation` | Creazione | Creation | contenuti, immagini, video e audio |
-| `data` | Dati e ricerca | Data and research | analisi quantitative, ricerca, fonti e dati social |
-| `office` | Ufficio | Office | documenti, fogli, presentazioni e PDF |
-| `general` | Generale | General | competenze trasversali |
+| `security` | Security | Security | threat modeling, revisione del codice, dipendenze, penetration test, report |
+| `development` | Sviluppo | Development | sviluppo software, repository, prodotto, test e team di sviluppo |
+| `data` | Dati | Data | analisi quantitative, ricerca, fonti e sintesi |
+| `marketing` | Marketing | Marketing | contenuti, brand, social, SEO ed e-commerce |
+| `documents` | Documenti | Documents | Word, Excel, PowerPoint, PDF, brief e consegne |
+| `design` | Design | Design | UI/UX, immagini, video e audio |
+| `health` | Salute | Health | nessuna risorsa oggi |
+| `travel` | Viaggi | Travel | nessuna risorsa oggi |
 
-I codici storici coincidono con quelli del marketplace desktop (`category` in `agent.json`). Per aggiungere una categoria si estende il registro, si aggiornano questa tabella e i test, e si coordina l'eventuale traduzione delle etichette nel client.
+L'elenco è piatto. Il registro supporta un secondo livello (campo facoltativo `parent` su una voce figlia; il genitore deve essere di primo livello e non può ospitare pacchetti), ma nessuna voce lo usa oggi; il client sa già mostrarlo.
+
+**Categorie vuote nascoste.** L'indice pubblica soltanto le categorie con almeno un agente o una skill nel catalogo; `health` e `travel` compariranno quando esisterà un pacchetto che le dichiara. Il client nasconde comunque ogni categoria senza risorse tra quelle visibili, quindi la regola vale anche se un indice ne contenesse di vuote.
+
+**Indipendenza da agent.json.** Il codice della categoria dello Store è separato dal campo `category` di `agent.json`, che alimenta il marketplace del desktop (`rnd`, `data`, `office`...). I due possono differire: cambiare la categoria nello Store non modifica gli artifact né richiede un aumento di versione. Il vecchio elenco (`it-security`, `rnd`, `ecommerce`, `creation`, `office`, `general`, `education`) non è più valido nei manifest dello Store.
 
 ## Perché un indice separato
 

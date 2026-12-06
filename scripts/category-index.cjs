@@ -41,7 +41,8 @@ function buildCategoryIndex(root) {
   const catalogBytes = fs.readFileSync(path.join(root, 'catalog.json'));
   const catalog = JSON.parse(catalogBytes);
   const manifests = sourceManifests(root);
-  const codes = new Set(RESOURCE_CATEGORIES.map(entry => entry.code));
+  const parents = new Set(RESOURCE_CATEGORIES.filter(entry => entry.parent).map(entry => entry.parent));
+  const codes = new Set(RESOURCE_CATEGORIES.map(entry => entry.code).filter(code => !parents.has(code)));
   const packages = [];
   for (const item of catalog.packages.filter(entry => CATEGORIZED_KINDS.includes(entry.kind))) {
     const manifest = manifests.get(item.id);
@@ -55,7 +56,11 @@ function buildCategoryIndex(root) {
     packages.push({ id: item.id, kind: item.kind, version: item.version, category: manifest.category });
   }
   packages.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  const categories = RESOURCE_CATEGORIES.map(({ code, sort_order, label_en, label_it }) => ({ code, sort_order, label_en, label_it }));
+  // Solo le categorie con almeno un agente o una skill pubblicati: gli utenti non vedono categorie vuote.
+  // Un genitore è incluso se ha almeno una figlia usata; `parent` compare solo sulle figlie.
+  const used = new Set(packages.map(row => row.category));
+  const visible = RESOURCE_CATEGORIES.filter(entry => used.has(entry.code) || RESOURCE_CATEGORIES.some(child => child.parent === entry.code && used.has(child.code)));
+  const categories = visible.map(({ code, sort_order, label_en, label_it, parent }) => ({ code, sort_order, label_en, label_it, ...(parent ? { parent } : {}) }));
   const payload = { format: FORMAT, catalog_sha256: sha256(catalogBytes), categories, packages };
   return Buffer.from(`${JSON.stringify(payload, null, 2)}\n`, 'utf8');
 }

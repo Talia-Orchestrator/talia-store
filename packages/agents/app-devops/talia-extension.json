@@ -7,7 +7,7 @@
   "description_it": "Migliora build, ambienti, release e operatività secondo i vincoli reali di distribuzione del progetto.",
   "publisher": "talia-agents",
   "license": "MIT",
-  "category": "rnd",
+  "category": "development",
   "dependencies": [
     {
       "kind": "skill",

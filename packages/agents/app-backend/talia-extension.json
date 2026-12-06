@@ -7,7 +7,7 @@
   "description_it": "Implementa logica server, modifiche ai dati e integrazioni con gestione esplicita di errori, sicurezza e compatibilità.",
   "publisher": "talia-agents",
   "license": "MIT",
-  "category": "rnd",
+  "category": "development",
   "dependencies": [
     {
       "kind": "skill",

@@ -187,35 +187,40 @@ function validateCraftRuntime(runtime, presetId, packageId) {
   }
 }
 
-// Registro chiuso delle categorie di agenti e skill. I codici storici coincidono con quelli
-// del marketplace desktop (`category` in agent.json); `it-security` raggruppa le risorse di
-// sicurezza informatica. La categoria non entra nell'indice firmato del catalogo, che i client
-// rilasciati validano a chiavi chiuse: viaggia nell'indice separato `category-index`.
+// Registro chiuso delle categorie di agenti e skill. L'elenco è piatto; il campo facoltativo
+// `parent` permette un secondo livello (nessuna voce lo usa oggi). I codici sono indipendenti dal
+// campo `category` di agent.json, che serve al marketplace del desktop e resta com'è.
+// Un pacchetto dichiara sempre una categoria foglia. La categoria non entra nell'indice firmato del
+// catalogo, che i client rilasciati validano a chiavi chiuse: viaggia nell'indice `category-index`,
+// che pubblica solo le categorie con almeno un agente o una skill.
 const RESOURCE_CATEGORIES = Object.freeze([
-  { code: 'education', sort_order: 10, label_en: 'Education', label_it: 'Istruzione' },
-  { code: 'ecommerce', sort_order: 20, label_en: 'E-commerce', label_it: 'E-commerce' },
-  { code: 'rnd', sort_order: 30, label_en: 'R&D', label_it: 'Ricerca e sviluppo' },
-  { code: 'it-security', sort_order: 35, label_en: 'IT/Security', label_it: 'IT/Sicurezza' },
-  { code: 'creation', sort_order: 40, label_en: 'Creation', label_it: 'Creazione' },
-  { code: 'data', sort_order: 50, label_en: 'Data and research', label_it: 'Dati e ricerca' },
-  { code: 'office', sort_order: 60, label_en: 'Office', label_it: 'Ufficio' },
-  { code: 'general', sort_order: 70, label_en: 'General', label_it: 'Generale' },
+  { code: 'security', sort_order: 10, label_en: 'Security', label_it: 'Security' },
+  { code: 'development', sort_order: 20, label_en: 'Development', label_it: 'Sviluppo' },
+  { code: 'data', sort_order: 30, label_en: 'Data', label_it: 'Dati' },
+  { code: 'marketing', sort_order: 40, label_en: 'Marketing', label_it: 'Marketing' },
+  { code: 'documents', sort_order: 50, label_en: 'Documents', label_it: 'Documenti' },
+  { code: 'design', sort_order: 60, label_en: 'Design', label_it: 'Design' },
+  { code: 'health', sort_order: 70, label_en: 'Health', label_it: 'Salute' },
+  { code: 'travel', sort_order: 80, label_en: 'Travel', label_it: 'Viaggi' },
 ].map(entry => Object.freeze(entry)));
 const RESOURCE_CATEGORY_CODES = new Set(RESOURCE_CATEGORIES.map(entry => entry.code));
+const RESOURCE_CATEGORY_PARENTS = new Set(RESOURCE_CATEGORIES.filter(entry => entry.parent).map(entry => entry.parent));
+// Il registro è codice fidato, ma un errore di battitura deve fallire subito, non in pubblicazione.
+for (const entry of RESOURCE_CATEGORIES) {
+  if (entry.parent !== undefined) {
+    const parent = RESOURCE_CATEGORIES.find(item => item.code === entry.parent);
+    if (!parent || parent.parent !== undefined) throw new Error(`category ${entry.code}: parent must be a top-level category`);
+  }
+}
+/** Categorie assegnabili ai pacchetti: solo le foglie. */
+const RESOURCE_CATEGORY_LEAVES = new Set([...RESOURCE_CATEGORY_CODES].filter(code => !RESOURCE_CATEGORY_PARENTS.has(code)));
 
-/** Valida la categoria facoltativa del manifest; per gli agenti deve coincidere con agent.json. */
-function readPackageCategory(manifest, id, kind, files) {
+/** Valida la categoria facoltativa del manifest: solo agenti e skill, solo categorie foglia registrate. */
+function readPackageCategory(manifest, id, kind) {
   if (manifest.category === undefined) return undefined;
   if (kind !== 'agent' && kind !== 'skill') fail(`${id}: only agents and skills may declare a category`);
-  if (typeof manifest.category !== 'string' || !RESOURCE_CATEGORY_CODES.has(manifest.category)) {
-    fail(`${id}: category must be one of ${[...RESOURCE_CATEGORY_CODES].join(', ')}`);
-  }
-  if (kind === 'agent') {
-    let agent;
-    try { agent = JSON.parse(files['agent.json']); } catch (_) { fail(`${id}: agent.json must be valid JSON`); }
-    if (agent && agent.category !== undefined && agent.category !== manifest.category) {
-      fail(`${id}: agent.json category must match the manifest category`);
-    }
+  if (typeof manifest.category !== 'string' || !RESOURCE_CATEGORY_LEAVES.has(manifest.category)) {
+    fail(`${id}: category must be one of ${[...RESOURCE_CATEGORY_LEAVES].join(', ')}`);
   }
   return manifest.category;
 }
@@ -563,7 +568,7 @@ function readPackage(packageDirectory, formatVersion = 1) {
   const files = scanPackageFiles(packageDirectory, formatVersion, declarations);
   const entrypoint = kind === 'agent' ? 'agent.json' : kind === 'skill' ? 'SKILL.md' : kind === 'connector' ? 'connector.json' : kind === 'library' ? 'library.json' : appManifestFile(files);
   if (!entrypoint || !Object.hasOwn(files, entrypoint)) fail(`${id}: ${kind} package entrypoint is missing`);
-  readPackageCategory(manifest, id, kind, files);
+  readPackageCategory(manifest, id, kind);
   if (kind === 'library') {
     let spec;
     try { spec = JSON.parse(files['library.json']); } catch (_) { fail(`${id}: invalid library manifest`); }
