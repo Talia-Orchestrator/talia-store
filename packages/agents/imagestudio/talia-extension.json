@@ -7,6 +7,7 @@
   "description_it": "Crea e modifica visual statici: poster, copertine, grafiche social, infografiche, grafici e concept art. Preferisce HTML/CSS/SVG senza chiamate per layout e tipografia; usa i modelli immagine configurati per foto, personaggi, pitture, texture, visual ibridi ed edit semantici.",
   "publisher": "talia-agents",
   "license": "MIT",
+  "category": "creation",
   "routing_tags": [
     "media.images",
     "media.illustration"

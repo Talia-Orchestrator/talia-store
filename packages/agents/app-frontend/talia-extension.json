@@ -7,6 +7,7 @@
   "description_it": "Implementa interfacce accessibili, stato e integrazione API nello stack frontend già usato dal progetto.",
   "publisher": "talia-agents",
   "license": "MIT",
+  "category": "rnd",
   "dependencies": [
     {
       "kind": "skill",

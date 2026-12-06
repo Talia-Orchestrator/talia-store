@@ -52,7 +52,13 @@ valido: non ricostruire `catalog.json` e non rigenerare `catalog.signature.json`
    npm test
    ```
 
-8. Eseguire `git diff --check`, revisionare i file generati e proporre una PR.
+8. Rigenerare e firmare gli indici laterali legati all'hash del catalogo appena
+   firmato: `npm run build:routing-index` per i tag di routing degli agenti e
+   `npm run build:category-index` per le categorie di agenti e skill, entrambi con
+   `TALIA_STORE_SIGNING_KEY_FILE`. Poi `node scripts/category-index.cjs check --require-signature`
+   e `npm test`. Le categorie si dichiarano nei manifest; vedi
+   [Categorie di agenti e skill](resource-categories.md).
+9. Eseguire `git diff --check`, revisionare i file generati e proporre una PR.
    La validazione dello Store è locale; non c'è una GitHub Action su ogni PR o
    push. Su `main`, verificare che l'envelope remoto
    contenga esattamente `catalog.json`, che la firma passi con `public-key.txt`

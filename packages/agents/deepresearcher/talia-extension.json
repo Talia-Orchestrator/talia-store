@@ -7,6 +7,7 @@
   "description_it": "Ricerca argomenti complessi usando fonti web, accademiche e fornite dall'utente; produce review di settore, letteratura e trend e verifica le affermazioni. Consegna report verificabili con citazioni, livello di confidenza, evidenze contrastanti e limiti.",
   "publisher": "talia-agents",
   "license": "MIT",
+  "category": "data",
   "dependencies": [
     {
       "kind": "skill",
