@@ -262,12 +262,12 @@
     {
       "id": "talia-agents/app-architetto",
       "kind": "agent",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "name": "Senior IT Architect",
       "description": "Defines and reviews technical boundaries, data and API contracts, migrations and trade-offs for the actual application and stack.",
       "publisher": "talia-agents",
       "license": "MIT",
-      "digest": "sha256:6ca6840ce4bd7499ff96fe5fbe8e9458cbd7dc8d33024e042712a6ac79cf173a",
+      "digest": "sha256:532b69549e6b6a1faee01f78608d09ec2ea6337c51da1519a9dfcb2b43a4e832",
       "description_it": "Definisce e rivede confini tecnici, contratti dati/API, migrazioni e compromessi per l'applicazione e lo stack reali.",
       "dependencies": [
         {
@@ -284,9 +284,9 @@
         }
       ],
       "artifact": {
-        "url": "artifacts/talia-agents-app-architetto-1.1.1.json",
-        "sha256": "sha256:45339d7f4efc125bc09aa276c20dc35a239caa10c0ea1e872a0f372b2230f662",
-        "size": 7852
+        "url": "artifacts/talia-agents-app-architetto-1.2.0.json",
+        "sha256": "sha256:b5d08783fd89da921ac100433411b0fbfbfc540b70ceb7c23e3dca077be4f900",
+        "size": 8172
       }
     },
     {
@@ -651,6 +651,48 @@
         "url": "artifacts/talia-agents-productdeveloper-1.0.15.json",
         "sha256": "sha256:61a2a550cc3e82368e488719f361c3855fa67394d4071b1c4b6e99189b7b4b98",
         "size": 8586
+      }
+    },
+    {
+      "id": "talia-agents/security-engineer",
+      "kind": "agent",
+      "version": "1.0.0",
+      "name": "Security Engineer",
+      "description": "Security engineer for the user's own applications and authorized scopes: threat modeling, secure code review, dependency audit, penetration testing and reporting. Works without artificial limits on the user's code, systems, test environments and CTFs; verifies the authorized scope before touching third-party systems; never uses destructive techniques, denial of service, mass attacks or malicious detection evasion.",
+      "publisher": "talia-agents",
+      "license": "MIT",
+      "digest": "sha256:8b205014b74995a447804ca288f438e5da5a766c06a0e2705a8fdbcd3e809500",
+      "description_it": "Ingegnere della sicurezza per applicativi propri e perimetri autorizzati: threat modeling, revisione sicura del codice, analisi delle dipendenze, penetration test e report. Lavora senza limiti artificiali su codice, sistemi, ambienti di test e CTF dell'utente; verifica il perimetro autorizzato prima di toccare sistemi di terzi; non usa tecniche distruttive, denial of service, attacchi di massa o elusione del rilevamento a fini malevoli.",
+      "dependencies": [
+        {
+          "kind": "skill",
+          "id": "talia-skills/deliverable-review"
+        },
+        {
+          "kind": "skill",
+          "id": "talia-skills/security-code-review"
+        },
+        {
+          "kind": "skill",
+          "id": "talia-skills/security-dependency-audit"
+        },
+        {
+          "kind": "skill",
+          "id": "talia-skills/security-pentest"
+        },
+        {
+          "kind": "skill",
+          "id": "talia-skills/security-reporting"
+        },
+        {
+          "kind": "skill",
+          "id": "talia-skills/security-threat-modeling"
+        }
+      ],
+      "artifact": {
+        "url": "artifacts/talia-agents-security-engineer-1.0.0.json",
+        "sha256": "sha256:f6ece11c051ff77101128d5199f97850e9736b5a8ed9df83a0e72600d4356707",
+        "size": 11533
       }
     },
     {
@@ -1748,6 +1790,86 @@
       }
     },
     {
+      "id": "talia-skills/security-code-review",
+      "kind": "skill",
+      "version": "1.0.0",
+      "name": "security-code-review",
+      "description": "Review source code for exploitable vulnerabilities with source-to-sink analysis, static analyzers and proof tests, reporting file, line, CWE, impact and fix.",
+      "publisher": "talia-skills",
+      "license": "MIT",
+      "digest": "sha256:3224a7427dacb4e6b4b978711e844f1751b7f1e1ba6bc2c67544fb0a15d0550a",
+      "description_it": "Revisiona il codice sorgente cercando vulnerabilità sfruttabili con analisi sorgente-destinazione, analizzatori statici e test di prova, riportando file, riga, CWE, impatto e correzione.",
+      "artifact": {
+        "url": "artifacts/talia-skills-security-code-review-1.0.0.json",
+        "sha256": "sha256:b4ea851dca2f6ba9139ed4d53329dfe3ddfa22f75229b9dff76a41524a653cd0",
+        "size": 7780
+      }
+    },
+    {
+      "id": "talia-skills/security-dependency-audit",
+      "kind": "skill",
+      "version": "1.0.0",
+      "name": "security-dependency-audit",
+      "description": "Audit project dependencies and supply chain: inventory, known vulnerabilities, reachability, licenses, maintenance signals and a prioritized upgrade plan.",
+      "publisher": "talia-skills",
+      "license": "MIT",
+      "digest": "sha256:8a75edbd2117710d2d8be330f101a00eab0356feb550e69e179b609ef68d6d1c",
+      "description_it": "Analizza dipendenze e catena di fornitura del progetto: inventario, vulnerabilità note, raggiungibilità, licenze, segnali di manutenzione e piano di aggiornamento prioritizzato.",
+      "artifact": {
+        "url": "artifacts/talia-skills-security-dependency-audit-1.0.0.json",
+        "sha256": "sha256:0852de57bc5ad7b4625ae90a62d024a5749dba32a7e2aca367ce85a0d2e3a34c",
+        "size": 7478
+      }
+    },
+    {
+      "id": "talia-skills/security-pentest",
+      "kind": "skill",
+      "version": "1.0.0",
+      "name": "security-pentest",
+      "description": "Plan and run authorized penetration tests on the user's own applications, test environments, CTFs or scoped engagements, with minimal proofs of concept and reproducible evidence.",
+      "publisher": "talia-skills",
+      "license": "MIT",
+      "digest": "sha256:c8504d7f7a4fafd02e768059e45cb8971e73e79fef7dcab3595d3a8a53662b15",
+      "description_it": "Pianifica ed esegue penetration test autorizzati su applicativi propri, ambienti di test, CTF o incarichi con perimetro definito, con proof of concept minimi ed evidenze riproducibili.",
+      "artifact": {
+        "url": "artifacts/talia-skills-security-pentest-1.0.0.json",
+        "sha256": "sha256:a2d373990c05f06345d706cfa64b3f698d04e817efc32ab92e6ac64457c7403c",
+        "size": 7964
+      }
+    },
+    {
+      "id": "talia-skills/security-reporting",
+      "kind": "skill",
+      "version": "1.0.0",
+      "name": "security-reporting",
+      "description": "Write security assessment reports: executive summary, scope and authorization, methodology, findings with CVSS and CWE, evidence, remediation and retest status, with secrets redacted.",
+      "publisher": "talia-skills",
+      "license": "MIT",
+      "digest": "sha256:8cdb6049008e87b3f98bdf1b9f7518764eddf72f8a3603bb45d01cd9ed3d25d5",
+      "description_it": "Redige report di sicurezza: sintesi per la direzione, perimetro e autorizzazione, metodologia, risultati con CVSS e CWE, evidenze, rimedi e stato del retest, con i segreti oscurati.",
+      "artifact": {
+        "url": "artifacts/talia-skills-security-reporting-1.0.0.json",
+        "sha256": "sha256:b1874d1851a5e1aeeebb4ffa77c8179ab9cebf7083c84b48f6dc901f84c40f17",
+        "size": 7706
+      }
+    },
+    {
+      "id": "talia-skills/security-threat-modeling",
+      "kind": "skill",
+      "version": "1.0.0",
+      "name": "security-threat-modeling",
+      "description": "Build a threat model of a system: scope, data flow diagram, trust boundaries, assets, STRIDE threats, abuse cases, risk rating, mitigations and residual risk.",
+      "publisher": "talia-skills",
+      "license": "MIT",
+      "digest": "sha256:b52f3eb25637cccd979109ff8cbc44ae790038227e87fb6401c79cb8575036f8",
+      "description_it": "Costruisce il threat model di un sistema: perimetro, diagramma dei flussi di dati, confini di fiducia, asset, minacce STRIDE, casi di abuso, valutazione del rischio, mitigazioni e rischio residuo.",
+      "artifact": {
+        "url": "artifacts/talia-skills-security-threat-modeling-1.0.0.json",
+        "sha256": "sha256:9c108bc82cc880dc433221f513d616db6feceebb8a3483eda5f8d2b2f10d1018",
+        "size": 7238
+      }
+    },
+    {
       "id": "talia-skills/social-data",
       "kind": "skill",
       "version": "1.0.10",
@@ -1814,18 +1936,18 @@
     {
       "id": "talia-teams/app-development",
       "kind": "skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "Team sviluppo app",
       "description": "Install a ready-to-use application development team with its seven senior agents and required skills.",
       "publisher": "talia-teams",
       "license": "MIT",
-      "digest": "sha256:38048de5c198e27b162b8037db3224376567a03bcd6d0176835c9ea7bf03bb4a",
+      "digest": "sha256:32c924b38f91b55b5abe196e694d1f639857f066be5a65091aec4ed5012dabf3",
       "description_it": "Installa un team pronto per sviluppo app e correzione bug con sette agenti senior e le skill necessarie.",
       "minHostVersion": "0.11.0",
       "artifact": {
-        "url": "artifacts/talia-teams-app-development-1.0.0.json",
-        "sha256": "sha256:7223a96a1f5b5631a604a38ee7bb5d16db6bf82639bd282179d157954b26c465",
-        "size": 3338
+        "url": "artifacts/talia-teams-app-development-1.1.0.json",
+        "sha256": "sha256:2b70b57f82cbe7d64c9c74ac376f013e44da0fabf30767cf59703bb9d985d0c5",
+        "size": 3374
       }
     },
     {

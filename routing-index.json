@@ -1,10 +1,10 @@
 {
   "format": "talia-agent-routing-v1",
-  "catalog_sha256": "sha256:4e273e326a98f9ec5f66a6634096d632fd67df7e34826d0f02d1fc9a25c652f0",
+  "catalog_sha256": "sha256:a19d87943cd07804c4f3ce9cf33302e43c909467b8bdfe915085999c1b150d50",
   "agents": [
     {
       "id": "talia-agents/app-architetto",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "tags": [
         "code.architecture",
         "system.design",
@@ -117,6 +117,17 @@
       "tags": [
         "product.development",
         "product.prototyping"
+      ]
+    },
+    {
+      "id": "talia-agents/security-engineer",
+      "version": "1.0.0",
+      "tags": [
+        "security.threat_modeling",
+        "security.code_review",
+        "security.dependency_audit",
+        "security.pentest",
+        "security.reporting"
       ]
     },
     {
