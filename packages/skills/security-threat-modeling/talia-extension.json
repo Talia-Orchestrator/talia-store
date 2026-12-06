@@ -1,0 +1,11 @@
+{
+  "id": "talia-skills/security-threat-modeling",
+  "kind": "skill",
+  "version": "1.0.0",
+  "name": "security-threat-modeling",
+  "description": "Build a threat model of a system: scope, data flow diagram, trust boundaries, assets, STRIDE threats, abuse cases, risk rating, mitigations and residual risk.",
+  "description_it": "Costruisce il threat model di un sistema: perimetro, diagramma dei flussi di dati, confini di fiducia, asset, minacce STRIDE, casi di abuso, valutazione del rischio, mitigazioni e rischio residuo.",
+  "publisher": "talia-skills",
+  "license": "MIT",
+  "category": "it-security"
+}

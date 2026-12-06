@@ -11,7 +11,7 @@ const packer = path.join(storeRoot, 'tools', 'talia-catalog-pack.cjs');
 const featuredAgents = [
   'app-architetto', 'app-frontend', 'app-backend', 'app-devops', 'app-e2e-tester', 'functional-analyst', 'product-manager', 'deepresearcher', 'contentwriter', 'officeworker',
   'productdeveloper', 'uidesigner', 'pptmaker', 'imagestudio', 'videostudio', 'seogeoagent',
-  'ecommerce-researcher',
+  'ecommerce-researcher', 'security-engineer',
 ];
 function packageDirs(category, names) {
   const root = path.join(storeRoot, 'packages', category);

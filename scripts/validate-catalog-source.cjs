@@ -6,7 +6,7 @@ const { includeConnectorPackage } = require('./connector-selection.cjs');
 const storeRoot = path.resolve(__dirname, '..');
 const packer = require(path.join(storeRoot, 'tools', 'talia-catalog-pack.cjs'));
 const { validateRetainedArtifacts } = require('./retained-artifacts.cjs');
-const featuredAgents = ['app-architetto', 'app-frontend', 'app-backend', 'app-devops', 'app-e2e-tester', 'functional-analyst', 'product-manager', 'deepresearcher', 'contentwriter', 'officeworker', 'productdeveloper', 'uidesigner', 'pptmaker', 'imagestudio', 'videostudio', 'seogeoagent', 'ecommerce-researcher'];
+const featuredAgents = ['app-architetto', 'app-frontend', 'app-backend', 'app-devops', 'app-e2e-tester', 'functional-analyst', 'product-manager', 'deepresearcher', 'contentwriter', 'officeworker', 'productdeveloper', 'uidesigner', 'pptmaker', 'imagestudio', 'videostudio', 'seogeoagent', 'ecommerce-researcher', 'security-engineer'];
 function packageDirs(category, names) {
   const root = path.join(storeRoot, 'packages', category);
   return (names || fs.readdirSync(root).filter(name => fs.statSync(path.join(root, name)).isDirectory()))

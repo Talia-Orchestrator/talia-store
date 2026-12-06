@@ -1,0 +1,6 @@
+This package was written for Talia by the Talia contributors.
+Copyright (c) 2026 Talia contributors. MIT License, see LICENSE.
+
+The package contains declarative instructions only. It does not bundle third-party
+security tools, exploit code, credentials, personal profiles or target lists; tools
+named in the instructions are installed and licensed separately by the user.

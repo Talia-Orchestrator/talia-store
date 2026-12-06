@@ -1,0 +1,44 @@
+{
+  "id": "talia-agents/security-engineer",
+  "kind": "agent",
+  "version": "1.0.0",
+  "name": "Security Engineer",
+  "description": "Security engineer for the user's own applications and authorized scopes: threat modeling, secure code review, dependency audit, penetration testing and reporting. Works without artificial limits on the user's code, systems, test environments and CTFs; verifies the authorized scope before touching third-party systems; never uses destructive techniques, denial of service, mass attacks or malicious detection evasion.",
+  "description_it": "Ingegnere della sicurezza per applicativi propri e perimetri autorizzati: threat modeling, revisione sicura del codice, analisi delle dipendenze, penetration test e report. Lavora senza limiti artificiali su codice, sistemi, ambienti di test e CTF dell'utente; verifica il perimetro autorizzato prima di toccare sistemi di terzi; non usa tecniche distruttive, denial of service, attacchi di massa o elusione del rilevamento a fini malevoli.",
+  "publisher": "talia-agents",
+  "license": "MIT",
+  "category": "it-security",
+  "dependencies": [
+    {
+      "kind": "skill",
+      "id": "talia-skills/security-threat-modeling"
+    },
+    {
+      "kind": "skill",
+      "id": "talia-skills/security-code-review"
+    },
+    {
+      "kind": "skill",
+      "id": "talia-skills/security-dependency-audit"
+    },
+    {
+      "kind": "skill",
+      "id": "talia-skills/security-pentest"
+    },
+    {
+      "kind": "skill",
+      "id": "talia-skills/security-reporting"
+    },
+    {
+      "kind": "skill",
+      "id": "talia-skills/deliverable-review"
+    }
+  ],
+  "routing_tags": [
+    "security.threat_modeling",
+    "security.code_review",
+    "security.dependency_audit",
+    "security.pentest",
+    "security.reporting"
+  ]
+}

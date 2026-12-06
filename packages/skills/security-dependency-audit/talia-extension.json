@@ -1,0 +1,11 @@
+{
+  "id": "talia-skills/security-dependency-audit",
+  "kind": "skill",
+  "version": "1.0.0",
+  "name": "security-dependency-audit",
+  "description": "Audit project dependencies and supply chain: inventory, known vulnerabilities, reachability, licenses, maintenance signals and a prioritized upgrade plan.",
+  "description_it": "Analizza dipendenze e catena di fornitura del progetto: inventario, vulnerabilità note, raggiungibilità, licenze, segnali di manutenzione e piano di aggiornamento prioritizzato.",
+  "publisher": "talia-skills",
+  "license": "MIT",
+  "category": "it-security"
+}

@@ -110,7 +110,7 @@ test('packer accepts host-supported field_help guidance and guards it strictly',
 test('public store includes only the approved categories and canonical agent set', () => {
   assert.deepEqual([catalog.format, catalog.version], ['talia-extension-catalog', 3]);
   const counts = Object.fromEntries(['agent', 'skill', 'connector', 'app', 'library'].map((kind) => [kind, catalog.packages.filter((pkg) => pkg.kind === kind).length]));
-  assert.deepEqual(counts, { agent: 17, skill: 29, connector: 52, app: 3, library: 1 });
+  assert.deepEqual(counts, { agent: 18, skill: 34, connector: 52, app: 3, library: 1 });
   const agents = new Set(catalog.packages.filter((pkg) => pkg.kind === 'agent').map((pkg) => pkg.id));
   assert.deepEqual([...agents].sort(), [
     'talia-agents/app-architetto',
@@ -124,6 +124,7 @@ test('public store includes only the approved categories and canonical agent set
     'talia-agents/ecommerce-researcher', 'talia-agents/imagestudio',
     'talia-agents/officeworker', 'talia-agents/pptmaker', 'talia-agents/productdeveloper',
     'talia-agents/seogeoagent', 'talia-agents/uidesigner', 'talia-agents/videostudio',
+    'talia-agents/security-engineer',
   ].sort());
   assert.equal([...agents].some((id) => /stockanalyser|ecommerceoperator|ecommercereviewer|ecommercewriter|ecommerceanalyzer/.test(id)), false);
 });

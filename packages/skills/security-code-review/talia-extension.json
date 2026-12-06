@@ -1,0 +1,11 @@
+{
+  "id": "talia-skills/security-code-review",
+  "kind": "skill",
+  "version": "1.0.0",
+  "name": "security-code-review",
+  "description": "Review source code for exploitable vulnerabilities with source-to-sink analysis, static analyzers and proof tests, reporting file, line, CWE, impact and fix.",
+  "description_it": "Revisiona il codice sorgente cercando vulnerabilità sfruttabili con analisi sorgente-destinazione, analizzatori statici e test di prova, riportando file, riga, CWE, impatto e correzione.",
+  "publisher": "talia-skills",
+  "license": "MIT",
+  "category": "it-security"
+}
