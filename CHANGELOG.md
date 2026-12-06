@@ -3,6 +3,22 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.20.0 — Installer Windows e chat con contesto adattivo
+
+### Novità
+
+- **Installer Windows** — L’installer NSIS (`*-setup.exe`) permette di scegliere la cartella di installazione e aggiunge le scorciatoie al desktop e al menu Start. Le installazioni NSIS possono ricevere gli aggiornamenti di Talia dal canale Stabile. Il pacchetto portatile resta disponibile per l’uso e l’aggiornamento manuale.
+- **Contesto adattivo** — Il Commander conserva il dialogo quando gli scambi recenti entrano nel budget del modello. La memoria usa riferimenti verificabili alla cronologia. Al cambio di modello Talia adatta lo spazio per il dialogo e segnala quando una finestra ridotta limita la cronologia.
+- **Chat e progetti** — Le chat di progetto si aprono senza richieste ridondanti. Puoi annotare le risposte, cercare subito i partecipanti e includere un agente citandolo esplicitamente con `@`.
+- **Store** — Puoi filtrare agenti e skill per categorie e sottocategorie dell’indice firmato. Le categorie vuote vengono nascoste.
+- **Profili e modelli** — Talia recupera i profili cifrati con il formato precedente alla rinomina. Se il modello di un agente non supporta il ragionamento «Basso», la chat spiega come cambiare livello o modello.
+- **Cartelle e Git** — La chat rende più chiaro il consenso per accedere a una cartella o usare Git. Nei livelli di fiducia con lettura aperta su macOS e Linux, la shell blocca comunque le directory sensibili previste dalla policy. Le scritture seguono le radici autorizzate.
+
+### Verifiche e limiti
+
+- Le prove del contesto e della riapertura di un profilo storico nell’app hanno usato macOS ed endpoint locali. I tempi delle risposte dei singoli provider dipendono dal modello e dal carico.
+- La shell Windows usa una copia confinata del workspace e ha limiti diversi dalla shell su macOS e Linux.
+
 ## 0.19.0 — Aggiornamenti Nightly più chiari
 
 ### Novità
