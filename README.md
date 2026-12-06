@@ -80,6 +80,8 @@ The configured anonymous source URL is:
 
 Unauthenticated downloads require the repository and its `main` branch contents to be public. Relative artifact URLs resolve under the same `main/` origin. Talia verifies the signed index and the selected artifact bytes; package installation still requires explicit review and approval. No GitHub account, token, or sign-in is required by clients. The URL is configured in the Talia desktop source; this workspace checkout does not publish it or prove that the remote URL is live. Publication requires pushing the reviewed files to the public repository.
 
+Agent and skill manifests declare a `category` code from the packer registry, for example `it-security` (IT/Security). Categories are published in the separate signed `category-index.signature.json`, bound to the exact catalog hash, so released clients keep reading `catalog.json` unchanged. See [resource categories](docs/resource-categories.md).
+
 `public-key.txt` contains the verification key shipped by Talia desktop. The corresponding private key is never stored here or in the other resource repositories. `catalog.signature.json` is generated separately from `catalog.json` after catalog QA.
 
 ## Compatibilità delle app già installate

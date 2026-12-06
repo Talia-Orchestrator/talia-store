@@ -7,5 +7,6 @@
   "description_it": "Installa un team pronto per sviluppo app e correzione bug con sette agenti senior e le skill necessarie.",
   "publisher": "talia-teams",
   "license": "MIT",
+  "category": "rnd",
   "minHostVersion": "0.11.0"
 }

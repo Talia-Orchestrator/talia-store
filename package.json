@@ -7,13 +7,14 @@
     "build:catalog": "npm run build:model-thinking && node scripts/build-catalog.cjs",
     "build:model-thinking": "node scripts/build-model-thinking.cjs",
     "build:routing-index": "node scripts/routing-index.cjs build",
+    "build:category-index": "node scripts/category-index.cjs build",
     "build:download-site": "node scripts/build-download-site.cjs",
     "test:site": "node --test tests/download-site.test.cjs tests/download-i18n.test.cjs tests/deploy-pages-branch.test.cjs",
     "check:site:browser": "node scripts/check-download-browser.cjs",
     "check:legacy-client": "node scripts/check-legacy-client-compatibility.cjs",
     "check:publish-gate": "node scripts/check-publish-gate.cjs",
-    "validate": "node scripts/validate-catalog-source.cjs && node scripts/routing-index.cjs check && npm run check:legacy-client",
-    "test": "npm run validate && node --test tests/store.test.cjs tests/bitbucket-resources-host.test.cjs tests/catalog-upgrade.test.cjs tests/artifact-retention.test.cjs tests/model-thinking.test.cjs tests/legacy-client-compatibility.test.cjs",
+    "validate": "node scripts/validate-catalog-source.cjs && node scripts/routing-index.cjs check && node scripts/category-index.cjs check && npm run check:legacy-client",
+    "test": "npm run validate && node --test tests/store.test.cjs tests/category-index.test.cjs tests/bitbucket-resources-host.test.cjs tests/catalog-upgrade.test.cjs tests/artifact-retention.test.cjs tests/model-thinking.test.cjs tests/legacy-client-compatibility.test.cjs",
     "validate:before-build": "node scripts/validate-before-build.cjs"
   }
 }

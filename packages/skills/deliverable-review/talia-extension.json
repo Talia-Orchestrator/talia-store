@@ -6,5 +6,6 @@
   "description": "Review a supplied deliverable against requirements and available evidence, distinguishing defects from unverified assumptions.",
   "description_it": "Revisiona un deliverable fornito rispetto a requisiti ed evidenze disponibili, distinguendo difetti da assunzioni non verificate.",
   "publisher": "talia-skills",
-  "license": "MIT"
+  "license": "MIT",
+  "category": "general"
 }

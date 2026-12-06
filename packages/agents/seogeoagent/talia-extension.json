@@ -7,6 +7,7 @@
   "description_it": "Audita e migliora SEO/GEO del sito: SEO tecnica, indicizzazione, dati strutturati, Core Web Vitals, qualità dei contenuti e citabilità AI. Consegna punteggi, azioni prioritarie e dashboard; monitora regressioni, corregge repository forniti con ritest, scrive contenuti GEO e valuta prezzi di backlink o guest post.",
   "publisher": "talia-agents",
   "license": "MIT",
+  "category": "data",
   "routing_tags": [
     "web.seo",
     "content.discovery"

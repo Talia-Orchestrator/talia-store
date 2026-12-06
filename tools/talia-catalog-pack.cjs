@@ -187,6 +187,39 @@ function validateCraftRuntime(runtime, presetId, packageId) {
   }
 }
 
+// Registro chiuso delle categorie di agenti e skill. I codici storici coincidono con quelli
+// del marketplace desktop (`category` in agent.json); `it-security` raggruppa le risorse di
+// sicurezza informatica. La categoria non entra nell'indice firmato del catalogo, che i client
+// rilasciati validano a chiavi chiuse: viaggia nell'indice separato `category-index`.
+const RESOURCE_CATEGORIES = Object.freeze([
+  { code: 'education', sort_order: 10, label_en: 'Education', label_it: 'Istruzione' },
+  { code: 'ecommerce', sort_order: 20, label_en: 'E-commerce', label_it: 'E-commerce' },
+  { code: 'rnd', sort_order: 30, label_en: 'R&D', label_it: 'Ricerca e sviluppo' },
+  { code: 'it-security', sort_order: 35, label_en: 'IT/Security', label_it: 'IT/Sicurezza' },
+  { code: 'creation', sort_order: 40, label_en: 'Creation', label_it: 'Creazione' },
+  { code: 'data', sort_order: 50, label_en: 'Data and research', label_it: 'Dati e ricerca' },
+  { code: 'office', sort_order: 60, label_en: 'Office', label_it: 'Ufficio' },
+  { code: 'general', sort_order: 70, label_en: 'General', label_it: 'Generale' },
+].map(entry => Object.freeze(entry)));
+const RESOURCE_CATEGORY_CODES = new Set(RESOURCE_CATEGORIES.map(entry => entry.code));
+
+/** Valida la categoria facoltativa del manifest; per gli agenti deve coincidere con agent.json. */
+function readPackageCategory(manifest, id, kind, files) {
+  if (manifest.category === undefined) return undefined;
+  if (kind !== 'agent' && kind !== 'skill') fail(`${id}: only agents and skills may declare a category`);
+  if (typeof manifest.category !== 'string' || !RESOURCE_CATEGORY_CODES.has(manifest.category)) {
+    fail(`${id}: category must be one of ${[...RESOURCE_CATEGORY_CODES].join(', ')}`);
+  }
+  if (kind === 'agent') {
+    let agent;
+    try { agent = JSON.parse(files['agent.json']); } catch (_) { fail(`${id}: agent.json must be valid JSON`); }
+    if (agent && agent.category !== undefined && agent.category !== manifest.category) {
+      fail(`${id}: agent.json category must match the manifest category`);
+    }
+  }
+  return manifest.category;
+}
+
 function isSemver(value) {
   if (typeof value !== 'string' || value.length > 80) return false;
   const match = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/.exec(value.trim());
@@ -529,6 +562,7 @@ function readPackage(packageDirectory, formatVersion = 1) {
   const files = scanPackageFiles(packageDirectory, formatVersion, declarations);
   const entrypoint = kind === 'agent' ? 'agent.json' : kind === 'skill' ? 'SKILL.md' : kind === 'connector' ? 'connector.json' : kind === 'library' ? 'library.json' : appManifestFile(files);
   if (!entrypoint || !Object.hasOwn(files, entrypoint)) fail(`${id}: ${kind} package entrypoint is missing`);
+  readPackageCategory(manifest, id, kind, files);
   if (kind === 'library') {
     let spec;
     try { spec = JSON.parse(files['library.json']); } catch (_) { fail(`${id}: invalid library manifest`); }
@@ -913,6 +947,8 @@ if (require.main === module) {
 
 module.exports = {
   MANIFEST_NAME,
+  RESOURCE_CATEGORIES,
+  readPackageCategory,
   buildCatalog,
   buildCatalogV3,
   createSignatureEnvelope,
