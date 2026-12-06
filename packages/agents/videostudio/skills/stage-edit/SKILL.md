@@ -53,17 +53,17 @@ Declare every source/reference image or video in top-level `references` with `me
 Use these `run-skill` entry points whenever this document says `stage-edit edit_video --op ...` or `stage-edit analyze_media --op ...`. Exception: transcription runs through the required built-in `video_studio` tool with `op: "speech.transcribe"`. Compatibility is handled by the marketplace `min_app_version` field before install.
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" stage-edit edit_video -- --op probe --input raw/clip.mp4
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" stage-edit edit_video -- --op trim --input raw/clip.mp4 --start 12 --duration 8 --output project/cuts/seg-1.mp4
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" stage-edit edit_video -- --op extract_frame --input raw/screen-recording.mp4 --start 3 --output project/frames/screen-3s.png
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" stage-edit edit_video -- --op reframe --input raw/clip.mp4 --aspect 9:16 --output project/render/clip-9x16.mp4
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" stage-edit edit_video -- --op probe --input raw/clip.mp4
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" stage-edit edit_video -- --op trim --input raw/clip.mp4 --start 12 --duration 8 --output project/cuts/seg-1.mp4
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" stage-edit edit_video -- --op extract_frame --input raw/screen-recording.mp4 --start 3 --output project/frames/screen-3s.png
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" stage-edit edit_video -- --op reframe --input raw/clip.mp4 --aspect 9:16 --output project/render/clip-9x16.mp4
 ```
 
 **Aspect changes** (vertical, square, or landscape versions) use `--op reframe --aspect 9:16|1:1|4:5|16:9|W:H`. It writes the platform-standard canvas (9:16 → 1080×1920, 1:1 → 1080×1080, 4:5 → 1080×1350, 16:9 → 1920×1080); pass `--width`/`--height` only when the user names a size. `--mode pad` (default) keeps the whole frame on bars (`--pad-color`), `blur` fills the bars with a blurred copy of the frame, and `crop` fills the canvas by cutting the edges (`--focus-x`/`--focus-y` 0–1 keep that part). Keep `pad` or `blur` when the frame carries text, captions, or UI; crop only when losing the edges is acceptable, then check a frame. For several aspects, reframe the same cut once per output, then lay captions out per canvas and burn them on each.
 
 The scripts return JSON. A non-zero exit means the operation failed; fix the input/plan before proceeding.
 
-**When no `edit_video` op covers the change.** These ops are helpers, not the boundary of the EDIT line. For a deterministic transform they lack — rotate or flip, speed change, fps or container conversion, GIF export — run the bundled `ffmpeg` yourself from bash: it is already on `PATH`, and `$ORKAS_BUNDLED_FFMPEG` holds its absolute path. This is in-scope EDIT work, not a capability boundary: do not hand it back or send the user to another app. Write to a new output path (never the input), bound every input (no unbounded `-loop 1`), pass `-nostdin`, then `probe` the result and `extract_frame` to look at it before delivering. It is not a way around an op that refused: the caption rule below and `E_EDIT_OVERLAY_OPAQUE` still stand.
+**When no `edit_video` op covers the change.** These ops are helpers, not the boundary of the EDIT line. For a deterministic transform they lack — rotate or flip, speed change, fps or container conversion, GIF export — run the bundled `ffmpeg` yourself from bash: it is already on `PATH`, and `$TALIA_BUNDLED_FFMPEG` holds its absolute path. This is in-scope EDIT work, not a capability boundary: do not hand it back or send the user to another app. Write to a new output path (never the input), bound every input (no unbounded `-loop 1`), pass `-nostdin`, then `probe` the result and `extract_frame` to look at it before delivering. It is not a way around an op that refused: the caption rule below and `E_EDIT_OVERLAY_OPAQUE` still stand.
 
 **Subtitle safety hard rule.** Burn captions only through `stage-edit edit_video --op burnsubs`; do not hand-write `ffmpeg` subtitle, `drawtext`, or PNG-overlay fallback commands. In particular, never use `ffmpeg -loop 1` image inputs for subtitle overlays from bash. If `burnsubs` fails with `E_EDIT_BURNSUBS_UNSUPPORTED` or an ffmpeg filter-support error, stop and report the blocker instead of improvising a custom ffmpeg graph.
 
@@ -105,7 +105,7 @@ next action instead of a generic recovery form.
 
 ## The deterministic editing loop
 
-1. **Ingest — always probe first.** For every input clip, read its metadata (duration, resolution, fps, codecs). Never plan a cut blind; a `trim` past the real duration produces an empty or broken clip. (Orkas: `stage-edit edit_video --op probe`.)
+1. **Ingest — always probe first.** For every input clip, read its metadata (duration, resolution, fps, codecs). Never plan a cut blind; a `trim` past the real duration produces an empty or broken clip. (Talia: `stage-edit edit_video --op probe`.)
 2. **Plan — use the canonical EDL.** For plan-backed work, record the chosen cuts, order, captions, and overlays in `project/plan.json` using `stage-plan`'s schema, then follow the Gate B transition owned by `gate-control`. Keep each `spec.in_sec`/`spec.out_sec` within its probed source duration. For a one-shot deterministic trim or concat, use the requested timecodes directly and write no plan.json.
 3. **Execute in order.**
    - `trim` each segment to its own file (`project/cuts/seg-1.mp4`, ...).
@@ -140,7 +140,7 @@ Per repurpose/montage line:
 - **Screen-demo** — zoom only for legibility/orientation, steady while the viewer reads; reset to wide context between phases; ≤ 2 attention cues at once; label sped-up sections; keep UI text sharp (higher bitrate), don't force an unreadable vertical crop.
 - **Localization** — treat each language as its own deliverable; dubbed audio won't match source timing, so plan holds to flex; re-render or cover any baked-in text per language; subtitle line lengths differ by language; lip-sync only where a close-up mouth mismatch would distract.
 - **Documentary-montage** — concrete sensory shot descriptions, not abstract themes; one grade/LUT across all clips is what unifies mixed sources; budget 2–3 hero slots longer holds; a music bed + an end-tag.
-- Before publishing, normalize the mix against the targets in video-craft §7 (~−14 LUFS integrated, true-peak ≤ ~−1 dBTP). (Orkas: `stage-edit edit_video --op normalize_loudness`; use `--op loudness` only for diagnosis without writing an output.)
+- Before publishing, normalize the mix against the targets in video-craft §7 (~−14 LUFS integrated, true-peak ≤ ~−1 dBTP). (Talia: `stage-edit edit_video --op normalize_loudness`; use `--op loudness` only for diagnosis without writing an output.)
 
 ## Rules
 

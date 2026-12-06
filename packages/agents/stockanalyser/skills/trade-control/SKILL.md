@@ -17,7 +17,7 @@ must be ISO-8601 with timezone. `mode` defaults to `paper`; a live draft also
 needs `explicit_user_authorization: true` and `policy.allow_live: true`.
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" market-data stock -- validate-order --input order.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" market-data stock -- validate-order --input order.json
 ```
 
 The deterministic validator checks positive integer quantity, order price,

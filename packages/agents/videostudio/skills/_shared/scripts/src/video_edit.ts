@@ -1254,7 +1254,7 @@ export async function editVideo(p: EditParams): Promise<EditResult> {
     const inputs = p.inputAbsPaths ?? [];
     if (inputs.length < 2) return fail('E_EDIT_ARG', 'concat requires input_paths with at least 2 entries');
     // concat demuxer with a temp list file, re-encoding so differing codecs join cleanly.
-    const listPath = path.join(os.tmpdir(), `orkas-concat-${randomUUID()}.txt`);
+    const listPath = path.join(os.tmpdir(), `talia-concat-${randomUUID()}.txt`);
     const scratch: string[] = [];
     try {
       const [inputDurations, specs] = await Promise.all([
@@ -1302,7 +1302,7 @@ export async function editVideo(p: EditParams): Promise<EditResult> {
             joinInputs.push(inputs[i]);
             continue;
           }
-          const conformedPath = path.join(os.tmpdir(), `orkas-conform-${randomUUID()}.mp4`);
+          const conformedPath = path.join(os.tmpdir(), `talia-conform-${randomUUID()}.mp4`);
           scratch.push(conformedPath);
           const cr = await conformConcatInput(bins, inputs[i], target, conformedPath, p.signal);
           if (cr.code !== 0) return ffmpegFailure('concat', cr, p.outputAbsPath);
@@ -1336,7 +1336,7 @@ export async function editVideo(p: EditParams): Promise<EditResult> {
         const padded_inputs: string[] = [];
         for (let i = 0; i < joinInputs.length; i += 1) {
           if (audioSpecs[i]) continue;
-          const paddedPath = path.join(os.tmpdir(), `orkas-silence-${randomUUID()}.mp4`);
+          const paddedPath = path.join(os.tmpdir(), `talia-silence-${randomUUID()}.mp4`);
           scratch.push(paddedPath);
           const ar = await addConcatSilence(bins, joinInputs[i], audioReference, paddedPath, p.signal);
           if (ar.code !== 0) return ffmpegFailure('concat', ar, p.outputAbsPath);

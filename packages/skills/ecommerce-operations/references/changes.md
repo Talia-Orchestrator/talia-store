@@ -33,4 +33,4 @@ Retain successful items on a partial failure. For an ambiguous timeout, query st
 
 Report requested state, actual receipt, readback and residual action separately. No receipt means no execution evidence; a receipt without verifiable final state is applied/accepted with verification pending, not verified success.
 
-Design references: [commerce-agents inventory and pricing Skills](https://github.com/anthropics/commerce-agents/tree/main/merchant-agent/skills) and [Shopify commerce examples](https://github.com/Shopify/claude-for-commerce-examples/tree/main/merchant). Adapted business concepts only; their server, staged-approval implementation and demo data are not installed or substituted for Orkas permissions.
+Design references: [commerce-agents inventory and pricing Skills](https://github.com/anthropics/commerce-agents/tree/main/merchant-agent/skills) and [Shopify commerce examples](https://github.com/Shopify/claude-for-commerce-examples/tree/main/merchant). Adapted business concepts only; their server, staged-approval implementation and demo data are not installed or substituted for Talia permissions.

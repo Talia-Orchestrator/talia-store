@@ -37,7 +37,7 @@ without an explicit FX basis.
 Only when requested, assemble a JSON dossier and render stable Markdown:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" market-data stock -- render-report --input dossier.json --evidence-input source.json --output STOCK-ANALYSIS.md
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" market-data stock -- render-report --input dossier.json --evidence-input source.json --output STOCK-ANALYSIS.md
 ```
 
 Pass each original source or core-result file with repeated `--evidence-input`.

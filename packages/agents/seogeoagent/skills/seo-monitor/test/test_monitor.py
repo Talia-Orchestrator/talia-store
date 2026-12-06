@@ -31,11 +31,11 @@ def bing_result(clicks, impressions, position=None):
 
 
 BASE_PAGE = {
-    "url": "https://x.com/", "status_code": 200, "title": "Orkas — AI desktop client",
+    "url": "https://x.com/", "status_code": 200, "title": "Talia — AI desktop client",
     "meta_description": "desc", "canonical": "https://x.com/", "noindex": False, "is_indexable": True,
-    "h1s": ["Orkas is an AI client"], "h2_count": 6, "og_title": "Orkas", "og_image": "/og.jpg",
+    "h1s": ["Talia is an AI client"], "h2_count": 6, "og_title": "Talia", "og_image": "/og.jpg",
     "structured_data_types": ["Organization", "WebSite"], "word_count": 1500,
-    "text_sample": "Orkas is a local-first AI client. " * 50,
+    "text_sample": "Talia is a local-first AI client. " * 50,
 }
 
 
@@ -258,7 +258,7 @@ class SimTest(unittest.TestCase):
     def test_sim_thresholds(self):
         from monitor import _sim
         # one extra token: |∩|=5, |∪|=6 → 5/6
-        self.assertAlmostEqual(_sim("Orkas is an AI client", "Orkas is an AI client today"),
+        self.assertAlmostEqual(_sim("Talia is an AI client", "Talia is an AI client today"),
                                0.8333, places=3)
         self.assertEqual(_sim("", ""), 1.0)        # both empty → identical
         self.assertEqual(_sim("a", ""), 0.0)       # one empty → no overlap
@@ -274,7 +274,7 @@ class H1AndScoreDriftTest(unittest.TestCase):
 
     def test_h1_minor_edit_vs_rewrite_vs_removal(self):
         # minor edit (sim 5/6 ≥ 0.5), nothing else changed → no drift at all
-        minor = make_snapshot(crawl(dict(BASE_PAGE, h1s=["Orkas is an AI client today"])), 90, 88)
+        minor = make_snapshot(crawl(dict(BASE_PAGE, h1s=["Talia is an AI client today"])), 90, 88)
         self.assertEqual(compare(self.base, minor)["drift_findings"], [])
         # disjoint rewrite (sim 0) → h1_changed, medium
         major = make_snapshot(crawl(dict(BASE_PAGE, h1s=["Completely unrelated heading"])), 90, 88)
@@ -376,7 +376,7 @@ class LocalFileComparisonTest(unittest.TestCase):
 
     LIVE = {"url": "https://orkas.ai/", "fetched_at": "2026-08-01T00:00:00Z",
             "status_code": 200, "is_indexable": True, "source": "fetch",
-            "noindex": False, "title": "Orkas", "h1s": ["Orkas"], "h2_count": 3,
+            "noindex": False, "title": "Talia", "h1s": ["Talia"], "h2_count": 3,
             "canonical": "https://orkas.ai/", "structured_data_types": ["Product"]}
 
     def test_a_local_current_snapshot_reports_what_it_could_not_compare(self):

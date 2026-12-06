@@ -24,7 +24,7 @@ Historical input uses weights that sum to one and aligned daily decimal returns:
 Run:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" market-data stock -- portfolio-risk --input portfolio.json --confidence 0.95
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" market-data stock -- portfolio-risk --input portfolio.json --confidence 0.95
 ```
 
 The core calculates portfolio return series from aligned observations, annual

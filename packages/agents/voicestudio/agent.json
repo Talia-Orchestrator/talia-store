@@ -1,6 +1,6 @@
 {
   "agent_id": "5f890bd72ac4",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "min_app_version": "1.7.2",
   "name": "VoiceStudio",
   "description_zh": "制作和修改配音、多角色台词、长文朗读，完成录音转文字、字幕、音频剪辑与背景音乐混音，交付可试听音频或转写文本及可继续修改的项目；不负责视频画面的制作或修改。",

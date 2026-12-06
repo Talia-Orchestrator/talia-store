@@ -57,8 +57,8 @@ class GenerateTest(unittest.TestCase):
         self.assertEqual(out["@context"], "https://schema.org")
 
     def test_generate_with_overrides(self):
-        out = generate("WebSite", {"name": "Orkas", "url": "https://orkas.ai"})
-        self.assertEqual(out["name"], "Orkas")
+        out = generate("WebSite", {"name": "Talia", "url": "https://orkas.ai"})
+        self.assertEqual(out["name"], "Talia")
         self.assertEqual(out["url"], "https://orkas.ai")
 
     def test_generate_unknown_raises(self):

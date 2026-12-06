@@ -31,7 +31,7 @@ Trova codice reale che risolve il problema in corso, lo collega alla sua licenza
 ## Come chiamare
 
 ```text
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" opensource-implementation-scout code-search -- "<cosa cercare>" --lang TypeScript --limit 8
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" opensource-implementation-scout code-search -- "<cosa cercare>" --lang TypeScript --limit 8
 ```
 
 - `--lang` accetta il nome pieno del linguaggio, per esempio `TypeScript`, `Python`, `Go`, `Rust`.

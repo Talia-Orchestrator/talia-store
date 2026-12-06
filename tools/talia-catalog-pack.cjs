@@ -447,6 +447,7 @@ function readAgentSkillList(item, label) {
 
 function appManifestFile(files) {
   if (Object.hasOwn(files, 'talia-app.json')) return 'talia-app.json';
+  // Solo artifact storici già firmati e conservati: i nuovi pacchetti usano talia-app.json.
   if (Object.hasOwn(files, 'orkas-app.json')) return 'orkas-app.json';
   return null;
 }

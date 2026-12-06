@@ -44,7 +44,7 @@ pool of near-duplicate strings across three surfaces is not research.
 
 2) Process:
 ```
-echo '{"seeds":["ai agent desktop app"],"brand":"Orkas","domain":"orkas.ai","harvested":[{"query":"best ai agent tools","source":"autocomplete"},{"query":"best ai agent tools for startups","source":"paa"}]}' | "$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-keywords keywords -- --op expand
+echo '{"seeds":["ai agent desktop app"],"brand":"Talia","domain":"orkas.ai","harvested":[{"query":"best ai agent tools","source":"autocomplete"},{"query":"best ai agent tools for startups","source":"paa"}]}' | "$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-keywords keywords -- --op expand
 ```
 → `{ ok, data: { summary, clusters:[{head, dominant_intent, size, score, keywords:[{query,intent,sources,score,score_reasons,data_tier,metrics?}]}], rejected:[{query,reason}], data_tier, note } }`
 

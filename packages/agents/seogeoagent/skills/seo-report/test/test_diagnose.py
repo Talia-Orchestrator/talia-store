@@ -40,7 +40,7 @@ class DiagnoseTest(unittest.TestCase):
             diagnose._relative_out_dir("../audit")
         with self.assertRaises(ValueError):
             diagnose._relative_out_dir(r"..\audit")
-        self.assertEqual(diagnose._relative_out_dir(".orkas-seo-audit"), Path(".orkas-seo-audit"))
+        self.assertEqual(diagnose._relative_out_dir(".talia-seo-audit"), Path(".talia-seo-audit"))
 
     def test_bounds_and_deduplicates_sample_urls(self):
         self.assertEqual(
@@ -66,7 +66,7 @@ class DiagnoseTest(unittest.TestCase):
                 )
                 result = diagnose.main([
                     "--crawl", str(crawl_path),
-                    "--out-dir", ".orkas-seo-audit",
+                    "--out-dir", ".talia-seo-audit",
                 ])
                 self.assertTrue(result["ok"])
                 self.assertIn("dashboard", result)
@@ -81,7 +81,7 @@ class DiagnoseTest(unittest.TestCase):
                     "multi-summary.json",
                     "report.json",
                 ):
-                    self.assertTrue((Path(".orkas-seo-audit") / name).is_file(), name)
+                    self.assertTrue((Path(".talia-seo-audit") / name).is_file(), name)
             finally:
                 os.chdir(prior)
 

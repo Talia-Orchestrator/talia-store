@@ -16,9 +16,9 @@ from opportunity import (  # noqa: E402
 
 CRAWL = {"ok": True, "data": {"site": {"origin": "https://orkas.ai"}, "pages": [{
     "url": "https://orkas.ai/open-source-ai-assistant/",
-    "title": "Open Source AI Assistant | Orkas",
+    "title": "Open Source AI Assistant | Talia",
     "h1s": ["Open source AI assistant"],
-    "first_paragraph": "Orkas is a local-first multi-agent desktop AI assistant for teams.",
+    "first_paragraph": "Talia is a local-first multi-agent desktop AI assistant for teams.",
 }]}}
 
 
@@ -66,7 +66,7 @@ class OpportunityTest(unittest.TestCase):
         self.assertFalse(any(o["source"] == "gsc" for o in got["opportunities"]))
 
     def test_geo_gap_from_probe(self):
-        geo = {"data": {"brand": "Orkas", "data_tier": "Estimated",
+        geo = {"data": {"brand": "Talia", "data_tier": "Estimated",
                         "competitor_share": {"Cline": 0.5},
                         "per_answer": [{"query": "best AI coding agent for teams",
                                         "result": "absent", "domain_cited": False}]}}
@@ -83,7 +83,7 @@ class OpportunityTest(unittest.TestCase):
     def test_geo_gap_mentioned_uncited_vs_cited(self):
         # mentioned-but-uncited is a gap; mentioned-and-cited is not. The top
         # competitor by share (Cursor 0.7 > Cline 0.5) is surfaced in the signal.
-        geo = {"data": {"brand": "Orkas", "data_tier": "Estimated",
+        geo = {"data": {"brand": "Talia", "data_tier": "Estimated",
                         "competitor_share": {"Cline": 0.5, "Cursor": 0.7},
                         "per_answer": [
                             {"query": "best ai pair programmer", "result": "mentioned",
@@ -160,16 +160,16 @@ class OpportunityTest(unittest.TestCase):
         self.assertEqual(matches[0]["query"], "AI Assistant For Teams")
 
     def test_inferred_skips_query_already_present_in_console(self):
-        # "assistant orkas guide" is one of the inferred queries for the CRAWL
+        # "assistant talia guide" is one of the inferred queries for the CRAWL
         # page; when it already exists as a measured console row the inferred
         # duplicate is dropped, but the sibling inferred query still appears.
-        gsc = {"rows": [{"keys": ["assistant orkas guide"], "clicks": 1,
+        gsc = {"rows": [{"keys": ["assistant talia guide"], "clicks": 1,
                          "impressions": 50, "position": 12}]}
         got = build_opportunities(CRAWL, gsc=gsc)
-        guide = [o for o in got["opportunities"] if o["query"].lower() == "assistant orkas guide"]
+        guide = [o for o in got["opportunities"] if o["query"].lower() == "assistant talia guide"]
         self.assertEqual(len(guide), 1)
         self.assertEqual(guide[0]["type"], "quick_win")
-        self.assertTrue(any(o["query"] == "best assistant orkas tools" and o["type"] == "content_gap"
+        self.assertTrue(any(o["query"] == "best assistant talia tools" and o["type"] == "content_gap"
                             for o in got["opportunities"]))
 
     def test_capitalized_column_shape_is_parsed(self):

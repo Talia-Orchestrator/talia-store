@@ -9,7 +9,7 @@ description_en: Visual direction for COMPOSE: design presets, type, palette, lay
 
 Use this as the design-lead layer for VideoStudio COMPOSE work. It shapes `project/composition/composition-manifest.json::art_direction` and the model-authored HTML/SVG motion graphics in `index.html`.
 
-This skill does not pick the video production line, replace `video-craft`, or relax Orkas renderer constraints. If there is a conflict, renderer determinism, safe zones, legibility, audio ownership, and user-approved creative direction win.
+This skill does not pick the video production line, replace `video-craft`, or relax Talia renderer constraints. If there is a conflict, renderer determinism, safe zones, legibility, audio ownership, and user-approved creative direction win.
 
 ## Generation references
 

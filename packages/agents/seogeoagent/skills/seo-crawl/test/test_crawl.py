@@ -33,20 +33,20 @@ GOOD_HTML = """<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Orkas — local-first AI agents</title>
+  <title>Talia — local-first AI agents</title>
   <meta name="description" content="Direct a team of AI agents by chat.">
   <meta name="robots" content="index,follow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta property="og:title" content="Orkas">
+  <meta property="og:title" content="Talia">
   <meta property="og:image" content="/res/og.jpg">
   <link rel="canonical" href="https://orkas.ai/">
   <link rel="alternate" hreflang="zh" href="/zh/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Orkas"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Talia"}</script>
   <script>var scriptsentinel = "delveintothis";</script>
   <style>.x{content:"stylesentinel"}</style>
 </head>
 <body>
-  <h1>Orkas is an open-source local-first desktop AI client</h1>
+  <h1>Talia is an open-source local-first desktop AI client</h1>
   <h2>Sub heading here</h2>
   <p>This canonical link looks like rel=canonical but is body text.</p>
   <img src="/a.png" alt="described">
@@ -69,12 +69,12 @@ class ExtractTest(unittest.TestCase):
         self.f = extract_fields(GOOD_HTML, "https://orkas.ai/", status=200)
 
     def test_core_meta_fields(self):
-        self.assertEqual(self.f["title"], "Orkas — local-first AI agents")
+        self.assertEqual(self.f["title"], "Talia — local-first AI agents")
         self.assertEqual(self.f["meta_description"], "Direct a team of AI agents by chat.")
         self.assertEqual(self.f["lang"], "en")
         self.assertEqual(self.f["charset"], "utf-8")
         self.assertEqual(self.f["viewport"], "width=device-width, initial-scale=1")
-        self.assertEqual(self.f["og_title"], "Orkas")
+        self.assertEqual(self.f["og_title"], "Talia")
 
     def test_canonical_only_from_link_not_body_text(self):
         # Matching: the real <link rel="canonical"> is resolved absolute.
@@ -85,7 +85,7 @@ class ExtractTest(unittest.TestCase):
         self.assertEqual(self.f["og_image"], "/res/og.jpg")  # raw content kept; resolution is audit-side
 
     def test_headings(self):
-        self.assertEqual(self.f["h1s"], ["Orkas is an open-source local-first desktop AI client"])
+        self.assertEqual(self.f["h1s"], ["Talia is an open-source local-first desktop AI client"])
         self.assertEqual(self.f["h1_count"], 1)
         self.assertEqual(self.f["h2_count"], 1)
         self.assertEqual(self.f["heading_order"], [1, 2])
@@ -196,7 +196,7 @@ class FileModeTest(unittest.TestCase):
         out = crawl_file(p, base_url="https://orkas.ai/")
         page = out["pages"][0]
         self.assertEqual(page["source"], "file")
-        self.assertEqual(page["title"], "Orkas — local-first AI agents")
+        self.assertEqual(page["title"], "Talia — local-first AI agents")
         self.assertEqual(page["canonical"], "https://orkas.ai/")
         self.assertEqual(out["site"]["source"], "file")
 
@@ -494,8 +494,8 @@ class WordCountCjkTest(unittest.TestCase):
         self.assertEqual(self._wc(text), 300)
 
     def test_mixed_text_sums_latin_words_and_cjk_chars(self):
-        # latin: Orkas, local-first (2) + CJK: 桌面客户端设计 (7 chars -> 4).
-        self.assertEqual(self._wc("Orkas 桌面客户端 local-first 设计"), 6)
+        # latin: Talia, local-first (2) + CJK: 桌面客户端设计 (7 chars -> 4).
+        self.assertEqual(self._wc("Talia 桌面客户端 local-first 设计"), 6)
 
     def test_kana_and_hangul_counted(self):
         # 5 hiragana + 5 hangul = 10 CJK chars -> 5 words.
@@ -623,9 +623,9 @@ class LocalFileEvidenceTest(unittest.TestCase):
     a page that had never been contacted.
     """
 
-    HTML = ('<html lang="en"><head><title>Orkas</title>'
+    HTML = ('<html lang="en"><head><title>Talia</title>'
             '<link rel="canonical" href="https://orkas.ai/"></head>'
-            '<body><h1>Orkas</h1><p>Hello.</p></body></html>')
+            '<body><h1>Talia</h1><p>Hello.</p></body></html>')
 
     def _page(self):
         import tempfile
@@ -648,7 +648,7 @@ class LocalFileEvidenceTest(unittest.TestCase):
         # The negative control: refusing to describe the response must not throw
         # away what the file really does say.
         page = self._page()["pages"][0]
-        self.assertEqual(page["title"], "Orkas")
+        self.assertEqual(page["title"], "Talia")
         self.assertEqual(page["canonical"], "https://orkas.ai/")
         self.assertEqual(page["h1_count"], 1)
         self.assertEqual(page["lang"], "en")
@@ -678,8 +678,8 @@ class AnswerFirstExtractTest(unittest.TestCase):
     def test_answer_first_page_yields_the_opening_sentence(self):
         html = (
             '<html><body><nav><a href="/">Home</a><a href="/p">Product</a></nav>'
-            '<main><h1>Orkas</h1>'
-            '<p>Orkas is a local-first AI agent platform that keeps data on device '
+            '<main><h1>Talia</h1>'
+            '<p>Talia is a local-first AI agent platform that keeps data on device '
             'and runs fully offline. It never uploads your files.</p>'
             '<p>A second paragraph follows.</p></main></body></html>'
         )
@@ -687,7 +687,7 @@ class AnswerFirstExtractTest(unittest.TestCase):
         # First sentence of the opening body paragraph, not the nav or the h1.
         self.assertEqual(
             fp,
-            "Orkas is a local-first AI agent platform that keeps data on device and runs fully offline.")
+            "Talia is a local-first AI agent platform that keeps data on device and runs fully offline.")
         self.assertGreaterEqual(len(fp), 60)  # consumer treats >=60 as answer-first
 
     def test_cta_or_nav_before_content_reads_as_no_answer_up_top(self):
@@ -719,11 +719,11 @@ class AnswerFirstExtractTest(unittest.TestCase):
         self.assertEqual(self._fp(html), "The real article opens with this direct answer sentence.")
 
     def test_chinese_first_sentence_split_on_cjk_terminator(self):
-        html = ('<html><body><p>Orkas 是一个本地优先的 AI 智能体平台，数据全部留在设备本地。'
+        html = ('<html><body><p>Talia 是一个本地优先的 AI 智能体平台，数据全部留在设备本地。'
                 '它可以完全离线运行。</p></body></html>')
         # Splits at the first 。 not the latin period.
         self.assertEqual(self._fp(html),
-                         "Orkas 是一个本地优先的 AI 智能体平台，数据全部留在设备本地。")
+                         "Talia 是一个本地优先的 AI 智能体平台，数据全部留在设备本地。")
 
     def test_empty_body_yields_empty_first_paragraph(self):
         self.assertEqual(self._fp('<html><body></body></html>'), "")

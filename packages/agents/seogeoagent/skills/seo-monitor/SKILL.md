@@ -29,12 +29,12 @@ MONITOR completion invariant: when an existing baseline is supplied, the run is 
 
 Set/refresh a baseline (store it in the project, e.g. `baseline.json`):
 ```
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-monitor monitor -- --op snapshot --input <crawl.json> --health <N> --geo <N> --out baseline.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-monitor monitor -- --op snapshot --input <crawl.json> --health <N> --geo <N> --out baseline.json
 ```
 
 Compare a fresh snapshot against the baseline:
 ```
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" seo-monitor monitor -- --op compare --baseline baseline.json --current current.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" seo-monitor monitor -- --op compare --baseline baseline.json --current current.json
 ```
 
 ## Expected output

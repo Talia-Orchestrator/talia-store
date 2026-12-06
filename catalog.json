@@ -516,16 +516,16 @@
     {
       "id": "talia-agents/imagestudio",
       "kind": "agent",
-      "version": "1.3.50",
+      "version": "1.3.51",
       "name": "ImageStudio",
       "description": "Creates and edits still visuals: posters, covers, social graphics, infographics, charts and concept art. Prefers zero-call HTML/CSS/SVG for layout and typography; uses configured image models for photos, characters, paintings, textures, hybrid visuals and semantic edits.",
       "publisher": "talia-agents",
       "license": "MIT",
-      "digest": "sha256:f3d5309213ffa581fe94040187c1fef4e7c8ef22765bf2fd97d1f4ebcdb4922d",
+      "digest": "sha256:771d058e7f27b2608be46fabfa0feeb9f7c8b71215b6eea5dbd812bf09cfcc69",
       "description_it": "Crea e modifica visual statici: poster, copertine, grafiche social, infografiche, grafici e concept art. Preferisce HTML/CSS/SVG senza chiamate per layout e tipografia; usa i modelli immagine configurati per foto, personaggi, pitture, texture, visual ibridi ed edit semantici.",
       "artifact": {
-        "url": "artifacts/talia-agents-imagestudio-1.3.50.json",
-        "sha256": "sha256:44ef4eba59a610fe7093b209476483c3a909805c3fbd25e1f41b5d12545be936",
+        "url": "artifacts/talia-agents-imagestudio-1.3.51.json",
+        "sha256": "sha256:3b83e3abb244c7f9057d78eea13bcb346bd333ff2244ea28f3b9e9c4eeca208b",
         "size": 107229
       }
     },
@@ -656,28 +656,28 @@
     {
       "id": "talia-agents/seogeoagent",
       "kind": "agent",
-      "version": "1.0.54",
+      "version": "1.0.55",
       "name": "SeoGeoAgent",
       "description": "Audits and improves website SEO/GEO: technical SEO, indexing, structured data, Core Web Vitals, content quality and AI citability. Delivers scores, prioritized actions and dashboards; monitors regressions, fixes supplied repositories with retesting, writes GEO content, and evaluates backlink or guest-post pricing.",
       "publisher": "talia-agents",
       "license": "MIT",
-      "digest": "sha256:e1396f29a377973cc63181922f59a25656f05bb1deba2e421e2e3a855d233763",
+      "digest": "sha256:5021c32c04d0c7cc019132ff77671955a22fdbc730f302ab127e41dd91d75e33",
       "description_it": "Audita e migliora SEO/GEO del sito: SEO tecnica, indicizzazione, dati strutturati, Core Web Vitals, qualità dei contenuti e citabilità AI. Consegna punteggi, azioni prioritarie e dashboard; monitora regressioni, corregge repository forniti con ritest, scrive contenuti GEO e valuta prezzi di backlink o guest post.",
       "artifact": {
-        "url": "artifacts/talia-agents-seogeoagent-1.0.54.json",
-        "sha256": "sha256:9a878f14bb6ee339bebefef3198847466e6b7feb81bb98d4a437d931a3df0722",
+        "url": "artifacts/talia-agents-seogeoagent-1.0.55.json",
+        "sha256": "sha256:7d49a4481fe4dc6ec0aff8ddca7e22bc52c59443bd7cb0489989c5302cd89a4c",
         "size": 535553
       }
     },
     {
       "id": "talia-agents/uidesigner",
       "kind": "agent",
-      "version": "1.3.45",
+      "version": "1.3.46",
       "name": "Senior UX/UI Designer",
       "description": "Designs and critiques usable, accessible product flows and visual systems, applying Impeccable anti-pattern checks with contextual judgment.",
       "publisher": "talia-agents",
       "license": "MIT",
-      "digest": "sha256:a681173be73d4feb8666626f7791be0f21d0bbc5e81721fc58fbbadb42249b14",
+      "digest": "sha256:3441a25ba95187238e794ba5bb190e83599f0da8a479f6c20a6b007e194798d2",
       "description_it": "Progetta e valuta flussi e sistemi visivi accessibili e usabili, usando i controlli antipattern di Impeccable con giudizio sul contesto.",
       "dependencies": [
         {
@@ -686,72 +686,72 @@
         }
       ],
       "artifact": {
-        "url": "artifacts/talia-agents-uidesigner-1.3.45.json",
-        "sha256": "sha256:489ba5361981d18b842e746d4ae4787c06b8949eb3d8ce22b47c4a5dcfd21bd9",
+        "url": "artifacts/talia-agents-uidesigner-1.3.46.json",
+        "sha256": "sha256:50ad22ba7797ca2a7e6bd33987dffeb87cd13a4ee448986a97eb6a4d01dcbaed",
         "size": 198163
       }
     },
     {
       "id": "talia-agents/videostudio",
       "kind": "agent",
-      "version": "1.6.102",
+      "version": "1.6.103",
       "name": "VideoStudio",
       "description": "Creates and edits videos from briefs, reference images or videos, including recreation, explainers, animation, generated footage, avatars and semantic edits. Handles captions, voiceover, trimming, highlights, vertical formats, localization, dubbing, mixing and denoise; not audio-only deliverables.",
       "publisher": "talia-agents",
       "license": "MIT",
-      "digest": "sha256:9532a3df6715c4a4897f905adfdafef38155a6c1017c725a8a576245b12236f0",
+      "digest": "sha256:87145420059eb4dfc583d08a6ba53a78de0b908ebe42fb0559270c7f2f14e7c5",
       "description_it": "Crea e modifica video da brief, immagini o video di riferimento, inclusa ricreazione, explainer, animazione, footage generato, avatar ed edit semantici. Gestisce sottotitoli, voiceover, trimming, highlights, formati verticali, localizzazione, doppiaggio, mix e denoise; non deliverable solo audio.",
       "artifact": {
-        "url": "artifacts/talia-agents-videostudio-1.6.102.json",
-        "sha256": "sha256:5e265dc7a7e0c47ed220db323478f7a950d6aa7b916e263253c21847f5ab73d4",
-        "size": 915404
+        "url": "artifacts/talia-agents-videostudio-1.6.103.json",
+        "sha256": "sha256:5f465e4d6d0c0bd11f4f589eb26609cd977149023e1ed41f55ae511a8bf34f46",
+        "size": 915403
       }
     },
     {
       "id": "talia-apps/csv-viewer",
       "kind": "app",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "CSV Viewer",
       "description": "Open local CSV files, search rows, and sort columns without uploading your data.",
       "publisher": "talia-apps",
       "license": "MIT",
-      "digest": "sha256:195ddbc6a21120be8d79086735d4a67df1876f822d26f0e112190306bdfbb61a",
+      "digest": "sha256:b6ea3d145b6aef1a5f36224ab67e35d4f8a6d17565adb6dc25026f3233260564",
       "description_it": "Apri file CSV locali, cerca righe e ordina colonne senza caricare i tuoi dati.",
       "artifact": {
-        "url": "artifacts/talia-apps-csv-viewer-1.0.0.json",
-        "sha256": "sha256:25f8c3ff8ce3976242f02648789117d169ca83aaa466fc9e41eeada021db79dd",
+        "url": "artifacts/talia-apps-csv-viewer-1.0.1.json",
+        "sha256": "sha256:d6552426d013162ccc57d828f18158c943405fdd18177026c8853011580a67eb",
         "size": 13422
       }
     },
     {
       "id": "talia-apps/notes",
       "kind": "app",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Notes",
       "description": "Create and browse private notes saved on your device.",
       "publisher": "talia-apps",
       "license": "MIT",
-      "digest": "sha256:372a6d632d5c2f571317f3599ba304242063bb1757d924af33ea64d791a1a835",
+      "digest": "sha256:eb34aea0a1805cf67dab2b4118bd8346953c4eeeef55405f89fc35f01a7f1990",
       "description_it": "Crea e sfoglia note private salvate sul tuo dispositivo.",
       "artifact": {
-        "url": "artifacts/talia-apps-notes-1.0.0.json",
-        "sha256": "sha256:ae0c7ab7a897ae1c1c08060caa20fd59760579708211454e64e8f4fbdba40ea8",
+        "url": "artifacts/talia-apps-notes-1.0.1.json",
+        "sha256": "sha256:56bd65dcf27ebd72a3ffd940bfc78f29cc38fa242465a948e24107a03c8d8694",
         "size": 9663
       }
     },
     {
       "id": "talia-apps/task-board",
       "kind": "app",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Task Board",
       "description": "Create tasks and move them between To do, In progress, and Done.",
       "publisher": "talia-apps",
       "license": "MIT",
-      "digest": "sha256:a8c32331e9de7774471a6dab9ffd740b9d20fb6006ea66ca77eb11c413e5f5e8",
+      "digest": "sha256:50bfaea60e2983dae0757db159ce60956d94010451d47ecd2fd4b23a0ba066df",
       "description_it": "Crea attività e spostale tra Da fare, In corso e Completate.",
       "artifact": {
-        "url": "artifacts/talia-apps-task-board-1.0.0.json",
-        "sha256": "sha256:43d3d32d189af49b17316e0de699f4ed69d785d3441c335fa5bf9920cacd3497",
+        "url": "artifacts/talia-apps-task-board-1.0.1.json",
+        "sha256": "sha256:fc2634e58549b8fe69f903e22e90a0bb96254924b63be2ed67d37f653fca152b",
         "size": 14257
       }
     },
@@ -1349,18 +1349,18 @@
     {
       "id": "talia-library/manuale-talia",
       "kind": "library",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "name": "Manuale Talia completo",
       "description": "Complete Talia desktop manual, available offline in the personal Library.",
       "publisher": "talia-library",
       "license": "MIT",
-      "digest": "sha256:06bdf114fd818242b46b4fc0ca5ddecaf7db84fc6ad80142d048f9787050cae4",
+      "digest": "sha256:05e0a8cb82663722675f3eaa143df94d8ac26d3938883996fded357e02fc3e88",
       "description_it": "Manuale completo di Talia desktop, disponibile offline nella Biblioteca personale.",
       "minHostVersion": "0.11.0",
       "artifact": {
-        "url": "artifacts/talia-library-manuale-talia-1.2.2.json",
-        "sha256": "sha256:de8e3a318d5d2c37af7d124aabd16766b9717565d2ac1dcf2ff90552ae08c5b3",
-        "size": 95073
+        "url": "artifacts/talia-library-manuale-talia-1.2.3.json",
+        "sha256": "sha256:4fe8d252dda60d44bb0ce51cfa168c625b5a8a189b93e2d55af01caeb8159d66",
+        "size": 95082
       }
     },
     {
@@ -1382,48 +1382,48 @@
     {
       "id": "talia-skills/content-writer",
       "kind": "skill",
-      "version": "1.0.53",
+      "version": "1.0.54",
       "name": "content-writer",
       "description": "Plan, research, draft, revise, humanize, adapt or audit social posts and long-form content, delivering channel-ready writing or reviews with preserved voice, evidence and citations.",
       "publisher": "talia-skills",
       "license": "MIT",
-      "digest": "sha256:4614425263c3e1667f1e5235d83c41db5487d9c961408dbee14a2817852169a6",
+      "digest": "sha256:a582028411b6e61557f1b1299f963155bb129e6e4ce8f2f338d615ec05d6c42a",
       "description_it": "Pianifica, ricerca, redige, revisiona, umanizza, adatta o audita post social e contenuti long-form, consegnando testi pronti per canale o revisioni con voce, evidenze e citazioni preservate.",
       "artifact": {
-        "url": "artifacts/talia-skills-content-writer-1.0.53.json",
-        "sha256": "sha256:d861b23499890ae0256eef40cf46cd1d609a9118d5710bb8de427e9a29628bf4",
+        "url": "artifacts/talia-skills-content-writer-1.0.54.json",
+        "sha256": "sha256:ad2e9ba75471f123fec9072080abb4399db6d9fe975542952e46ca66a8dcd6da",
         "size": 95899
       }
     },
     {
       "id": "talia-skills/data-analysis",
       "kind": "skill",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "name": "data-analysis",
       "description": "Analyze quantitative evidence: exact totals, comparisons, experiments and causal uncertainty. Excludes formatting-only work.",
       "publisher": "talia-skills",
       "license": "MIT",
-      "digest": "sha256:55221a75bfd5eb1ebdfb5d052fb65e64cb9e0a1c514c423d2aacf79c536329c9",
+      "digest": "sha256:18135b482e24ede85a1f233ad748fa7238b309c591594360d4d1042cb8c4a059",
       "description_it": "Analizza evidenze quantitative: totali esatti, confronti, esperimenti e incertezza causale. Esclude lavori di sola formattazione.",
       "artifact": {
-        "url": "artifacts/talia-skills-data-analysis-1.2.6.json",
-        "sha256": "sha256:4c64d1a66433b05509b120b9bb88130ccc82b9a2bec6433efe24970ee18becd8",
+        "url": "artifacts/talia-skills-data-analysis-1.2.7.json",
+        "sha256": "sha256:2ce16c401eb91da1b0a7320ccc2e2c92733590830641be5527687a81e502019b",
         "size": 51890
       }
     },
     {
       "id": "talia-skills/deep-research",
       "kind": "skill",
-      "version": "1.0.56",
+      "version": "1.0.57",
       "name": "deep-research",
       "description": "Support deep research, literature reviews and citation checks with retrieval budgets, academic search, evidence compression and source/quote/DOI verification, producing comparison and evidence tables.",
       "publisher": "talia-skills",
       "license": "MIT",
-      "digest": "sha256:6401ccef64f611149ea2ae33f2a90980eef15afa82f86bbd14691e3443210c78",
+      "digest": "sha256:a319cff2499a7cc422b69ef4c0b269be75f6fc790b492720dce8f489ef2ef408",
       "description_it": "Supporta ricerca approfondita, review di letteratura e verifiche di citazioni con budget di retrieval, ricerca accademica, compressione delle evidenze e verifica di fonti/citazioni/DOI, producendo confronti e tabelle di evidenze.",
       "artifact": {
-        "url": "artifacts/talia-skills-deep-research-1.0.56.json",
-        "sha256": "sha256:d0be9fcd9fea29eb3f23a3d9630c745af920cde60bd81edbb972d75db11626b6",
+        "url": "artifacts/talia-skills-deep-research-1.0.57.json",
+        "sha256": "sha256:860f1940a31787b401c9ea6afa689bd1124f5d8550d40f009fec77e3feb7395e",
         "size": 313646
       }
     },
@@ -1478,32 +1478,32 @@
     {
       "id": "talia-skills/ecommerce-listing",
       "kind": "skill",
-      "version": "1.2.17",
+      "version": "1.2.18",
       "name": "ecommerce-listing",
       "description": "Turn product facts into cross-platform titles, benefits, descriptions, keyword placement, FAQs and A+ modules, including page audits and localization. Use for listing writing and optimization, not selection, media generation or live publishing.",
       "publisher": "talia-skills",
       "license": "MIT",
-      "digest": "sha256:fd4cae5bc489e4cd58849339dca99cd78961eb452ade1d84a53a34dee3b2dad4",
+      "digest": "sha256:7aefecf388b0b3041ba88c3de9b812d9d7d44d78c9f9e0435863c6721f644721",
       "description_it": "Trasforma fatti di prodotto in titoli, benefit, descrizioni, posizionamento keyword, FAQ e moduli A+ cross-platform, inclusi audit di pagina e localizzazione. Usala per scrittura e ottimizzazione di listing, non per selezione, generazione media o pubblicazione live.",
       "artifact": {
-        "url": "artifacts/talia-skills-ecommerce-listing-1.2.17.json",
-        "sha256": "sha256:52f563cd23db5b00ead00b130446d784f6641abececeab24944326129fc15096",
+        "url": "artifacts/talia-skills-ecommerce-listing-1.2.18.json",
+        "sha256": "sha256:a844304df6de0fc35aa213d1be5834309c7bbe15c6b1e3c8912edc5453142370",
         "size": 22535
       }
     },
     {
       "id": "talia-skills/ecommerce-operations",
       "kind": "skill",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "name": "ecommerce-operations",
       "description": "Prepare concrete ecommerce catalog, price, promotion, stock and order-exception changes; apply and verify them only through available connected tools supporting the action. Use for operating changes and previews, not selection, copywriting or analytical diagnosis.",
       "publisher": "talia-skills",
       "license": "MIT",
-      "digest": "sha256:22614d5c44155669817c6b3bbaab7bc302f47a8373cf39e00ce424f8efc9a944",
+      "digest": "sha256:f08190e6d32148ba85b1414e34ef8c84bbd3cb4e8ce36c17621d4e16b90c6dda",
       "description_it": "Prepara modifiche concrete a catalogo, prezzi, promozioni, stock ed eccezioni ordini e-commerce; applicale e verificalo solo tramite i tool connessi che supportano l'azione. Usala per modifiche operative e preview, non per selezione, copywriting o diagnosi analitica.",
       "artifact": {
-        "url": "artifacts/talia-skills-ecommerce-operations-1.0.4.json",
-        "sha256": "sha256:5eae4e6cb49a3ed77afe270de36fd1164e113c1c1c2d538b79874200150a7fd4",
+        "url": "artifacts/talia-skills-ecommerce-operations-1.0.5.json",
+        "sha256": "sha256:ffa02e0d26740168f6e6ce37e8df792fddfcb72c98a171ac09e4a7f3e0533b6e",
         "size": 10488
       }
     },
@@ -1654,16 +1654,16 @@
     {
       "id": "talia-skills/opensource-implementation-scout",
       "kind": "skill",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "opensource-implementation-scout",
       "description": "Find how a feature is implemented in real open source projects, check the license of every source, and decide whether to reimplement, adopt the library or only describe the approach.",
       "publisher": "talia-skills",
       "license": "MIT",
-      "digest": "sha256:6a7f75945e861aa12e1a3237cc208c4582e601d262d67a034388bd03d0ab49ca",
+      "digest": "sha256:4808fdec94574c7cd3e32b8f9cd8ac4bbe2d125d58d4c8e88b290427a824bfdf",
       "description_it": "Cerca come una feature è implementata in progetti open source reali, verifica la licenza di ogni fonte e decide se reimplementare, adottare la libreria o solo descrivere l'approccio.",
       "artifact": {
-        "url": "artifacts/talia-skills-opensource-implementation-scout-1.0.0.json",
-        "sha256": "sha256:5a9121a42b1c8567cfaddc14dce3adc5b65d67bb04f517046febf4fc95655380",
+        "url": "artifacts/talia-skills-opensource-implementation-scout-1.0.1.json",
+        "sha256": "sha256:dfa9d37db81c4519b845bfa4df420142988d3d72afd774871faedf08d25611d3",
         "size": 18664
       }
     },
@@ -1750,17 +1750,17 @@
     {
       "id": "talia-skills/social-data",
       "kind": "skill",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "name": "social-data",
       "description": "Fetch public Xiaohongshu, X/Twitter, Reddit, YouTube and Bilibili posts, or analyze supplied social/campaign data for sentiment, engagement, CTR, ROI, comparisons and experiments; not publishing.",
       "publisher": "talia-skills",
       "license": "MIT",
-      "digest": "sha256:7ea1fdef87449e7e6f0dfa8c2dc6239265391bdf06820c012778213ef0cf28ca",
+      "digest": "sha256:773478306844264d7b03b3d0176cf1b90338c84d67ef070aebcb218d628ffda0",
       "description_it": "Recupera post pubblici da Xiaohongshu, X/Twitter, Reddit, YouTube e Bilibili, o analizza dati social/campagne forniti per sentiment, engagement, CTR, ROI, confronti ed esperimenti; non pubblica.",
       "artifact": {
-        "url": "artifacts/talia-skills-social-data-1.0.9.json",
-        "sha256": "sha256:cad7b4e976ccd76d1c0b1a97152665695ce538d424611a670f129fcb7a1b3051",
-        "size": 73361
+        "url": "artifacts/talia-skills-social-data-1.0.10.json",
+        "sha256": "sha256:f3bdcf3e777bb07d34382cdff0843e29df9efce064943ca53f14a383a316e71d",
+        "size": 73362
       }
     },
     {
@@ -1782,16 +1782,16 @@
     {
       "id": "talia-skills/swiftui-dev",
       "kind": "skill",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "name": "swiftui-dev",
       "description": "Review or refactor SwiftUI architecture, state, rendering, scrolling and layout, or diagnose native macOS/iOS hotspots from profiling evidence; not web or server profiling.",
       "publisher": "talia-skills",
       "license": "MIT",
-      "digest": "sha256:b25968d5fd462af0a4cc1f1b077c3d629607bbf6d932dfba5fb262b58ca6e9eb",
+      "digest": "sha256:7157a085e1c31fadaefce6084f8d3925ca5358a9a76eef0f8bc2b9e7c8ef4550",
       "description_it": "Revisiona o rifattorizza architettura SwiftUI, stato, rendering, scrolling e layout, o diagnostica hotspot nativi macOS/iOS da evidenze di profiling; non profiling web o server.",
       "artifact": {
-        "url": "artifacts/talia-skills-swiftui-dev-1.0.7.json",
-        "sha256": "sha256:85ca2c3919af930f366200dc214fe254543cb5ea1dc06fa0ffb24ebfa3009d21",
+        "url": "artifacts/talia-skills-swiftui-dev-1.0.8.json",
+        "sha256": "sha256:c4a3b2d08bdf46d79f779fed23f0da9b81bd99bec2bd92c057d73715d7ffc709",
         "size": 41626
       }
     },

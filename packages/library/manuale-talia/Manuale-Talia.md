@@ -174,7 +174,7 @@ Controlla queste dimensioni prima di scegliere:
 
 Cambiare modello non concede nuovi permessi sul filesystem e non collega servizi esterni. Un modello testuale non acquisisce capacità di generare video soltanto perché riceve un prompt video. Alcune funzioni usano strumenti o modelli diversi da quello della chat.
 
-Le chiamate ai provider possono essere fatturate secondo il tuo contratto. Le stime nell'app non sostituiscono il rendiconto del provider. Non applicare a Talia i piani, i crediti o la membership commerciale di Orkas. Non esiste una garanzia universale di offline: per inferenza remota, download, discovery e servizi connessi serve rete. Un runtime locale richiede componenti adeguati e risorse del dispositivo.
+Le chiamate ai provider possono essere fatturate secondo il tuo contratto. Le stime nell'app non sostituiscono il rendiconto del provider. Non applicare a Talia piani, crediti o membership commerciali di servizi legacy. Non esiste una garanzia universale di offline: per inferenza remota, download, discovery e servizi connessi serve rete. Un runtime locale richiede componenti adeguati e risorse del dispositivo.
 
 Per un errore di accesso controlla provider scelto, account, autenticazione e disponibilità del modello. Usa solo i pannelli protetti per le credenziali. Non incollare log completi che possono contenere token o URL OAuth.
 
@@ -658,7 +658,7 @@ Default globale, preferenza agente, modello di chat e override per membro posson
 
 Il pannello costi della conversazione espone uso/costi registrati e ripartizioni per modello/agente e periodo quando i dati esistono. I prezzi di catalogo, le stime e l'uso dei runtime CLI hanno provenienze e limiti distinti. Un dato mancante non equivale a costo zero; l'app non sostituisce la fattura o il pannello del provider. La finestra di contesto e la compattazione non sono una promessa di lettura infinita.
 
-Non applicare abbonamenti/crediti Orkas al prodotto Talia indipendente. Residui di compatibilità nel codice o stringhe storiche non provano che il relativo servizio sia abilitato.
+Non applicare a Talia abbonamenti o crediti di servizi legacy. Residui di compatibilità nel codice o stringhe storiche non provano che il relativo servizio sia abilitato.
 
 <a id="manuale-24"></a>
 
@@ -805,7 +805,7 @@ Definisci durata, rapporto d'aspetto, fonti, audio e destinazione; chiarisci i p
 
 Limite attuale: 120 secondi per registrazione. Gli aggiornamenti sono riconoscimenti su finestre audio, non streaming nativo né latenza garantita; rumore e lingua incidono. Controlla sempre il testo prima di inviare, specialmente numeri e nomi. Se modifichi manualmente il campo o cambi compositore il risultato tardivo non deve sovrascrivere la nuova bozza.
 
-**Recupero:** permesso negato → impostazioni microfono OS; runtime/modello assente → risolvi il prerequisito della distribuzione, non una chiave Orkas. In assenza di input fisico continua a digitare: la chat non deve dipendere dalla dettatura.
+**Recupero:** permesso negato → impostazioni microfono OS; runtime/modello assente → risolvi il prerequisito della distribuzione, non una chiave di un servizio legacy. In assenza di input fisico continua a digitare: la chat non deve dipendere dalla dettatura.
 
 <a id="manuale-29"></a>
 

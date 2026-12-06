@@ -56,7 +56,7 @@ _COMPARISON_FACTUAL_FIELDS = tuple(
     key for key, _ in _COMPARISON_COLUMNS
     if key not in {"candidate", "evidence", *_COMPARISON_INFERENCE_FIELDS}
 )
-_TRUSTED_SNAPSHOT_ENV = "ORKAS_DEEP_RESEARCH_EVIDENCE_FILE"
+_TRUSTED_SNAPSHOT_ENV = "TALIA_DEEP_RESEARCH_EVIDENCE_FILE"
 _MAX_TRUSTED_SNAPSHOT_BYTES = 4 * 1024 * 1024
 
 # Explicit comparison shapes in an Agent-authored claim. Such a claim must name

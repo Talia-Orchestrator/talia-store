@@ -25,13 +25,13 @@ watchlist. The goal is a decision-ready evidence map, not a forced rating.
 Run deterministic time-series and supplied-fundamental analysis:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" market-data stock -- analyze --input history.json --symbol 600519.SH --source user-file
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" market-data stock -- analyze --input history.json --symbol 600519.SH --source user-file
 ```
 
 Run a cross-sectional screen:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" market-data stock -- screen --input universe.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" market-data stock -- screen --input universe.json
 ```
 
 For a requested historical price cutoff, use `--cutoff YYYY-MM-DD` on `analyze`

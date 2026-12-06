@@ -113,11 +113,11 @@ building the comparison payload or invoking the verifier.
 ## Canonical commands
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" deep-research caps -- --op plan --input caps_input.json --out caps_plan.json
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" deep-research caps -- --op account --plan caps_plan.json --fetch-ledger fetch_ledger.jsonl --out account_output.json
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" deep-research academic -- --op search --query "<q>" --limit 5
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" deep-research compress -- --input compress_input.json --out compress_output.json
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" deep-research citations -- --op verify --input citations_input.json --out citations_output.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" deep-research caps -- --op plan --input caps_input.json --out caps_plan.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" deep-research caps -- --op account --plan caps_plan.json --fetch-ledger fetch_ledger.jsonl --out account_output.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" deep-research academic -- --op search --query "<q>" --limit 5
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" deep-research compress -- --input compress_input.json --out compress_output.json
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" deep-research citations -- --op verify --input citations_input.json --out citations_output.json
 ```
 
 Do not replace the citations command with `python`, a copied script, or an inline

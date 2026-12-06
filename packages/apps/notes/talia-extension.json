@@ -1,7 +1,7 @@
 {
   "id": "talia-apps/notes",
   "kind": "app",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Notes",
   "description": "Create and browse private notes saved on your device.",
   "description_it": "Crea e sfoglia note private salvate sul tuo dispositivo.",

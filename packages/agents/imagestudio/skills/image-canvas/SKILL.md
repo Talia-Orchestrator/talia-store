@@ -7,7 +7,7 @@ description_en: After route lock, creates a shared canvas contract only for mult
 
 # Image Canvas
 
-Read this private ImageStudio skill only after route lock when the result has multiple meaningful visual regions, an explicit reading order, exact layout constraints, or references bound to regions. Skip it for a simple single-region image. If art direction is also needed, establish it with `image-craft` before designing the canvas. This adapts the Canvas-as-intermediate-representation method popularized by Omost into Orkas's provider-neutral manifest; it does not import an Omost model runtime.
+Read this private ImageStudio skill only after route lock when the result has multiple meaningful visual regions, an explicit reading order, exact layout constraints, or references bound to regions. Skip it for a simple single-region image. If art direction is also needed, establish it with `image-craft` before designing the canvas. This adapts the Canvas-as-intermediate-representation method popularized by Omost into Talia's provider-neutral manifest; it does not import an Omost model runtime.
 
 ## Canvas contract
 

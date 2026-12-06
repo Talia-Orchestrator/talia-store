@@ -47,7 +47,7 @@ and reopens the preview.
   },
   "scenes": [{
     "id": "hook", "start": 0, "duration": 5,
-    "approved_copy": ["Orkas 1.5.0"],
+    "approved_copy": ["Talia 1.5.0"],
     "narration_text": "A concise line for this exact window.",
     "narration_refs": ["n01"], "source_shots": ["s01"],
     "roles": ["title", "visual"]
@@ -55,7 +55,7 @@ and reopens the preview.
   "audio": {
     "owner": "none", "tracks": [],
     "narration_intent": {
-      "route_ref": "managed:orkas-voice",
+      "route_ref": "managed:talia-voice",
       "voice_ref": "<copy exactly from speech.capabilities>",
       "display_name": "Vivi", "language": "zh-CN", "speed": 1
     }
@@ -77,7 +77,7 @@ Materialization creates `project/composition/narration-map.json`. For external
 narration only, provide a compatible map before draft:
 
 ```json
-{"lines":[{"id":"n01","scene_id":"hook","start":0,"end":3.2,"text":"Meet Orkas 1.5.0."}]}
+{"lines":[{"id":"n01","scene_id":"hook","start":0,"end":3.2,"text":"Meet Talia 1.5.0."}]}
 ```
 
 Use matching `narration_ref`; timed media refs are valid when the map line has
@@ -93,7 +93,7 @@ Do not hand-create or replace protected fields. After authoring, use
 preserving DOM/CSS/SVG; deliberately update custom tween timing after retime.
 
 Author visual DOM inside generated scene roots and motion on
-`window.__ORKAS_COMPOSITION_TIMELINE__`. Never call media `play`, `pause`, set
+`window.__TALIA_COMPOSITION_TIMELINE__`. Never call media `play`, `pause`, set
 `currentTime`, or create a wall-clock/unregistered timeline.
 
 ## Authoring patterns

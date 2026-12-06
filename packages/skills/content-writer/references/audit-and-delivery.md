@@ -21,7 +21,7 @@ audit command. Never run, read, edit, or delete the originally requested name
 after that collision. Then run exactly once:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" content-writer audit_content -- ARTICLE.md --format markdown
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" content-writer audit_content -- ARTICLE.md --format markdown
 ```
 
 For source comparison, request `REWRITE.md` and `SOURCE.md` through separate
@@ -29,7 +29,7 @@ For source comparison, request `REWRITE.md` and `SOURCE.md` through separate
 reported final path to the command:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" content-writer audit_content -- REWRITE.md --source SOURCE.md --format markdown
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" content-writer audit_content -- REWRITE.md --source SOURCE.md --format markdown
 ```
 
 A path reported by `write_file` is safe to quote directly. Do not reconstruct

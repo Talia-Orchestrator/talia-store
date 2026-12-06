@@ -50,7 +50,7 @@ async function digest(file) {
   return hash.digest('hex');
 }
 async function declareAudioText(dir, files) {
-  await atomic(path.join(dir, '.orkas-output-types.json'), {
+  await atomic(path.join(dir, '.talia-output-types.json'), {
     schema_version: 1,
     outputs: await Promise.all(files.map(async file => ({
       path: file, content_type: 'audio-text', sha256: await digest(path.join(dir, file)),
@@ -59,7 +59,7 @@ async function declareAudioText(dir, files) {
 }
 async function binary(env) {
   const file = process.env[env];
-  if (!file || !path.isAbsolute(file)) fail('E_RUNTIME_MISSING', `Bundled ${env.replace('ORKAS_', '')} is unavailable. Repair or update the application; do not download dependencies during this task.`);
+  if (!file || !path.isAbsolute(file)) fail('E_RUNTIME_MISSING', `Bundled ${env.replace('TALIA_', '')} is unavailable. Repair or update the application; do not download dependencies during this task.`);
   await fs.access(file);
   return file;
 }
@@ -89,7 +89,7 @@ function run(executable, args, signal, timeout = 30 * 60 * 1000) {
   });
 }
 async function probe(file, signal) {
-  const result = await run(await binary('ORKAS_BUNDLED_FFPROBE'), ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type,sample_rate,channels', '-of', 'json', file], signal, 60000);
+  const result = await run(await binary('TALIA_BUNDLED_FFPROBE'), ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type,sample_rate,channels', '-of', 'json', file], signal, 60000);
   const data = JSON.parse(result.stdout);
   const audio = data.streams?.find(stream => stream.codec_type === 'audio');
   const duration = Number(data.format?.duration);
@@ -177,7 +177,7 @@ function whisperSegments(data) {
 async function transcribe(root, input, signal) {
   const source = await local(root, input.input_path);
   await probe(source, signal);
-  const ffmpeg = await binary('ORKAS_BUNDLED_FFMPEG'), whisper = await binary('ORKAS_WHISPER_CPP'), model = await binary('ORKAS_WHISPER_MODEL');
+  const ffmpeg = await binary('TALIA_BUNDLED_FFMPEG'), whisper = await binary('TALIA_WHISPER_CPP'), model = await binary('TALIA_WHISPER_MODEL');
   const dir = await fs.mkdtemp(path.join(root, 'transcript-'));
   try {
     await run(ffmpeg, ['-v', 'error', '-nostdin', '-i', source, '-vn', '-ac', '1', '-ar', '16000', path.join(dir, 'input.wav')], signal);
@@ -200,7 +200,7 @@ async function render(root, plan, state, input, signal) {
   if (rows.some(r => r.status !== 'ready')) fail('E_NOT_READY', 'Some speech segments are pending, uncertain or stale. Inspect status and preserve completed recordings.');
   const format = input.format ?? 'mp3';
   if (!['mp3', 'wav'].includes(format)) fail('E_FORMAT', 'Export format must be mp3 or wav.');
-  const ffmpeg = await binary('ORKAS_BUNDLED_FFMPEG');
+  const ffmpeg = await binary('TALIA_BUNDLED_FFMPEG');
   const music = plan.music ? await local(root, plan.music.path) : undefined;
   if (music) await probe(music, signal);
   const temp = await fs.mkdtemp(path.join(root, '.voice-render-'));
@@ -262,7 +262,7 @@ async function render(root, plan, state, input, signal) {
 async function execute(operation, request, signal) {
   if (operation === 'preflight') {
     const ready = {};
-    for (const env of ['ORKAS_BUNDLED_FFMPEG', 'ORKAS_BUNDLED_FFPROBE', 'ORKAS_WHISPER_CPP', 'ORKAS_WHISPER_MODEL']) {
+    for (const env of ['TALIA_BUNDLED_FFMPEG', 'TALIA_BUNDLED_FFPROBE', 'TALIA_WHISPER_CPP', 'TALIA_WHISPER_MODEL']) {
       try { await binary(env); ready[env] = true; } catch { ready[env] = false; }
     }
     return { ok: Object.values(ready).every(Boolean), ready };

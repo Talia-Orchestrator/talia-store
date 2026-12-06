@@ -176,8 +176,8 @@ _XREACH_NPX_PACKAGE = 'xreach-cli@0.3.3'
 
 
 def _npx_cmd():
-    """Return a cross-platform npx command backed by Orkas' bundled Node."""
-    node = os.environ.get('ORKAS_BUNDLED_NODE', '').strip()
+    """Return a cross-platform npx command backed by Talia' bundled Node."""
+    node = os.environ.get('TALIA_BUNDLED_NODE', '').strip()
     if node:
         node_dir = os.path.dirname(node)
         candidates = (

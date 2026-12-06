@@ -188,7 +188,7 @@ Build to these rules, then use them as the checklist for the final visual review
 For a standalone HTML artifact, run the bundled validator when Node and shell execution are available:
 
 ```text
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" \
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" \
   ui-design-executor validate-html-artifact -- \
   <artifact-directory>
 ```

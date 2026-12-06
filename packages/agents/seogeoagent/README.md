@@ -62,7 +62,7 @@ Note: `gsearch-console` is intentionally NOT in `availability.ts::GOOGLE_CONNECT
 ## Security / cost / stability notes
 
 - Crawl is SSRF-guarded (scheme allow-list, private/loopback/metadata + obfuscated-IP rejection, IP-pinned connections, per-redirect re-validation) and proxy-aware (works through fake-ip proxies; in proxy mode it best-effort rejects hostnames that resolve to real internal IPs while trusting the 198.18/15 fake-ip range). All network calls set explicit timeouts.
-- Zero paid APIs. PageSpeed is free (keyless is rate-limited → set `ORKAS_PAGESPEED_KEY`; CWV degrades gracefully and never fails the diagnose). GSC is free/first-party. The GEO visibility probe makes a small, bounded, opt-in set of model calls only when explicitly requested.
+- Zero paid APIs. PageSpeed is free (keyless is rate-limited → set `TALIA_PAGESPEED_KEY`; CWV degrades gracefully and never fails the diagnose). GSC is free/first-party. The GEO visibility probe makes a small, bounded, opt-in set of model calls only when explicitly requested.
 - Findings are honest: `Measured` vs `Estimated` vs `User-provided`; every recommendation carries a leading indicator + a failure criterion.
 
 Source status: Featured specialist. Existing installs are preserved; legacy package remains available for reference and is not part of the fresh-profile seed.

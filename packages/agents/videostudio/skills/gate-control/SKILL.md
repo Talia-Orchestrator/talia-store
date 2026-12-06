@@ -190,7 +190,7 @@ proposal uses `origin=model` and requires the one plan confirmation.
 Invoke the resolver only through the standard Skill Runner:
 
 ```bash
-"$ORKAS_NODE" "$ORKAS_PC_DIR/bin/run-skill.cjs" gate-control resolve-transition -- --line compose --artifact composition --gate gate_d --decision revise --scope visual_only --recovery not_available
+"$TALIA_NODE" "$TALIA_PC_DIR/bin/run-skill.cjs" gate-control resolve-transition -- --line compose --artifact composition --gate gate_d --decision revise --scope visual_only --recovery not_available
 ```
 
 Line values are `compose`, `auto`, `generate`, `edit`; artifact values are

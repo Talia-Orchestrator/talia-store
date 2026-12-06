@@ -39,7 +39,7 @@ Do not use for:
    - One platform per script call: `xhs`, `twitter`, `reddit`, `youtube`, or `bilibili`.
    - Expand the user's topic into 3-8 short divergent keyword groups unless the user explicitly restricts keywords.
    - Run the normal `run-skill.cjs` command directly. On the first fetch it automatically installs the pinned Python packages from `requirements.fetch.txt` into a workspace-local isolated environment, then continues the same request. Do not preflight with ad-hoc imports or ask the user to repair missing Python packages.
-   - Twitter/X uses an installed `xreach` first and otherwise falls back to the pinned `xreach-cli` through Orkas' bundled npx.
+   - Twitter/X uses an installed `xreach` first and otherwise falls back to the pinned `xreach-cli` through Talia' bundled npx.
    - If automatic dependency installation itself fails, report that bootstrap failure distinctly and stop that platform attempt. Do not misclassify it as a platform connectivity or empty-results issue.
    - Report `diag.status`, failures, empty results, and platform dependency limits.
    - Browser cookies are off by default. Before adding `--use-browser-cookies` for Reddit or Bilibili, explicitly ask the user for permission and disclose that the script will inspect installed browser cookie stores for that platform domain. Continue anonymously when permission is absent or declined.
@@ -52,15 +52,15 @@ Do not use for:
 
 4. Use scripts only when useful:
    - Fetch public samples (anonymous by default):
-     `$ORKAS_NODE $ORKAS_PC_DIR/bin/run-skill.cjs social-data fetch -- <platform> <keywords> [options]`
+     `$TALIA_NODE $TALIA_PC_DIR/bin/run-skill.cjs social-data fetch -- <platform> <keywords> [options]`
      Run or quote it as one contiguous command; do not split the runner, skill,
      and operation across prose. In PowerShell use the call operator so the
      example stays directly runnable:
-     `& $env:ORKAS_NODE "$env:ORKAS_PC_DIR/bin/run-skill.cjs" social-data fetch -- <platform> <keywords>`
+     `& $env:TALIA_NODE "$env:TALIA_PC_DIR/bin/run-skill.cjs" social-data fetch -- <platform> <keywords>`
    - Calculate metrics from JSON:
-     `$ORKAS_NODE $ORKAS_PC_DIR/bin/run-skill.cjs social-data calculate_metrics -- data.json`
+     `$TALIA_NODE $TALIA_PC_DIR/bin/run-skill.cjs social-data calculate_metrics -- data.json`
    - Analyze performance from JSON:
-     `$ORKAS_NODE $ORKAS_PC_DIR/bin/run-skill.cjs social-data analyze_performance -- data.json`
+     `$TALIA_NODE $TALIA_PC_DIR/bin/run-skill.cjs social-data analyze_performance -- data.json`
 
 5. Return traceable conclusions.
    - Tie claims back to item URLs, post IDs, comments, or user-provided rows.

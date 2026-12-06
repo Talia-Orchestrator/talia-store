@@ -103,7 +103,7 @@ function sanitizeValue(
 export function createLogger(moduleName: string): Logger {
   const scope = boundText(moduleName || 'video-script', MAX_SCOPE_CHARS) || 'video-script';
   const write = (level: 'error' | 'warn' | 'info' | 'debug', message: string, args: unknown[]) => {
-    if (process.env.ORKAS_VIDEO_SCRIPT_DEBUG !== '1') return;
+    if (process.env.TALIA_VIDEO_SCRIPT_DEBUG !== '1') return;
     const line = `[${scope}] ${boundText(message, MAX_MESSAGE_CHARS)}`;
     const safeArgs = args.map((arg) => sanitizeValue(arg, new WeakSet()));
     if (level === 'error') console.error(line, ...safeArgs);

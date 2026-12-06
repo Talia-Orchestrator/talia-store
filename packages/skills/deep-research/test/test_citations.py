@@ -371,7 +371,7 @@ class CompactLandscapeInput(unittest.TestCase):
 
             with mock.patch.dict(
                 os.environ,
-                {"ORKAS_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
+                {"TALIA_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
             ):
                 result = citations.main([
                     "--op", "verify",
@@ -405,7 +405,7 @@ class CompactLandscapeInput(unittest.TestCase):
             # onto an existing target must fail instead of truncating it.
             with mock.patch.dict(
                 os.environ,
-                {"ORKAS_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
+                {"TALIA_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
             ):
                 with self.assertRaises(ValueError) as caught:
                     citations.main([
@@ -468,7 +468,7 @@ class CompactLandscapeInput(unittest.TestCase):
 
             with mock.patch.dict(
                 os.environ,
-                {"ORKAS_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
+                {"TALIA_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
             ):
                 result = citations.main([
                     "--op", "verify",
@@ -515,7 +515,7 @@ class CompactLandscapeInput(unittest.TestCase):
 
             with mock.patch.dict(
                 os.environ,
-                {"ORKAS_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
+                {"TALIA_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
             ):
                 result = citations.main([
                     "--op", "verify",
@@ -545,7 +545,7 @@ class CompactLandscapeInput(unittest.TestCase):
 
             with mock.patch.dict(
                 os.environ,
-                {"ORKAS_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
+                {"TALIA_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
             ):
                 result = citations.main([
                     "--op", "verify",
@@ -578,7 +578,7 @@ class CompactLandscapeInput(unittest.TestCase):
 
             with mock.patch.dict(
                 os.environ,
-                {"ORKAS_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
+                {"TALIA_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
             ):
                 result = citations.main([
                     "--op", "verify",
@@ -631,7 +631,7 @@ class CompactLandscapeInput(unittest.TestCase):
 
             with mock.patch.dict(
                 os.environ,
-                {"ORKAS_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
+                {"TALIA_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
             ):
                 result = citations.main([
                     "--op", "verify",
@@ -686,7 +686,7 @@ class CompactLandscapeInput(unittest.TestCase):
 
             with mock.patch.dict(
                 os.environ,
-                {"ORKAS_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
+                {"TALIA_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path},
             ):
                 result = citations.main([
                     "--op", "verify",
@@ -728,7 +728,7 @@ class CompactLandscapeInput(unittest.TestCase):
                     for row in current_rows:
                         fh.write(json.dumps(row) + "\n")
                 report_path = os.path.join(tmp, "report-{}.md".format(index))
-                with mock.patch.dict(os.environ, {"ORKAS_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path}):
+                with mock.patch.dict(os.environ, {"TALIA_DEEP_RESEARCH_EVIDENCE_FILE": snapshot_path}):
                     data = citations.main(["--input", input_path, "--report-out", report_path])["data"]
                 self.assertEqual([row["evidence_id"] for row in data["evidence_rows"]], ["E1", "limit_3"])
                 self.assertEqual(data["comparison_rows"][0]["key_limitations"],
@@ -1574,7 +1574,7 @@ class CoverageLeads(unittest.TestCase):
             def run():
                 completed = subprocess.run(
                     [sys.executable, script, "--op", "verify", "--input", input_path, "--out", output_path],
-                    check=True, capture_output=True, env={**os.environ, "ORKAS_DEEP_RESEARCH_EVIDENCE_FILE": ""},
+                    check=True, capture_output=True, env={**os.environ, "TALIA_DEEP_RESEARCH_EVIDENCE_FILE": ""},
                 )
                 return json.loads(completed.stdout.decode("ascii"))
 
