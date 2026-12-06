@@ -155,7 +155,8 @@ test('senior app team references installable Store agent packages', () => {
   assert.deepEqual(bundle.optionalAgentPackages, template.optionalAgentPackages);
   assert.equal(template.schemaVersion, 1);
   const refs = [...template.agentPackages, ...template.optionalAgentPackages];
-  assert.equal(new Set(refs).size, 8);
+  assert.equal(new Set(refs).size, 9);
+  assert.ok(template.optionalAgentPackages.includes('talia-agents/security-engineer'));
   for (const id of refs) assert.ok(catalog.packages.some(row => row.kind === 'agent' && row.id === id), id);
   assert.ok(template.agentPackages.includes('talia-agents/app-architetto'));
 });

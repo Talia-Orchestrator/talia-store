@@ -35,7 +35,7 @@ The Library holds material for retrieval. The working folder is where you author
 | A development plan someone can implement | [App Development Team](skills/app-development-team/team.json) with [Guided Plan](skills/guided-plan/SKILL.md) | Have the analyst clarify the requirement, the architect lay out the dependencies and the tester define how to check the result. Review the plan before implementation. |
 | A presentation built from an approved report | [Presentation specialist](agents/pptmaker/) with the [PowerPoint skill](skills/office-ppt/SKILL.md) | Specify the audience, the decision they need to make and the requested file format. Ask for a slide outline first, then review the exported file in your presentation app. |
 
-The app development bundle is one example you can inspect in full. Its descriptor names seven required roles covering analysis, architecture, UI design, frontend, backend, operations and end-to-end testing. Product Manager is optional. On a compatible host the installed preset becomes a local team you can adapt. [Inspect the preset](agents/app-architetto/team-preset.json)
+The app development bundle is one example you can inspect in full. Its descriptor names seven required roles covering analysis, architecture, UI design, frontend, backend, operations and end-to-end testing. Product Manager and Security Engineer are optional; Security Engineer covers threat modeling, secure code review, dependency audit and penetration tests within the application's authorized scope. On a compatible host the installed preset becomes a local team you can adapt. [Inspect the preset](agents/app-architetto/team-preset.json)
 
 ## Bring the workflow back next week
 
