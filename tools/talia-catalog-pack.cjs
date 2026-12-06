@@ -187,28 +187,41 @@ function validateCraftRuntime(runtime, presetId, packageId) {
   }
 }
 
-// Registro chiuso delle categorie di agenti e skill. I codici storici coincidono con quelli
-// del marketplace desktop (`category` in agent.json); `it-security` raggruppa le risorse di
-// sicurezza informatica. La categoria non entra nell'indice firmato del catalogo, che i client
-// rilasciati validano a chiavi chiuse: viaggia nell'indice separato `category-index`.
+// Registro chiuso delle categorie di agenti e skill, ad albero a due livelli. I codici storici
+// (rnd, data, office...) coincidono con quelli del marketplace desktop (`category` in agent.json)
+// e restano stabili anche se spostati sotto un genitore: `rnd` è «Sviluppo» sotto «IT».
+// Un pacchetto dichiara sempre una categoria foglia; il genitore serve solo a raggruppare.
+// La categoria non entra nell'indice firmato del catalogo, che i client rilasciati validano a
+// chiavi chiuse: viaggia nell'indice separato `category-index`.
 const RESOURCE_CATEGORIES = Object.freeze([
   { code: 'education', sort_order: 10, label_en: 'Education', label_it: 'Istruzione' },
   { code: 'ecommerce', sort_order: 20, label_en: 'E-commerce', label_it: 'E-commerce' },
-  { code: 'rnd', sort_order: 30, label_en: 'R&D', label_it: 'Ricerca e sviluppo' },
-  { code: 'it-security', sort_order: 35, label_en: 'IT/Security', label_it: 'IT/Sicurezza' },
+  { code: 'it', sort_order: 30, label_en: 'IT', label_it: 'IT' },
+  { code: 'rnd', sort_order: 31, label_en: 'Development', label_it: 'Sviluppo', parent: 'it' },
+  { code: 'it-security', sort_order: 35, label_en: 'Security', label_it: 'Sicurezza', parent: 'it' },
   { code: 'creation', sort_order: 40, label_en: 'Creation', label_it: 'Creazione' },
   { code: 'data', sort_order: 50, label_en: 'Data and research', label_it: 'Dati e ricerca' },
   { code: 'office', sort_order: 60, label_en: 'Office', label_it: 'Ufficio' },
   { code: 'general', sort_order: 70, label_en: 'General', label_it: 'Generale' },
 ].map(entry => Object.freeze(entry)));
 const RESOURCE_CATEGORY_CODES = new Set(RESOURCE_CATEGORIES.map(entry => entry.code));
+const RESOURCE_CATEGORY_PARENTS = new Set(RESOURCE_CATEGORIES.filter(entry => entry.parent).map(entry => entry.parent));
+// Il registro è codice fidato, ma un errore di battitura deve fallire subito, non in pubblicazione.
+for (const entry of RESOURCE_CATEGORIES) {
+  if (entry.parent !== undefined) {
+    const parent = RESOURCE_CATEGORIES.find(item => item.code === entry.parent);
+    if (!parent || parent.parent !== undefined) throw new Error(`category ${entry.code}: parent must be a top-level category`);
+  }
+}
+/** Categorie assegnabili ai pacchetti: solo le foglie. */
+const RESOURCE_CATEGORY_LEAVES = new Set([...RESOURCE_CATEGORY_CODES].filter(code => !RESOURCE_CATEGORY_PARENTS.has(code)));
 
 /** Valida la categoria facoltativa del manifest; per gli agenti deve coincidere con agent.json. */
 function readPackageCategory(manifest, id, kind, files) {
   if (manifest.category === undefined) return undefined;
   if (kind !== 'agent' && kind !== 'skill') fail(`${id}: only agents and skills may declare a category`);
-  if (typeof manifest.category !== 'string' || !RESOURCE_CATEGORY_CODES.has(manifest.category)) {
-    fail(`${id}: category must be one of ${[...RESOURCE_CATEGORY_CODES].join(', ')}`);
+  if (typeof manifest.category !== 'string' || !RESOURCE_CATEGORY_LEAVES.has(manifest.category)) {
+    fail(`${id}: category must be one of ${[...RESOURCE_CATEGORY_LEAVES].join(', ')}`);
   }
   if (kind === 'agent') {
     let agent;

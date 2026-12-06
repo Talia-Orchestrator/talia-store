@@ -9,18 +9,21 @@ Le categorie raggruppano agenti e skill nello Store, così le risorse restano fa
 - Nello Store ogni skill pubblicata deve avere una categoria; per gli agenti è facoltativa.
 - I repository `talia-skills` e `talia-agents` usano lo stesso packer nei loro `npm test`, quindi un codice errato fallisce già nel repository sorgente.
 
-| Codice | Etichetta IT | Etichetta EN | Uso |
-| --- | --- | --- | --- |
-| `education` | Istruzione | Education | formazione e didattica |
-| `ecommerce` | E-commerce | E-commerce | cataloghi, listing, vendite e recensioni |
-| `rnd` | Ricerca e sviluppo | R&D | sviluppo software, prodotto, UI e repository |
-| `it-security` | IT/Sicurezza | IT/Security | sicurezza informatica: threat modeling, revisione del codice, dipendenze, penetration test, report |
-| `creation` | Creazione | Creation | contenuti, immagini, video e audio |
-| `data` | Dati e ricerca | Data and research | analisi quantitative, ricerca, fonti e dati social |
-| `office` | Ufficio | Office | documenti, fogli, presentazioni e PDF |
-| `general` | Generale | General | competenze trasversali |
+| Codice | Genitore | Etichetta IT | Etichetta EN | Uso |
+| --- | --- | --- | --- | --- |
+| `education` | – | Istruzione | Education | formazione e didattica |
+| `ecommerce` | – | E-commerce | E-commerce | cataloghi, listing, vendite e recensioni |
+| `it` | – | IT | IT | solo raggruppamento: contiene Sviluppo e Sicurezza |
+| `rnd` | `it` | Sviluppo | Development | sviluppo software, prodotto, UI e repository |
+| `it-security` | `it` | Sicurezza | Security | threat modeling, revisione del codice, dipendenze, penetration test, report |
+| `creation` | – | Creazione | Creation | contenuti, immagini, video e audio |
+| `data` | – | Dati e ricerca | Data and research | analisi quantitative, ricerca, fonti e dati social |
+| `office` | – | Ufficio | Office | documenti, fogli, presentazioni e PDF |
+| `general` | – | Generale | General | competenze trasversali |
 
-I codici storici coincidono con quelli del marketplace desktop (`category` in `agent.json`). Per aggiungere una categoria si estende il registro, si aggiornano questa tabella e i test, e si coordina l'eventuale traduzione delle etichette nel client.
+L'albero ha due livelli. Un pacchetto dichiara sempre una categoria foglia (`rnd`, `it-security`, `ecommerce`...): il packer rifiuta un genitore come `it`, che serve solo a raggruppare. Per aggiungere una sotto-categoria si inserisce una voce con `parent` nel registro, senza cambiare né agent.json né le versioni dei pacchetti già assegnati; l'indice pubblica `parent` solo sulle figlie.
+
+I codici storici coincidono con quelli del marketplace desktop (`category` in `agent.json`) e restano stabili anche quando una categoria viene spostata sotto un genitore. Per aggiungere una categoria si estende il registro, si aggiornano questa tabella e i test, e si coordina l'eventuale traduzione delle etichette nel client.
 
 ## Perché un indice separato
 

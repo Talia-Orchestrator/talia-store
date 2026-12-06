@@ -16,11 +16,17 @@ test('every published skill has a registered category and IT/security is in the 
   const payload = JSON.parse(categoryIndex.buildCategoryIndex(root));
   const codes = new Set(packer.RESOURCE_CATEGORIES.map(entry => entry.code));
   assert.ok(codes.has('it-security'));
-  assert.equal(packer.RESOURCE_CATEGORIES.find(entry => entry.code === 'it-security').label_en, 'IT/Security');
+  // «IT» raggruppa Sviluppo e Sicurezza; i codici dei figli restano quelli storici di agent.json.
+  const byCode = new Map(packer.RESOURCE_CATEGORIES.map(entry => [entry.code, entry]));
+  assert.equal(byCode.get('it').parent, undefined);
+  assert.equal(byCode.get('rnd').parent, 'it');
+  assert.equal(byCode.get('it-security').parent, 'it');
+  assert.equal(byCode.get('it-security').label_it, 'Sicurezza');
+  const leaves = new Set(payload.categories.filter(entry => !payload.categories.some(other => other.parent === entry.code)).map(entry => entry.code));
   const byId = new Map(payload.packages.map(row => [row.id, row]));
   for (const item of catalog.packages.filter(pkg => pkg.kind === 'skill')) {
     assert.ok(byId.has(item.id), item.id);
-    assert.ok(codes.has(byId.get(item.id).category), item.id);
+    assert.ok(leaves.has(byId.get(item.id).category), item.id);
     assert.equal(byId.get(item.id).version, item.version, item.id);
   }
   assert.equal(payload.catalog_sha256, `sha256:${crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'catalog.json'))).digest('hex')}`);
@@ -42,6 +48,9 @@ test('packer validates manifest categories without adding them to catalog bytes'
     write({ ...manifest, category: 'it-security' });
     assert.ok(packer.buildCatalogV3([skill]).catalogBytes.equals(plain));
     write({ ...manifest, category: 'hacking' });
+    assert.throws(() => packer.buildCatalogV3([skill]), /category must be one of/);
+    // Un genitore raggruppa soltanto: il pacchetto deve dichiarare una categoria figlia.
+    write({ ...manifest, category: 'it' });
     assert.throws(() => packer.buildCatalogV3([skill]), /category must be one of/);
 
     const agent = path.join(directory, 'agent');
@@ -70,6 +79,10 @@ test('signed category index binds the exact catalog and fails closed when stale 
     assert.throws(() => categoryIndex.verifyCategoryIndex(directory, payload, { requireSignature: true }), /missing/);
     categoryIndex.signCategoryIndex(directory, payload, privateKey.export({ type: 'pkcs8', format: 'pem' }));
     assert.equal(categoryIndex.verifyCategoryIndex(directory, payload, { requireSignature: true }), 'signed');
+    // Il genitore è pubblicato nel registro solo per i figli; i top-level non hanno la chiave.
+    const published = JSON.parse(payload).categories;
+    assert.equal(published.find(entry => entry.code === 'it-security').parent, 'it');
+    assert.equal(Object.hasOwn(published.find(entry => entry.code === 'it'), 'parent'), false);
     assert.deepEqual(JSON.parse(payload).packages, [{ id: 'talia-skills/scan', kind: 'skill', version: '1.0.0', category: 'it-security' }]);
 
     // Un catalogo ricostruito senza rifirmare l'indice rende l'indice obsoleto.
