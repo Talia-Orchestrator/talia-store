@@ -7,5 +7,5 @@
   "description_it": "Analizza dipendenze e catena di fornitura del progetto: inventario, vulnerabilità note, raggiungibilità, licenze, segnali di manutenzione e piano di aggiornamento prioritizzato.",
   "publisher": "talia-skills",
   "license": "MIT",
-  "category": "it-security"
+  "category": "security"
 }

@@ -1,6 +1,6 @@
 # security-code-review
 
-Talia skill package, category IT/security (`it-security`). The instruction entrypoint is SKILL.md; the package contains declarative text only.
+Talia skill package, category Security (`security`). The instruction entrypoint is SKILL.md; the package contains declarative text only.
 
 Review source code for exploitable vulnerabilities with source-to-sink analysis, static analyzers and proof tests, reporting file, line, CWE, impact and fix.
 

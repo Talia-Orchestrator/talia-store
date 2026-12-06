@@ -1,6 +1,6 @@
 # security-reporting
 
-Talia skill package, category IT/security (`it-security`). The instruction entrypoint is SKILL.md; the package contains declarative text only.
+Talia skill package, category Security (`security`). The instruction entrypoint is SKILL.md; the package contains declarative text only.
 
 Write security assessment reports: executive summary, scope and authorization, methodology, findings with CVSS and CWE, evidence, remediation and retest status, with secrets redacted.
 

@@ -1,6 +1,6 @@
 # security-threat-modeling
 
-Talia skill package, category IT/security (`it-security`). The instruction entrypoint is SKILL.md; the package contains declarative text only.
+Talia skill package, category Security (`security`). The instruction entrypoint is SKILL.md; the package contains declarative text only.
 
 Build a threat model of a system: scope, data flow diagram, trust boundaries, assets, STRIDE threats, abuse cases, risk rating, mitigations and residual risk.
 

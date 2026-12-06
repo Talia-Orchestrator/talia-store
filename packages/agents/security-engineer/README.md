@@ -1,6 +1,6 @@
 # Security Engineer
 
-Agente Talia per la sicurezza informatica, categoria IT/security (`it-security`).
+Agente Talia per la sicurezza informatica, categoria Security (`security`).
 
 Lavora su threat modeling, revisione del codice per vulnerabilità, analisi delle dipendenze, penetration test e report di sicurezza.
 

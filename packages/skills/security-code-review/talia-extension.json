@@ -7,5 +7,5 @@
   "description_it": "Revisiona il codice sorgente cercando vulnerabilità sfruttabili con analisi sorgente-destinazione, analizzatori statici e test di prova, riportando file, riga, CWE, impatto e correzione.",
   "publisher": "talia-skills",
   "license": "MIT",
-  "category": "it-security"
+  "category": "security"
 }

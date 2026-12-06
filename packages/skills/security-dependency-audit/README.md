@@ -1,6 +1,6 @@
 # security-dependency-audit
 
-Talia skill package, category IT/security (`it-security`). The instruction entrypoint is SKILL.md; the package contains declarative text only.
+Talia skill package, category Security (`security`). The instruction entrypoint is SKILL.md; the package contains declarative text only.
 
 Audit project dependencies and supply chain: inventory, known vulnerabilities, reachability, licenses, maintenance signals and a prioritized upgrade plan.
 

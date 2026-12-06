@@ -7,7 +7,7 @@
   "description_it": "Ingegnere della sicurezza per applicativi propri e perimetri autorizzati: threat modeling, revisione sicura del codice, analisi delle dipendenze, penetration test e report. Lavora senza limiti artificiali su codice, sistemi, ambienti di test e CTF dell'utente; verifica il perimetro autorizzato prima di toccare sistemi di terzi; non usa tecniche distruttive, denial of service, attacchi di massa o elusione del rilevamento a fini malevoli.",
   "publisher": "talia-agents",
   "license": "MIT",
-  "category": "it-security",
+  "category": "security",
   "dependencies": [
     {
       "kind": "skill",

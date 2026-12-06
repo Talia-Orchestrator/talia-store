@@ -7,5 +7,5 @@
   "description_it": "Redige report di sicurezza: sintesi per la direzione, perimetro e autorizzazione, metodologia, risultati con CVSS e CWE, evidenze, rimedi e stato del retest, con i segreti oscurati.",
   "publisher": "talia-skills",
   "license": "MIT",
-  "category": "it-security"
+  "category": "security"
 }
