@@ -3,6 +3,22 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.21.0 — Ambiente di lavoro e risorse integrate
+
+### Novità e correzioni
+
+- **Ambiente di lavoro** — La richiesta dell'agente usa una sola domanda; può creare un worktree anche da un checkout non pulito oppure collegare un worktree esistente. I fallimenti di creazione non devono riaprire la stessa card in un ciclo.
+- **Stato Git** — Il trascritto segnala creazione e integrazione del worktree; il popover riporta destinazione e date. Il pannello limita le letture Git e il conteggio dell'header considera i lavori collegati alla chat.
+- **Risorse integrate** — Lo Store riconcilia automaticamente le copie builtin con la sorgente packaged; restano le azioni esplicite di gestione per i casi non riconciliabili.
+- **Browser e diagnostica** — Ridisegno della WebContentsView quando un overlay la rende nuovamente visibile e diagnosi delle richieste lente allo storico chat.
+
+### Sorgente, verifiche e limiti
+
+- Candidata Stabile derivata integralmente da `000fa9b2` del ramo alfa locale, con integrazione della cronologia main. I commit della sorgente sono conservati per ancestry, non ricostruiti da una copia parziale dei file.
+- La versione 0.21.0 è superiore alla precedente Alfa 0.18.1-alfa.50.1 e alla Stabile 0.20.0. Il percorso di rilascio usa il tag stabile `v0.21.0` su un commit integrato in main.
+- Il controllo TypeScript main/core e la CI della preparazione sono superati; review, packaging e verifica degli artifact sono gate distinti. Nessun collaudo multipiattaforma o pubblicazione è attestato da queste note.
+- La distribuzione prevista usa identità e feed Stabile; non avvia la pipeline Alfa e non migra i profili delle installazioni Alfa esistenti.
+
 ## 0.20.0 — Installer Windows e chat con contesto adattivo
 
 ### Novità
