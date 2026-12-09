@@ -73,7 +73,8 @@ function formatSize(bytes) {
 
 function findPrimaryFile(platform, extension) {
   if (!platform || !Array.isArray(platform.files)) return null;
-  return platform.files.find(file => file.name.toLowerCase().endsWith(extension) && safeDownloadUrl(file.url)) || null;
+  const suffix = extension === '.exe' ? '-setup.exe' : extension;
+  return platform.files.find(file => file.name.toLowerCase().endsWith(suffix) && safeDownloadUrl(file.url)) || null;
 }
 
 function makePlatformCard(release, target) {
