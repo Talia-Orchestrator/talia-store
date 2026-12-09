@@ -53,6 +53,28 @@ function file(name, size = 1024) {
   return { name, url: `${ROOT_URL}/${name}`, size, sha256: 'a'.repeat(64) };
 }
 
+test('Windows selects setup regardless of portable ordering and never falls back to portable', () => {
+  const context = vm.createContext({ document: {}, URL, Intl });
+  const script = fs.readFileSync(path.join(__dirname, '../site/app.js'), 'utf8');
+  vm.runInContext(script.split('// Avvio dopo la selezione della lingua')[0], context);
+  const setup = file('Talia-0.21.0-win-x64-setup.exe');
+  const portable = file('Talia-0.21.0-win-x64-portable.exe');
+  const zip = file('Talia-0.21.0-win-x64.zip');
+  for (const files of [[portable, setup, zip], [setup, portable, zip]]) {
+    context.platform = { files };
+    assert.equal(vm.runInContext("findPrimaryFile(platform, '.exe')", context).url, setup.url);
+    assert.equal(vm.runInContext("findPrimaryFile(platform, '.zip')", context).url, zip.url);
+  }
+  context.platform = { files: [portable, zip] };
+  assert.equal(vm.runInContext("findPrimaryFile(platform, '.exe')", context), null);
+  context.platform = { files: [{ ...setup, url: 'https://example.com/unsafe-setup.exe' }, portable] };
+  assert.equal(vm.runInContext("findPrimaryFile(platform, '.exe')", context), null);
+  for (const [extension, name] of [['.dmg', 'Talia-arm64.dmg'], ['.appimage', 'Talia-linux.AppImage'], ['.deb', 'Talia-amd64.deb']]) {
+    context.platform = { files: [portable, file(name)] };
+    assert.equal(vm.runInContext(`findPrimaryFile(platform, '${extension}')`, context).name, name);
+  }
+});
+
 function record(overrides = {}) {
   const assets = [
     file('Talia-arm64.dmg'), file('Talia-intel.dmg'), file('Talia-win.exe'), file('Talia-linux.AppImage'),
