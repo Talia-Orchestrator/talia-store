@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "version": "0.20.0",
-  "releaseUrl": "https://github.com/Talia-Orchestrator/talia-store/releases/tag/v0.20.0",
-  "publishedAt": "2026-12-06T22:07:40Z",
+  "version": "0.21.0",
+  "releaseUrl": "https://github.com/Talia-Orchestrator/talia-store/releases/tag/v0.21.0",
+  "publishedAt": "2026-12-09T14:52:27Z",
   "targets": {
     "darwin-arm64": {
-      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.20.0/Talia-0.20.0-mac-arm64.dmg",
+      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.21.0/Talia-0.21.0-mac-arm64.dmg",
       "automaticUpdate": false
     },
     "win32-x64": {
-      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.20.0/Talia-0.20.0-win-x64-setup.exe",
+      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.21.0/Talia-0.21.0-win-x64-setup.exe",
       "automaticUpdate": true
     },
     "linux-x64": {
-      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.20.0/Talia-0.20.0-linux-x86_64.AppImage",
+      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.21.0/Talia-0.21.0-linux-x86_64.AppImage",
       "automaticUpdate": true
     }
   }
