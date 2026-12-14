@@ -1,19 +1,19 @@
 {
-  "version": "0.21.0",
+  "version": "0.22.1",
   "files": [
     {
-      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.21.0/Talia-0.21.0-linux-x86_64.AppImage",
-      "sha512": "voAxOgPv8Drab5wH1Ze8M/IJGJSd6+GA8Gu7jOLQ2tSiH96v7x0+Esupph9aayrWUTzwrX/ecfF00OZHdlLkLA==",
-      "size": 540324471,
-      "blockMapSize": 561803
+      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.22.1/Talia-0.22.1-linux-x86_64.AppImage",
+      "sha512": "lJc/h3EoTE8hjJPDC8MvZqa5JaiI7faOZx8JYlubG9r0QijRnpqJMoaaBVORBDWrR/gav8IO4WQHaLXQTx0PWA==",
+      "size": 540775515,
+      "blockMapSize": 562287
     },
     {
-      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.21.0/Talia-0.21.0-linux-amd64.deb",
-      "sha512": "Wm+Pp2WsotUuG6wBifm83El5Ffp96TuTGocLLNgdPKFFoplktbY0mudSPE+YLEfe8ZTz1WPe07XWhUxTb6uTSQ==",
-      "size": 429853424
+      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.22.1/Talia-0.22.1-linux-amd64.deb",
+      "sha512": "TcpF2T1Jf1AvF+4wcqJuVRU8SjMvjCUqyiMA2tFwP8BB32eeP7xgYYHU4ou7zFrivC6drvCHHCCQp0lnswxnpQ==",
+      "size": 429623344
     }
   ],
-  "path": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.21.0/Talia-0.21.0-linux-x86_64.AppImage",
-  "sha512": "voAxOgPv8Drab5wH1Ze8M/IJGJSd6+GA8Gu7jOLQ2tSiH96v7x0+Esupph9aayrWUTzwrX/ecfF00OZHdlLkLA==",
-  "releaseDate": "2026-12-09T14:02:01.825Z"
+  "path": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.22.1/Talia-0.22.1-linux-x86_64.AppImage",
+  "sha512": "lJc/h3EoTE8hjJPDC8MvZqa5JaiI7faOZx8JYlubG9r0QijRnpqJMoaaBVORBDWrR/gav8IO4WQHaLXQTx0PWA==",
+  "releaseDate": "2026-12-14T00:38:24.865Z"
 }

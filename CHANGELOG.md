@@ -3,6 +3,18 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.22.1 — Workflow di progetto e automazioni
+
+Il candidato 0.22.0 si è fermato prima della pubblicazione. Questa versione allinea il manifest delle risorse al manuale incorporato.
+
+### Novità
+
+- **Automazioni ogni pochi minuti** — In Frequenza puoi scegliere «Ogni x minuti» e inserire un intero da 1 in su. «Ogni x ore» resta disponibile. Per gli intervalli sotto l’ora il timer attende direttamente la prossima scadenza.
+- **Workflow Git del progetto** — Le domande si svolgono nel progetto. Per modificare il codice la chat può creare una copia dal ramo corrente. Il menu del worktree permette di verificare i file, integrare nel ramo registrato o affidare il merge a Commander.
+
+- **Chat** — La conversazione riprende il contesto dopo un modulo e conserva gli obiettivi durante la ripresa del lavoro.
+- **File del worktree** — La revisione distingue file da salvare e temporanei e permette di preparare singoli file prima del commit.
+
 ## 0.21.0 — Ambiente di lavoro e risorse integrate
 
 ### Novità e correzioni
