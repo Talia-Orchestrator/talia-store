@@ -3,6 +3,84 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.22.2 — Generatori immagini, progetti e chat
+
+- La panoramica progetto dispone le schede in colonne adattive. Le tabelle mostrano stato, provenienza e filtri.
+- Le nuove chat ereditano il team di progetto. Talia scarta le conversazioni lasciate vuote e assegna un titolo breve dopo il primo messaggio.
+- Le richieste di autorizzazione mostrano comando, motivo e durata. I connettori MCP possono ricevere file locali autorizzati.
+- Per i modelli OpenRouter compatibili puoi attivare il ragionamento e impostarne il budget. Il selettore conserva il livello scelto con Antigravity e Gemini CLI.
+
+### Generatori immagini condivisi
+
+- **Generatori personalizzati** — Endpoint compatibili OpenAI Images o Gemini generateContent, discovery dei modelli e ID manuale, chiave dedicata o connessione chat compatibile, anche senza autenticazione per server locali. Modifica e riapertura preservano endpoint e modello; la rotazione della chiave chat viene recepita senza duplicarla.
+- **Trasporto e capacità espliciti** — HTTPS o HTTP loopback; binding credenziali a origine e protocollo, redirect rifiutati e capacità dei modelli scoperti dichiarate non verificate. Gemini custom accetta ID fuori catalogo: le dimensioni vengono tradotte nel rapporto supportato dal protocollo, senza inventare tier di risoluzione. Costi e compatibilità dipendono dal server scelto.
+- **Verifiche custom** — 27 test backend, 16 renderer e 3 percorsi E2E Electron con provider fittizi (OpenAI, Gemini con ID arbitrario, riuso/rotazione chiave chat); typecheck main/core-agent/E2E e regressioni size native superati. Nessun provider reale collaudato; fallimenti baseline estranei documentati separatamente nella guida tecnica.
+
+### Novità
+
+- **Più generatori con una sola connessione** — In Provider → Immagini puoi
+  definire più generatori (combinazioni provider/modello) riusando la chiave
+  già collegata alla chat (riferimento stabile, nessuna chiave duplicata) o
+  con una chiave dedicata. Ogni agente autorizzato può usarli senza
+  configurazione per-agente.
+- **Scelta esplicita per richiesta** — Il tool `generate_image` accetta il
+  campo `generator` (id o etichetta); la scelta esplicita prevale sul
+  predefinito e, se il generatore non è disponibile, l'errore elenca i validi
+  senza chiamare altri provider/modelli (nessun fallback silenzioso).
+- **Attribuzione persistente e «Prova con altro modello»** — Ogni immagine ha
+  una ricevuta con prompt effettivo, generatore, provider/modello richiesto e
+  (per le varianti) l'immagine genitore; sotto l'anteprima compaiono badge di
+  provenienza e l'azione per riprodurre lo stesso prompt su un altro
+  generatore, mantenendo entrambe le versioni in chat.
+- **Catalogo OpenRouter** — Snapshot verificato su
+  `GET /api/v1/images/models` (13/12/2026): ID ufficiali e limiti per-modello
+  (riferimenti, risoluzione, aspect ratio).
+- **Connessione vincola il provider** — Nel form «Aggiungi generatore», se
+  selezioni una connessione OpenRouter il picker provider resta OpenRouter
+  (non puoi scegliere Google e poi ottenere un errore): il trasporto non cambia
+  implicitamente solo perché un modello ha un autore diverso (Google/Qwen/…). Il
+  picker modello elenca i modelli immagini OpenRouter del catalogo condiviso;
+  con chiave dedicata restano disponibili tutti i provider.
+- **Label provider senza nome modello** — Il picker provider del form
+  «Aggiungi generatore» mostra la label canonica del trasporto (`OpenRouter`),
+  separata dal modello: le voci appiattite del catalogo espongono
+  `providerLabel` (label base) distinta da `label` (provider · modello), quindi
+  il trigger non mostrerà più `OpenRouter · Nano Banana 2 Lite (OpenRouter)`
+  (QA D3, dallo screenshot dell'utente).
+- **Modifica ed Elimina dei generatori** — Ogni generatore condiviso ha
+  «Modifica» (riapre il form precompilato con etichetta, connessione, provider
+  e modello; cambio provider ri-validato contro la credenziale, salvataggio
+  persistente senza duplicati; annullamento senza modifiche) ed «Elimina»
+  (conferma UI; rimuove solo il generatore, non la connessione/credenziale
+  condivisa né le immagini già prodotte). Elenco e selezioni si aggiornano
+  senza fallback silenzioso.
+
+### Verifiche e limiti
+
+- Test sintetici con transport HTTP mock (`image_generator_shared.test.ts`,
+  `image_variant_run.test.ts`, `image_variant_path_scope.test.ts`,
+  `image_gen_path_scope.test.ts`); nessuna chiave reale, chiamata fatturabile o
+  collaudo Electron/E2E eseguito in questo cambiamento. Il catalogo OpenRouter
+  è uno snapshot, non un refresh a runtime.
+- **Modifica/Elimina (D4)** — Il collaudo Electron `shared_image_generator_e2e_runtime.spec.ts`
+  copre: form di modifica precompilato, annullamento di modifica ed
+  eliminazione (nessuna scrittura), eliminazione con conferma UI che rimuove
+  solo il generatore, persistenza dopo reload (solo il generatore modificato
+  resta) e generazione ancora usabile dal generatore modificato.
+- **Path-scope degli host-run (QA D1)** — `imageGenerator.variant` e
+  `imageGenerator.receipt` ora rifiutano path fuori dalla sandbox della chat
+  (workspace del progetto risolto da cid ∪ directory della conversazione ∪
+  project files ∪ file prodotti registrati) con errore esplicito, **zero
+  chiamate al provider e zero scritture**; la ricevuta di un path estraneo o di
+  un'altra chat non viene servita. I riferimenti registrati nella ricevuta e
+  l'output della variante passano lo stesso controllo (inclusi symlink che
+  risolvono fuori scope via `path-sandbox.isPathAllowed`).
+- **Selettore variante su dialogo reale (QA D2)** — «Prova con altro modello»
+  non usa più `window.prompt` (non supportato in Electron): il generatore si
+  sceglie da un dialogo DOM (`uiChoice` di `dialogs.js`), con annullamento che
+  non avvia alcuna generazione e errori mostrati via `uiAlert`. Il collaudo
+  Electron interagisce col dialogo reale e verifica persistenza attribuita dopo
+  reload.
 ## 0.22.1 — Workflow di progetto e automazioni
 
 Il candidato 0.22.0 si è fermato prima della pubblicazione. Questa versione allinea il manifest delle risorse al manuale incorporato.
