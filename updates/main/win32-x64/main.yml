@@ -1,13 +1,13 @@
 {
-  "version": "0.22.1",
+  "version": "0.22.2",
   "files": [
     {
-      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.22.1/Talia-0.22.1-win-x64-setup.exe",
-      "sha512": "oc7DMDYqX9Q4moeN7yeZlHvFhgqsy04idwP8t0TWAaCQqIImcuO/wQ1y+323QWQyZVsSQHHj5S5ARVorRB1cbg==",
-      "size": 419525528
+      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.22.2/Talia-0.22.2-win-x64-setup.exe",
+      "sha512": "RTRlzjEjngbD8/P39O44l1wN+RDgTSLGCnNUX3pLLDOqXgKy+8LkU+Kximku4SJ3HSg/bpuAvN/KKGqdxLQfWQ==",
+      "size": 419625478
     }
   ],
-  "path": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.22.1/Talia-0.22.1-win-x64-setup.exe",
-  "sha512": "oc7DMDYqX9Q4moeN7yeZlHvFhgqsy04idwP8t0TWAaCQqIImcuO/wQ1y+323QWQyZVsSQHHj5S5ARVorRB1cbg==",
-  "releaseDate": "2026-12-14T00:49:08.569Z"
+  "path": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.22.2/Talia-0.22.2-win-x64-setup.exe",
+  "sha512": "RTRlzjEjngbD8/P39O44l1wN+RDgTSLGCnNUX3pLLDOqXgKy+8LkU+Kximku4SJ3HSg/bpuAvN/KKGqdxLQfWQ==",
+  "releaseDate": "2026-12-16T17:22:26.789Z"
 }
