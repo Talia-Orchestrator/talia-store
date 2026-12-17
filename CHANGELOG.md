@@ -3,6 +3,10 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.22.3 — Recupero di Controllo completo su macOS
+
+- Se una revoca è rimasta pendente, premi **Interrompi e revoca** dopo l’aggiornamento. Se il banner resta, riavvia l’intero Mac e premi di nuovo il pulsante. Talia verifica il cambio di avvio del sistema e chiude la revoca. Per riabilitare Controllo completo occorre un nuovo consenso.
+
 ## 0.22.2 — Generatori immagini, progetti e chat
 
 - La panoramica progetto dispone le schede in colonne adattive. Le tabelle mostrano stato, provenienza e filtri.
