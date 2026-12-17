@@ -3,6 +3,14 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.23.0 — Percorsi riutilizzabili nel browser
+
+- Registra una navigazione anche tra domini diversi, aggiungi note e ripetila con Play. Puoi cambiare i valori a ogni esecuzione o mantenere un testo fisso. I dettagli e la bozza Playwright sono disponibili quando servono.
+- Talia può registrare le proprie azioni, salvare il percorso su richiesta e consultare le note per ripetere operazioni senza rileggere ogni pagina. Il registratore evita le classi CSS variabili e non salva le password.
+- Apri il browser dalla testata o dalla barra laterale, salva i preferiti e scegli tra finestra separata, chat a fianco o sotto la pagina con divisore regolabile. Le selezioni della pagina diventano annotazioni modificabili in chat.
+- La diagnostica è spenta all’avvio. Aprendo i DevTools o avviandola dalla chat puoi consultare errori e richieste di rete filtrate. Ferma cancella la raccolta locale.
+- Migliorata la gestione del focus e corretta la navigazione iniziale che poteva lasciare Teams web su una pagina bianca. L’accesso aziendale dipende dalle regole dell’organizzazione.
+
 ## 0.22.3 — Recupero di Controllo completo su macOS
 
 - Se una revoca è rimasta pendente, premi **Interrompi e revoca** dopo l’aggiornamento. Se il banner resta, riavvia l’intero Mac e premi di nuovo il pulsante. Talia verifica il cambio di avvio del sistema e chiude la revoca. Per riabilitare Controllo completo occorre un nuovo consenso.
