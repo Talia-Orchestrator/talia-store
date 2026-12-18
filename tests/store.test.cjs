@@ -362,3 +362,28 @@ test('published Bitbucket packages carry the exact discovery contract and versio
     { route: '/rest/api/latest/projects/{value}/repos', listPath: ['values'], resourcePath: ['slug'], pagination: 'datacenter' },
   ] });
 });
+
+test('SDK v2 converts both repository profiles and rejects credentials, UI code and write probes', () => {
+  const { storeDefinition } = require('../tools/connector-sdk.cjs');
+  for (const edition of ['cloud', 'datacenter']) {
+    const doc = require('../examples/connector-sdk-v2/bitbucket-' + edition + '.json');
+    const manifest = doc.independent_connector;
+    assert.deepEqual(storeDefinition(doc), { schemaVersion: 1, independent_connector: manifest });
+    assert.throws(() => storeDefinition({ ...doc, token: 'private' }));
+    for (const change of [{ html: '<div>' }, { endpoint: 'https://secret@host.test' },
+      { checks: [{ ...manifest.ui.checks[0], operation: 'comment_pull_request' }] },
+      { checks: [manifest.ui.checks[2]] }, { groupPath: ['constructor'] }]) {
+      assert.throws(() => storeDefinition({ ...doc, independent_connector: { ...manifest, ui: { ...manifest.ui, ...change } } }));
+    }
+  }
+});
+
+test('SDK UI packages require a published compatible host', () => {
+  const { assertDiscoveryPublishable } = require('../scripts/discovery-publish-gate.cjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sdk-gate-'));
+  try {
+    const doc = require('../examples/connector-sdk-v2/bitbucket-cloud.json');
+    fs.writeFileSync(path.join(dir, 'connector.json'), JSON.stringify(doc));
+    assert.throws(() => assertDiscoveryPublishable([dir]), /SDK v2/);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
