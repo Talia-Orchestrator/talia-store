@@ -77,6 +77,34 @@ test('packer validates scoped independent connector manifests', () => {
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
 });
 
+test('Jira SDK example preserves the published operations and contains only localized guidance', () => {
+  const doc = require('../examples/connector-sdk-v2/jira.json');
+  const { field_help, ...contract } = doc.independent_connector;
+  const { connectorTemplate } = require('../tools/connector-template.cjs');
+  const source = path.join(root, 'packages/connectors/atlassian-jira');
+  assert.deepEqual({ ...doc, independent_connector: contract }, connectorTemplate(source));
+  const readOnly = connectorTemplate(source, { readOnly: true });
+  assert.deepEqual(readOnly.independent_connector.operations, contract.operations.filter(op => op.method === 'GET'));
+  assert.ok(contract.operations.some(op => op.method === 'POST'));
+  assert.deepEqual(Object.keys(doc).sort(), ['display_name', 'format', 'independent_connector', 'version']);
+  assert.equal(doc.format, 'talia-connector-sdk');
+  assert.equal(doc.version, 2);
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'jira-sdk-'));
+  try {
+    fs.cpSync(path.join(root, 'packages/connectors/atlassian-jira'), directory, { recursive: true });
+    fs.writeFileSync(path.join(directory, 'connector.json'), JSON.stringify({
+      schemaVersion: 1, independent_connector: doc.independent_connector,
+    }));
+    assert.equal(require('../tools/talia-catalog-pack.cjs').buildCatalogV3([directory]).artifacts.length, 1);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+  for (const key of ['instance_url', 'deployment', 'auth', 'username', 'token', 'resources', 'writes']) {
+    assert.ok(field_help[key].it && field_help[key].en);
+  }
+  assert.doesNotMatch(JSON.stringify(doc), /https?:|@|authorization|resourceWrites|excludedResources/i);
+});
+
 test('packer accepts host-supported field_help guidance and guards it strictly', () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'talia-connector-help-'));
   try {

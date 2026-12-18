@@ -1,0 +1,74 @@
+{
+  "format": "talia-connector-sdk",
+  "version": 2,
+  "display_name": "Jira",
+  "independent_connector": {
+    "schemaVersion": 1,
+    "id": "talia-connectors/atlassian-jira",
+    "auth": "user_choice",
+    "scope": "project",
+    "operations": [
+      {
+        "id": "project",
+        "method": "GET",
+        "route": "/rest/api/2/project/{scope}"
+      },
+      {
+        "id": "statuses",
+        "method": "GET",
+        "route": "/rest/api/2/project/{scope}/statuses"
+      },
+      {
+        "id": "search",
+        "method": "GET",
+        "route": "/rest/api/2/search",
+        "scopeQuery": {
+          "name": "jql",
+          "field": "project"
+        }
+      },
+      {
+        "id": "create",
+        "method": "POST",
+        "route": "/rest/api/2/issue",
+        "scopeWrite": "jira_issue"
+      },
+      {
+        "id": "read_item",
+        "method": "GET",
+        "route": "/rest/api/2/issue/{scope}-{item}",
+        "scopeRead": "jira_issue"
+      }
+    ],
+    "field_help": {
+      "instance_url": {
+        "it": "Usa la base HTTPS di Jira. Su Data Center includi il percorso, ad esempio /jira.",
+        "en": "Use the Jira HTTPS base URL. Include the context path on Data Center, for example /jira."
+      },
+      "deployment": {
+        "it": "Cloud usa la ricerca paginata. Data Center legge i progetti visibili sulla tua istanza.",
+        "en": "Cloud uses paged search. Data Center lists visible projects on your instance."
+      },
+      "auth": {
+        "it": "Per Cloud scegli email e token API. Per un token personale Data Center scegli PAT / Bearer.",
+        "en": "For Cloud choose email and API token. For a Data Center personal access token choose PAT / Bearer."
+      },
+      "username": {
+        "it": "Inserisci l’email associata al token API.",
+        "en": "Enter the email address linked to your API token."
+      },
+      "token": {
+        "it": "Usa un token con i soli permessi necessari. Il test legge i progetti senza creare ticket.",
+        "en": "Use a token with only the permissions you need. The test lists projects without creating issues."
+      },
+      "resources": {
+        "it": "Cerca per nome, chiave o ID. I permessi si applicano alla chiave del progetto.",
+        "en": "Search by name, key or ID. Permissions apply to the project key."
+      },
+      "writes": {
+        "it": "La creazione richiede la tua conferma per ogni ticket.",
+        "en": "Each new issue needs your confirmation."
+      }
+    }
+  }
+}
