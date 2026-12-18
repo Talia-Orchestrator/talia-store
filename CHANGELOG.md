@@ -3,6 +3,13 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.24.0 — Permessi dei connettori e navigazione nei progetti
+
+- Con Bitbucket, Confluence e Jira puoi scegliere tra Cloud e Data Center. Cerca i repository, gli spazi o i progetti a cui dare accesso e abilita la scrittura solo dove serve. Le opzioni disponibili dipendono dal pacchetto installato.
+- Gli aggiornamenti compatibili dei connettori HTTP ufficiali conservano gli account collegati, i permessi e le revoche. Se cambia il contratto di accesso, controlla di nuovo la configurazione.
+- Puoi creare, esaminare ed esportare connettori HTTP con il nuovo SDK e controllare il contenuto dei pacchetti ZIP prima di installarli.
+- Ritrovi le schede del progetto nella barra laterale. Tornando dalla chat, la dashboard ricorda la scheda aperta. Il pulsante + apre una nuova chat anche dopo un aggiornamento della barra.
+
 ## 0.23.1 — Task, Store e contesto Antigravity
 
 - Passa dalla bacheca all’elenco dei task. Il filtro «Solo automatici» mostra i task che l’IA può avviare e quelli già lavorati, anche con l’automazione spenta. Scegli «Tutti» oppure «Solo assegnati ad agenti o team» e regola i limiti giornalieri e simultanei per progetto e account.
