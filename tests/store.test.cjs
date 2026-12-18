@@ -387,3 +387,11 @@ test('SDK UI packages require a published compatible host', () => {
     assert.throws(() => assertDiscoveryPublishable([dir]), /SDK v2/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('Confluence SDK preserves the published space operations without account policy', () => {
+  const { storeDefinition } = require('../tools/connector-sdk.cjs');
+  const doc = require('../examples/connector-sdk-v2/confluence.json');
+  const { field_help, ...manifest } = storeDefinition(doc).independent_connector;
+  assert.ok(field_help.instance_url.it && field_help.instance_url.en);
+  assert.deepEqual(manifest, require('../packages/connectors/atlassian-confluence/connector.json').independent_connector);
+});

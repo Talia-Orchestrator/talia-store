@@ -36,3 +36,11 @@ node tools/connector-sdk.cjs examples/connector-sdk-v2/bitbucket-cloud.json > co
 Per uno ZIP esportato da Talia usa `unzip -p copia.zip connector.json | node tools/connector-sdk.cjs > connector.json`. Usa il convertitore solo su file già verificati. Per input esterni effettua prima l'importazione in Talia. Aggiungi il manifesto talia-extension.json con ID corrispondente, nome, versione SemVer, descrizione, autore, licenza e minimo host verificato, oltre ai file LICENSE e NOTICE. Segui [le regole dello Store](../CONTRIBUTING.md).
 
 Il controllo di pubblicazione blocca i profili UI v2 in attesa di una release host compatibile. Gli esempi sono esterni al catalogo firmato. Dopo quella release, nuove definizioni compatibili potranno essere distribuite dallo Store. Nuove capacità native, protocolli o componenti richiedono supporto dell'host.
+
+## Confluence e accesso per spazio
+
+Il [modello Confluence](../examples/connector-sdk-v2/confluence.json) usa il contratto di lettura degli spazi e delle pagine e la creazione di pagine. L'host con supporto per la tabella degli spazi riconosce le operazioni del pacchetto esistente. Cloud usa il sito con suffisso /wiki e le API v2. Per Data Center indica l'URL HTTPS completo del percorso di contesto.
+
+Seleziona **Test e carica spazi** e cerca per nome, chiave o ID. **Leggi tutti gli spazi, con eccezioni** include anche gli spazi futuri visibili al token. **Solo spazi scelti** esclude qualsiasi spazio senza un permesso esplicito. Le regole sono salvate per chiave. Lettura e scrittura permette di creare pagine con conferma, senza modificare o eliminare quelle esistenti. Il test verifica la lettura dell'elenco, senza provare una scrittura. Il servizio applica i permessi del token a ogni richiesta.
+
+Le configurazioni esistenti mantengono le scelte precedenti. Lo ZIP contiene il modello pubblico. I destinatari configurano account, istanza e regole sul proprio dispositivo.
