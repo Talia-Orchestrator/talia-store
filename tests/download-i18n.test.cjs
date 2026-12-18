@@ -40,7 +40,14 @@ for (const locale of meta) {
     } });
     vm.runInContext(renderer, context);
     const index = JSON.parse(read('releases.json'));
-    let count = 0;
+    const expected = index.releases.flatMap(release => Object.entries(release.platforms)
+      .flatMap(([target, platform]) => platform.files.filter(file => {
+        if (target === 'win32-x64') return /(?:-setup\.exe|\.zip)$/i.test(file.name);
+        if (target === 'linux-x64') return /\.(?:appimage|deb)$/i.test(file.name);
+        return /\.dmg$/i.test(file.name);
+      })));
+    assert.ok(expected.length > 0);
+    const links = [];
     for (const release of index.releases) {
       context.release = release;
       const cards = vm.runInContext('TARGETS.map(target => makePlatformCard(release, target))', context);
@@ -48,12 +55,12 @@ for (const locale of meta) {
         const link = card.children.find(child => child.tag === 'a');
         if (!link) continue;
         assert.ok(link.attributes['aria-label'].includes(link.textContent));
-        assert.ok(link.textContent.includes('DMG') || link.textContent.includes('ZIP') || link.textContent.includes('EXE') || link.textContent.includes('APPIMAGE'));
+        assert.ok(link.textContent.includes(new URL(link.href).pathname.split('.').at(-1).toUpperCase()));
         assert.ok(Object.values(release.platforms).some(platform => platform.files.some(file => file.url === link.href)));
-        count++;
+        links.push(link.href);
       }
     }
-    assert.equal(count, 27);
+    assert.deepEqual(links.sort(), expected.map(file => file.url).sort());
   });
 }
 

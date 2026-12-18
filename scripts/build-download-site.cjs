@@ -135,6 +135,16 @@ function normalizeRelease(record, repository) {
       }
       files.push({ name: file.name, url: canonicalReleaseUrl(publishedAsset.browser_download_url, repository), size: file.size, sha256: file.sha256 });
     }
+    // Lo ZIP estratto può essere pubblicato dopo il manifesto. Resta un download manuale.
+    if (target === 'win32-x64' && release.tag_name === `v${manifest.baseVersion}`) {
+      const name = `Talia-${manifest.baseVersion}-win-x64-portable-folder.zip`;
+      const asset = assets.get(name);
+      const url = `https://github.com/${repository}/releases/download/${release.tag_name}/${name}`;
+      if (asset?.browser_download_url === url && asset.size > 0 && /^sha256:[a-f0-9]{64}$/.test(asset.digest)
+          && !files.some(file => file.name === name)) {
+        files.unshift({ name, url, size: asset.size, sha256: asset.digest.slice(7) });
+      }
+    }
     platforms[target] = { automaticUpdate: platform.automaticUpdate, files };
   }
 
@@ -179,7 +189,11 @@ function runGh(args) {
 async function fetchReleaseRecordsWithGh(repository, options = {}) {
   const gh = options.runGh || runGh;
   let releases;
-  try { releases = JSON.parse(gh(['api', `repos/${repository}/releases?per_page=100`])); }
+  // Limita i dati prima del buffer di Node, anche quando aumentano note e allegati.
+  try {
+    releases = JSON.parse(gh(['api', `repos/${repository}/releases?per_page=100`, '--jq',
+      'map({tag_name,draft,prerelease,published_at,assets:(.assets | map({name,size,browser_download_url,digest}))})']));
+  }
   catch { fail('Unable to read public GitHub release metadata with gh api'); }
   if (!Array.isArray(releases)) fail('GitHub releases response must be an array');
   const records = [];
