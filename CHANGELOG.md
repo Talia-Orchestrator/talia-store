@@ -3,6 +3,15 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.23.1 — Task, Store e contesto Antigravity
+
+- Passa dalla bacheca all’elenco dei task. Il filtro «Solo automatici» mostra i task che l’IA può avviare e quelli già lavorati, anche con l’automazione spenta. Scegli «Tutti» oppure «Solo assegnati ad agenti o team» e regola i limiti giornalieri e simultanei per progetto e account.
+- Le automazioni hanno una scheda dedicata nel progetto. In Cartelle e Git, Worktree e Rami hanno schede separate e le cartelle sfruttano lo spazio disponibile.
+- Su un profilo nuovo, l’installazione di un team prosegue anche se lo Store ricontrolla lo stesso catalogo. Una conferma segnala il successo e puoi aprire il team. Le righe dello Store mostrano stato e azione principale, con i dettagli nel menu.
+- Antigravity comunica a Talia la finestra di contesto del modello. Se il dato manca, Talia riusa l’ultima misura per lo stesso modello e profilo. Senza misure il catalogo lascia il valore sconosciuto.
+- Il browser integrato libera prima le pagine inattive. Per aprirlo usa il globo nella chat. Il collegamento nella barra laterale è stato rimosso.
+- Se cambi account mentre confermi l’eliminazione di un task, Talia annulla l’operazione.
+
 ## 0.23.0 — Percorsi riutilizzabili nel browser
 
 - Registra una navigazione anche tra domini diversi, aggiungi note e ripetila con Play. Puoi cambiare i valori a ogni esecuzione o mantenere un testo fisso. I dettagli e la bozza Playwright sono disponibili quando servono.
