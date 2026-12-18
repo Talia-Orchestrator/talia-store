@@ -29,6 +29,7 @@ const packages = [
   ...packageDirs('apps'),
   ...packageDirs('library'),
 ];
+require("./discovery-publish-gate.cjs").assertDiscoveryPublishable(packages.filter(dir => path.basename(path.dirname(dir)) === "connectors"));
 const artifactsRoot = path.join(storeRoot, 'artifacts');
 if (fs.existsSync(artifactsRoot)) validateRetainedArtifacts(artifactsRoot, new Set(), require(packer));
 const result = spawnSync(process.execPath, [packer, 'build', '--format', '3', ...packages.flatMap((dir) => ['--package', dir]), '--out', path.join(storeRoot, 'catalog.json')], { stdio: 'inherit' });

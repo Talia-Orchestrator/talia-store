@@ -36,14 +36,45 @@ function validFieldHelp(value) {
   }
   return true;
 }
+function validConnectorUI(ui, operations) {
+  const shape = (obj, allowed) => obj && typeof obj === 'object' && !Array.isArray(obj)
+    && Object.keys(obj).every(key => allowed.includes(key));
+  const text = value => typeof value === 'string' && value.trim() && value.length <= 100 && !/[\x00-\x1f\x7f]/.test(value);
+  const fieldPath = value => Array.isArray(value) && value.length && value.length <= 5 && value.every(key =>
+    typeof key === 'string' && /^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(key) && !['constructor','prototype'].includes(key));
+  if (!shape(ui, ['version','layout','endpoint','groupPath','checks','writeLabel','resourceHint']) ||
+      ui.version !== 2 || ui.layout !== 'repository-table' || !Array.isArray(ui.checks) || ui.checks.length > 8 ||
+      (ui.groupPath !== undefined && !fieldPath(ui.groupPath)) ||
+      (ui.resourceHint !== undefined && !text(ui.resourceHint)) || (ui.writeLabel !== undefined && !text(ui.writeLabel))) return false;
+  if (ui.endpoint !== undefined) {
+    if (typeof ui.endpoint !== 'string' || !/^https:\/\/[a-zA-Z0-9.-]+(:[0-9]{1,5})?(\/[a-zA-Z0-9_-]+)*\/?$/.test(ui.endpoint)) return false;
+    try { new URL(ui.endpoint); } catch { return false; }
+  }
+  const seen = new Set(), lists = new Set();
+  for (const check of ui.checks) {
+    if (!shape(check, ['operation','label','listPath','itemFrom']) || !text(check.label)) return false;
+    const op = operations.find(entry => entry.id === check.operation);
+    if (!op || op.method !== 'GET' || ['repositories','comments','constructor','prototype'].includes(op.id) || seen.has(op.id)) return false;
+    if (op.route.includes('{item}')) {
+      if (!lists.has(check.itemFrom) || check.listPath !== undefined) return false;
+    } else {
+      if (check.itemFrom !== undefined || !fieldPath(check.listPath)) return false;
+      lists.add(op.id);
+    }
+    seen.add(op.id);
+  }
+  return true;
+}
+
 function validIndependentConnector(manifest, id) {
   const hasKeys = (value, keys) => value && typeof value === 'object' && !Array.isArray(value)
     && Object.keys(value).sort().join(',') === keys;
   if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) return false;
   const hasHelp = Object.hasOwn(manifest, 'field_help');
   const hasDiscovery = Object.hasOwn(manifest, 'discovery');
+  const hasUI = Object.hasOwn(manifest, 'ui');
   const expectedKeys = ['auth', 'id', 'operations', 'schemaVersion', 'scope']
-    .concat(hasHelp ? ['field_help'] : [], hasDiscovery ? ['discovery'] : []).sort().join(',');
+    .concat(hasUI ? ['ui'] : [], hasHelp ? ['field_help'] : [], hasDiscovery ? ['discovery'] : []).sort().join(',');
   if (!hasKeys(manifest, expectedKeys)
       || (hasHelp && !validFieldHelp(manifest.field_help))
       || manifest.schemaVersion !== 1
@@ -89,12 +120,13 @@ function validIndependentConnector(manifest, id) {
           && !/^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,79}$/.test(segment))) return false;
     ids.add(operation.id);
   }
-  return true;
+  if (!hasUI && hasDiscovery && manifest.discovery.steps.some(step => step.pagination === 'none')) return false;
+  return !hasUI || (hasDiscovery && validConnectorUI(manifest.ui, manifest.operations));
 }
 
 // Validazione del contratto `discovery`, allineata al backend host
 // (independent-connector-manifest.ts): closed-object, solo scope repository,
-// route GET senza query nel percorso (query separate), pagination cloud|datacenter.
+// route GET senza query nel percorso (query separate), pagination cloud|datacenter|none.
 const DISCOVERY_PATH_KEY = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
 const DISCOVERY_QUERY_KEY = /^[A-Za-z0-9_-]{1,64}$/;
 const DISCOVERY_SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,79}$/;
@@ -118,7 +150,7 @@ function validDiscoveryStep(value, index) {
   const valueCount = segments.filter(segment => segment === '{value}').length;
   if (index === 0 ? valueCount !== 0 : valueCount !== 1) return false;
   if (segments.some(segment => segment !== '{value}' && !DISCOVERY_SEGMENT.test(segment))) return false;
-  if (pagination !== 'cloud' && pagination !== 'datacenter') return false;
+  if (pagination !== 'cloud' && pagination !== 'datacenter' && pagination !== 'none') return false;
   if (!validDiscoveryPath(value.listPath) || !validDiscoveryPath(value.resourcePath)) return false;
   if (Object.hasOwn(value, 'query')) {
     if (!query || typeof query !== 'object' || Array.isArray(query)
@@ -952,6 +984,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  validIndependentConnector,
   MANIFEST_NAME,
   RESOURCE_CATEGORIES,
   readPackageCategory,

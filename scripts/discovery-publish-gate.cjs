@@ -83,6 +83,8 @@ function assertDiscoveryPublishable(packageDirectories, supportVersion = HOST_DI
   if (!support) throw new Error(`supportVersion "${supportVersion}" non è SemVer valida.`);
   for (const entry of withDiscovery) {
     const id = entry.manifest.id;
+    // Rimuovere il blocco solo dopo aver verificato il minimo host pubblicato per SDK v2.
+    if (Object.hasOwn(entry.manifest, 'ui')) throw new Error(id + ': pubblicazione SDK v2 sospesa fino alla release host compatibile');
     const extension = JSON.parse(fs.readFileSync(path.join(entry.directory, 'talia-extension.json'), 'utf8'));
     const minHostVersion = extension.minHostVersion;
     if (minHostVersion === undefined) {
