@@ -190,7 +190,9 @@ test('uses gh api and gh release download with a temporary manifest path', async
   };
   const records = await fetchReleaseRecordsWithGh(REPOSITORY, { runGh });
   const index = buildDownloadIndex(records, { generatedAt: '2026-11-09T00:00:00.000Z' });
-  assert.deepEqual(calls[0], ['api', `repos/${REPOSITORY}/releases?per_page=100`]);
+  assert.deepEqual(calls[0].slice(0, 2), ['api', `repos/${REPOSITORY}/releases?per_page=100`]);
+  assert.equal(calls[0][2], '--jq');
+  assert.match(calls[0][3], /browser_download_url,digest/);
   assert.ok(calls[1].includes('--pattern') && calls[1].includes('release-manifest.json'));
   assert.equal(JSON.stringify(index).includes('ci-token'), false);
   assert.equal(index.releases.length, 1);
@@ -401,4 +403,21 @@ test('Nightly -N releases are excluded from the stable site and never downloaded
     throw new Error('nightly manifest must not be downloaded');
   };
   assert.deepEqual(await fetchReleaseRecordsWithGh(REPOSITORY, { runGh }), []);
+});
+
+test('aggiunge lo ZIP portable successivo al manifesto solo con tag, URL e digest corretti', () => {
+  const stable = JSON.parse(JSON.stringify(record()).replaceAll(TAG, 'v0.7.0'));
+  stable.manifest.version = '0.7.0';
+  stable.release.prerelease = false;
+  const name = 'Talia-0.7.0-win-x64-portable-folder.zip';
+  const url = `https://github.com/${REPOSITORY}/releases/download/v0.7.0/${name}`;
+  const asset = { name, browser_download_url: url, size: 987, digest: 'sha256:' + 'b'.repeat(64) };
+  stable.release.assets.push(asset);
+  const files = () => buildDownloadIndex([stable]).releases[0].platforms['win32-x64'].files;
+  assert.deepEqual(files()[0], { name, url, size: 987, sha256: 'b'.repeat(64) });
+  asset.browser_download_url = url.replace('/v0.7.0/', '/v0.6.0/');
+  assert.equal(files().length, 1);
+  asset.browser_download_url = url;
+  asset.digest = '';
+  assert.equal(files().length, 1);
 });
