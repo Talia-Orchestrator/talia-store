@@ -3,6 +3,22 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.25.0 — Ricerca globale, profili e immagini in chat
+
+- La ricerca globale mostra una riga per chat e dà priorità ai titoli e alle frasi trovate negli estratti. Puoi espandere i primi otto risultati e filtrare la scheda Chat per autore, progetto e data iniziale.
+- La Home conserva i risultati se un aggiornamento fallisce. Abbiamo rivisto la navigazione da tastiera, il contrasto e le anteprime.
+- In Impostazioni puoi creare, cambiare e cestinare i profili locali. Su Mac, ⌘Q chiede conferma prima di chiudere Talia.
+- Digita `/` anche dopo aver iniziato una bozza per trovare comandi e skill. Puoi gestire gli hook per account, progetto e chat. Per ogni comando prevale la configurazione della chat.
+- Talia adatta il contesto al profilo che risponde e chiede conferma quando passi a una finestra di contesto più piccola, se il limite è noto. Con Qwen puoi regolare il budget di ragionamento entro i limiti del modello.
+- Puoi rinnovare l’accesso a Codex e Anthropic sul profilo esistente. La diagnostica distingue gli errori di connessione sicura dalle risposte HTTP dei provider.
+
+- Talia compila il motore e riduce il codice distribuito. Prima della firma verifica che i sorgenti TypeScript dell’app e le mappe di debug siano assenti.
+- Il banner degli aggiornamenti chiede conferma dopo il download. Sono supportati anche Windows Portable e Linux DEB.
+- Puoi scambiare app, skill e agenti personali tramite ZIP. Gli hook delle skill personali sono isolati per turno.
+- Richieste come `[img]` e `[genera immagine]` possono recuperare una chiamata mancante nello stesso turno. La chat verifica la ricevuta e il file prima di confermare la generazione.
+- Continua mantiene il generatore selezionato. In caso di esito incerto la chat evita un secondo invio automatico.
+- La generazione locale in chat conserva le immagini precedenti anche quando il modello riusa lo stesso nome.
+
 ## 0.24.0 — Permessi dei connettori e navigazione nei progetti
 
 - Con Bitbucket, Confluence e Jira puoi scegliere tra Cloud e Data Center. Cerca i repository, gli spazi o i progetti a cui dare accesso e abilita la scrittura solo dove serve. Le opzioni disponibili dipendono dal pacchetto installato.
