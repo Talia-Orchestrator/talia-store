@@ -3,6 +3,12 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.25.3 — Correzioni per Antigravity
+
+- Talia aspetta che la chat abbia ricevuto la risposta prima di preparare una nuova sessione di riserva. Se la risposta tarda, sospende per un minuto le attività facoltative come la generazione del titolo.
+- Dopo l’uso di uno strumento, Antigravity tiene conto dei tentativi di rete già effettuati nello stesso turno. Talia usa i conteggi dei token quando il provider li comunica per intero.
+- I log distinguono i timeout segnalati da Antigravity dalle interruzioni per inattività locale. Il limite locale resta di 180 secondi. I timeout del servizio o della rete aziendale possono ancora verificarsi.
+
 ## 0.25.2 — Diagnostica della chat e continuità con Antigravity
 
 - Dal menu della chat puoi scegliere **Esporta ZIP per debug…** per salvare sul computer la diagnostica della conversazione. Il testo dei messaggi è facoltativo. Allegati e log generali restano esclusi. Controlla il contenuto prima di condividerlo perché la mascheratura può lasciare dati privati.
