@@ -3,22 +3,22 @@
   "releases": [
     {
       "schemaVersion": 1,
-      "version": "0.25.1",
-      "baseVersion": "0.25.1",
+      "version": "0.25.2",
+      "baseVersion": "0.25.2",
       "channel": "main",
-      "commit": "4c78fe6a5e37f1e2f4bbc4c6779a7011bcbe960b",
-      "runNumber": 64,
+      "commit": "beb663758d7ead89b0097db1f0ee77c4eed72d7e",
+      "runNumber": 65,
       "runAttempt": 1,
-      "publishedAt": "2026-12-20T09:38:36Z",
-      "releaseUrl": "https://github.com/Talia-Orchestrator/talia-store/releases/tag/v0.25.1",
+      "publishedAt": "2026-12-20T12:30:41Z",
+      "releaseUrl": "https://github.com/Talia-Orchestrator/talia-store/releases/tag/v0.25.2",
       "platforms": {
         "darwin-arm64": {
           "files": [
             {
-              "name": "Talia-0.25.1-mac-arm64.dmg",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.1/Talia-0.25.1-mac-arm64.dmg",
-              "size": 355773965,
-              "sha256": "81495fe1b0bf0ce5e7554d96229484a23d436861dabee7b07e6d07675298da40"
+              "name": "Talia-0.25.2-mac-arm64.dmg",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.2/Talia-0.25.2-mac-arm64.dmg",
+              "size": 355819865,
+              "sha256": "4cbf286e097bd806ea70cdca64f1bbf71929845225efba98fbd934a5e0633aac"
             }
           ],
           "automaticUpdate": false
@@ -26,22 +26,22 @@
         "win32-x64": {
           "files": [
             {
-              "name": "Talia-0.25.1-win-x64-portable-folder.zip",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.1/Talia-0.25.1-win-x64-portable-folder.zip",
-              "size": 547964476,
-              "sha256": "afb29e2cd892758aa8f9fa2e9da22f7e796f3e88297fb6b6d3a96166b32c6aed"
+              "name": "Talia-0.25.2-win-x64-portable-folder.zip",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.2/Talia-0.25.2-win-x64-portable-folder.zip",
+              "size": 547969725,
+              "sha256": "d5d9667a47f621172eb2ef9161fd9f5f0709d99b92bcc748f63ce2b9acfb8005"
             },
             {
-              "name": "Talia-0.25.1-win-x64-portable.exe",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.1/Talia-0.25.1-win-x64-portable.exe",
-              "size": 366252983,
-              "sha256": "3b865647026ab822d81c89e5667b35947e6a50c1608249cdbb278b0b0d9da4f7"
+              "name": "Talia-0.25.2-win-x64-portable.exe",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.2/Talia-0.25.2-win-x64-portable.exe",
+              "size": 366262144,
+              "sha256": "31915ca029b3d3bbba9a205cef3ad71f8b9be6ab997d81508166bcd260a7a209"
             },
             {
-              "name": "Talia-0.25.1-win-x64-setup.exe",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.1/Talia-0.25.1-win-x64-setup.exe",
-              "size": 404278470,
-              "sha256": "d0822fc995506f50fe381253eb7cae2ed5f4c18e7497f8551bcafd400e198b70"
+              "name": "Talia-0.25.2-win-x64-setup.exe",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.2/Talia-0.25.2-win-x64-setup.exe",
+              "size": 404281998,
+              "sha256": "85a48f37a35527b5bec14f80b2e01bc18aee9253121fabcf9ca675220e659b20"
             }
           ],
           "automaticUpdate": true
@@ -49,16 +49,16 @@
         "linux-x64": {
           "files": [
             {
-              "name": "Talia-0.25.1-linux-amd64.deb",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.1/Talia-0.25.1-linux-amd64.deb",
-              "size": 418775484,
-              "sha256": "d78fa4eedb57e507e44f68d161873863a9a1727c90a9d83cd8fdd84cd183f15b"
+              "name": "Talia-0.25.2-linux-amd64.deb",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.2/Talia-0.25.2-linux-amd64.deb",
+              "size": 418778000,
+              "sha256": "070195909f38582881a08ae0ac8868460f0dac39836778ed4bdb7f8634e5f2ce"
             },
             {
-              "name": "Talia-0.25.1-linux-x86_64.AppImage",
-              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.1/Talia-0.25.1-linux-x86_64.AppImage",
-              "size": 521586114,
-              "sha256": "0c044a11e645e0cd36a97f59d28d60acc6c23cafdfdb423d01151c892cb5d695"
+              "name": "Talia-0.25.2-linux-x86_64.AppImage",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.2/Talia-0.25.2-linux-x86_64.AppImage",
+              "size": 521558071,
+              "sha256": "0ec85d60891dd8d7e4aad941891a65f8429f4d7fa7127aa08ff4369288e3e35d"
             }
           ],
           "automaticUpdate": true
