@@ -3,6 +3,12 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.25.2 — Diagnostica della chat e continuità con Antigravity
+
+- Dal menu della chat puoi scegliere **Esporta ZIP per debug…** per salvare sul computer la diagnostica della conversazione. Il testo dei messaggi è facoltativo. Allegati e log generali restano esclusi. Controlla il contenuto prima di condividerlo perché la mascheratura può lasciare dati privati.
+- Antigravity riusa la sessione nei turni di testo compatibili, anche dal terzo messaggio. Evita così di riaprire la sessione e reinviare l’intera cronologia quando cambia solo il modo in cui Talia presenta lo scambio precedente.
+- Se Antigravity impiega troppo tempo per autenticarsi o aprire una sessione, Talia dà priorità alla chat e può mantenere il titolo locale. Un errore generico dopo una lunga attesa durante l’accesso non viene più segnalato automaticamente come credenziale scaduta.
+
 ## 0.25.1 — Ripristino delle chat di progetto
 
 - Corretto un errore della versione 0.25.0 che poteva bloccare Commander e gli agenti del gruppo prima di contattare il modello. Se il messaggio è rimasto in errore, dopo l’aggiornamento puoi usare Riprova nella stessa chat.
