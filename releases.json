@@ -1,7 +1,71 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T14:45:17.145Z",
+  "generatedAt": "2026-12-20T16:49:44.483Z",
   "releases": [
+    {
+      "version": "0.25.4",
+      "baseVersion": "0.25.4",
+      "channel": "main",
+      "publishedAt": "2026-12-20T16:48:38Z",
+      "tag": "v0.25.4",
+      "releaseUrl": "https://github.com/Talia-Orchestrator/talia-store/releases/tag/v0.25.4",
+      "commit": "015b34da1876d3bed08077f5646cb4b315fe5f93",
+      "runNumber": 67,
+      "runAttempt": 1,
+      "platforms": {
+        "darwin-arm64": {
+          "automaticUpdate": false,
+          "files": [
+            {
+              "name": "Talia-0.25.4-mac-arm64.dmg",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.4/Talia-0.25.4-mac-arm64.dmg",
+              "size": 355806825,
+              "sha256": "249fc49d1703a88d0bea9e604a4da381212ad4990a95f18324ad2d0865c39f50"
+            }
+          ]
+        },
+        "win32-x64": {
+          "automaticUpdate": true,
+          "files": [
+            {
+              "name": "Talia-0.25.4-win-x64-portable-folder.zip",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.4/Talia-0.25.4-win-x64-portable-folder.zip",
+              "size": 547973257,
+              "sha256": "6528b85abd87ae841f28bc16e3cc83d20451d274f0efd888f3dd098810b4acde"
+            },
+            {
+              "name": "Talia-0.25.4-win-x64-portable.exe",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.4/Talia-0.25.4-win-x64-portable.exe",
+              "size": 366240076,
+              "sha256": "bdb7abe94621d6488565826384d5f01c5feae24850f33b69f1b70421575b2106"
+            },
+            {
+              "name": "Talia-0.25.4-win-x64-setup.exe",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.4/Talia-0.25.4-win-x64-setup.exe",
+              "size": 404282301,
+              "sha256": "a6aa77a2bae11f5ff062f2491e3f7551edbe6a8acfa6409d15e99c4bf01fc98f"
+            }
+          ]
+        },
+        "linux-x64": {
+          "automaticUpdate": true,
+          "files": [
+            {
+              "name": "Talia-0.25.4-linux-amd64.deb",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.4/Talia-0.25.4-linux-amd64.deb",
+              "size": 418780268,
+              "sha256": "c73db4d3ac586c71f06809fc9edc10383558b19456ef85dc7d7e897e7f0d8118"
+            },
+            {
+              "name": "Talia-0.25.4-linux-x86_64.AppImage",
+              "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.4/Talia-0.25.4-linux-x86_64.AppImage",
+              "size": 521573876,
+              "sha256": "34145d073327c829c6630300c303965b4bf754fa861584a72e073098e79d846e"
+            }
+          ]
+        }
+      }
+    },
     {
       "version": "0.25.3",
       "baseVersion": "0.25.3",
