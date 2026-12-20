@@ -3,6 +3,12 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.25.4 — Recupero delle chiamate Antigravity
+
+- Ogni nuova chiamata dopo uno strumento dispone di nuovo dei tentativi di rete previsti. Gli errori temporanei di accesso e apertura hanno tentativi separati. Quando possibile Talia conserva il processo già avviato.
+- Talia prepara di nuovo la sessione di riserva appena la chat libera il profilo, anche su reti lente. Il rilevamento dei modelli attende la fine delle richieste attive.
+- Se l’apertura di una sessione si blocca, Talia la interrompe dopo 90 secondi. Il limite di inattività della risposta resta di 180 secondi. Se cambia la cronologia, il log indica la posizione e il ruolo del primo messaggio diverso senza registrarne il testo.
+
 ## 0.25.3 — Correzioni per Antigravity
 
 - Talia aspetta che la chat abbia ricevuto la risposta prima di preparare una nuova sessione di riserva. Se la risposta tarda, sospende per un minuto le attività facoltative come la generazione del titolo.
