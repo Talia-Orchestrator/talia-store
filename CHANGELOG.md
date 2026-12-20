@@ -3,6 +3,10 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.25.1 — Ripristino delle chat di progetto
+
+- Corretto un errore della versione 0.25.0 che poteva bloccare Commander e gli agenti del gruppo prima di contattare il modello. Se il messaggio è rimasto in errore, dopo l’aggiornamento puoi usare Riprova nella stessa chat.
+
 ## 0.25.0 — Ricerca globale, profili e immagini in chat
 
 - La ricerca globale mostra una riga per chat e dà priorità ai titoli e alle frasi trovate negli estratti. Puoi espandere i primi otto risultati e filtrare la scheda Chat per autore, progetto e data iniziale.
