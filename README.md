@@ -205,3 +205,5 @@ non ottiene una scala per analogia. `none` indica Off e non è uno step dello
 slider: il generatore lo esclude senza scartare gli altri effort validi.
 
 </details>
+
+[Runtime esterni e installazione di Antigravity](runtimes/README.md)

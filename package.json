@@ -14,7 +14,7 @@
     "check:legacy-client": "node scripts/check-legacy-client-compatibility.cjs",
     "check:publish-gate": "node scripts/check-publish-gate.cjs",
     "validate": "node scripts/validate-catalog-source.cjs && node scripts/routing-index.cjs check && node scripts/category-index.cjs check && npm run check:legacy-client",
-    "test": "npm run validate && node --test tests/store.test.cjs tests/category-index.test.cjs tests/bitbucket-resources-host.test.cjs tests/catalog-upgrade.test.cjs tests/artifact-retention.test.cjs tests/model-thinking.test.cjs tests/legacy-client-compatibility.test.cjs",
+    "test": "npm run validate && node --test tests/antigravity-runtime.test.cjs tests/store.test.cjs tests/category-index.test.cjs tests/bitbucket-resources-host.test.cjs tests/catalog-upgrade.test.cjs tests/artifact-retention.test.cjs tests/model-thinking.test.cjs tests/legacy-client-compatibility.test.cjs",
     "validate:before-build": "node scripts/validate-before-build.cjs"
   }
 }
