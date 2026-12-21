@@ -100,6 +100,10 @@ function makePlatformCard(release, target) {
   const link = document.createElement('a');
   link.className = 'download-button';
   link.href = file.url;
+  link.setAttribute('data-release-target', target.id);
+  link.setAttribute('data-version', release.version);
+  link.setAttribute('data-channel', release.channel);
+  link.setAttribute('data-format', target.extension.slice(1));
   link.textContent = translate('downloadFormat', { format: target.extension.slice(1).toUpperCase() });
   link.setAttribute('aria-label', `${link.textContent} — Talia ${release.baseVersion} ${translate('for')} ${targetTitle}`);
   card.append(link);
