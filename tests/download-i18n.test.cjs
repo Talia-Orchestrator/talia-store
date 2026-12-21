@@ -57,6 +57,10 @@ for (const locale of meta) {
         assert.ok(link.attributes['aria-label'].includes(link.textContent));
         assert.ok(link.textContent.includes(new URL(link.href).pathname.split('.').at(-1).toUpperCase()));
         assert.ok(Object.values(release.platforms).some(platform => platform.files.some(file => file.url === link.href)));
+        assert.equal(link.attributes['data-version'], release.version);
+        assert.equal(link.attributes['data-channel'], release.channel);
+        assert.ok(release.platforms[link.attributes['data-release-target']].files.some(file => file.url === link.href));
+        assert.ok(link.href.toLowerCase().endsWith('.' + link.attributes['data-format']));
         links.push(link.href);
       }
     }
@@ -85,4 +89,40 @@ test('embedded English recovery table matches the canonical JSON', () => {
   const embedded = read('i18n.js').match(/let tables = \{ en: (.+) \};/);
   assert.ok(embedded);
   assert.deepEqual(JSON.parse(embedded[1]), english);
+});
+
+test('Umami tracks platform choices and installer clicks only on production', () => {
+  assert.match(read('index.html'), /src="analytics\.js" defer/);
+  assert.match(html, /src="\.\.\/analytics\.js" defer/);
+  const document = fakeDocument();
+  const scripts = [];
+  document.head = { append: script => scripts.push(script) };
+  document.createElement = () => ({ dataset: {} });
+  let click;
+  document.addEventListener = (name, handler) => { if (name === 'click') click = handler; };
+  const window = {};
+  const location = { hostname: 'localhost' };
+  const navigator = {};
+  const run = () => vm.runInNewContext(read('analytics.js'), { document, window, location, navigator });
+  run();
+  location.hostname = 'talia-orchestrator.github.io';
+  navigator.doNotTrack = '1';
+  run();
+  assert.equal(scripts.length, 0);
+  navigator.doNotTrack = '0';
+  run();
+  assert.equal(scripts.length, 1);
+  assert.equal(scripts[0].src, 'https://analytics.davoxs.com/script.js');
+  const activate = dataset => click({ target: { closest: () => ({ dataset }) } });
+  activate({ platform: 'mac' });
+  const events = [];
+  window.umami = { track: (name, data) => events.push([name, { ...data }]) };
+  activate({ platform: 'mac' });
+  assert.deepEqual(events.shift(), ['download-click', { platform: 'mac' }]);
+  for (const [system, name] of [['darwin', 'macos'], ['win32', 'windows'], ['linux', 'linux']]) {
+    const data = { version: '1.2.3', channel: 'main', format: 'zip' };
+    activate({ releaseTarget: system + '-x64', ...data });
+    assert.deepEqual(events.shift(), ['download-' + name, { ...data, architecture: 'x64' }]);
+  }
+  assert.equal(events.length, 0);
 });
