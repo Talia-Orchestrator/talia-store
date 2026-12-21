@@ -1,13 +1,13 @@
 {
-  "version": "0.25.4",
+  "version": "0.25.5-N",
   "files": [
     {
-      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.4/Talia-0.25.4-win-x64-setup.exe",
-      "sha512": "1u0i/xjDE/HQ9bf2rrVOmDGTEpW96ruaqTTDkVQFhF7M60uGkXzpc9qT/Ng4PcApF1Flu54LRKvejoGTsUmYyg==",
-      "size": 404282301
+      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.5-N/Talia-0.25.5-N-win-x64-setup.exe",
+      "sha512": "IqZtdUKx+Ht1zfZmbRA44IMS4/lyJNY3Elh/krl6ztQklylPRGhpXbPPLtQ+CU+CObaz9gHTXXvYW3f8n6BQ9g==",
+      "size": 404299669
     }
   ],
-  "path": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.4/Talia-0.25.4-win-x64-setup.exe",
-  "sha512": "1u0i/xjDE/HQ9bf2rrVOmDGTEpW96ruaqTTDkVQFhF7M60uGkXzpc9qT/Ng4PcApF1Flu54LRKvejoGTsUmYyg==",
-  "releaseDate": "2026-12-20T16:33:08.648Z"
+  "path": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.25.5-N/Talia-0.25.5-N-win-x64-setup.exe",
+  "sha512": "IqZtdUKx+Ht1zfZmbRA44IMS4/lyJNY3Elh/krl6ztQklylPRGhpXbPPLtQ+CU+CObaz9gHTXXvYW3f8n6BQ9g==",
+  "releaseDate": "2026-12-21T10:27:19.170Z"
 }
