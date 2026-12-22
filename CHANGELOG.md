@@ -3,6 +3,78 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.25.10 — Task più reattivi, profili Antigravity e aggiornamenti Mac
+
+- Nelle bacheche globali e di progetto, Talia aggiorna gli indicatori dei soli task interessati quando cambia lo stato di una chat. Quando premi Avvia, vedi subito che la richiesta è in corso.
+- Puoi distinguere gli account Antigravity personali da quelli Enterprise e vedere il progetto Google Cloud associato anche nella scelta del modello. Puoi impostare la priorità degli account prima di scegliere un modello.
+- Nelle impostazioni di Antigravity puoi verificare la versione in uso e cambiare tra CLI Google e ACP senza riavviare Talia. Se la CLI non è disponibile, puoi passare ad ACP 1.4.5.
+- Se scade l’accesso ad Antigravity, puoi rinnovarlo dalla chat con il profilo che stavi usando. Se Google rifiuta un modello nella tua regione, Talia lo segnala anche nel catalogo.
+- Nelle conversazioni lunghe, Talia usa lo spazio occupato segnalato da Antigravity per decidere quando compattare la cronologia. Per le trascrizioni invia meno istruzioni iniziali.
+- Su Mac Apple Silicon puoi installare i prossimi aggiornamenti compatibili dal banner con Aggiorna e riavvia.
+
+Se usi la versione stabile 0.25.4 su Mac, per passare alla 0.25.10 apri il DMG e copia Talia in Applicazioni. Per gli aggiornamenti successivi avvia la copia installata e assicurati di avere i permessi di scrittura.
+
+Google può chiedere un nuovo accesso quando cambi modalità. Sulla rete aziendale il download dipende dai domini consentiti.
+
+## 0.25.9-N — Antigravity dal Talia Store
+
+- Al primo collegamento, Talia legge dal Talia Store le informazioni per installare Antigravity 1.5.32 sulla tua piattaforma. Scarica il programma direttamente da Google e verifica sia il manifesto sia il pacchetto.
+- Se hai già una versione compatibile, puoi continuare a usarla senza scaricarla di nuovo. Se la rete blocca lo Store o la CLI, Talia prova il pacchetto Google ACP 1.4.5. Se un controllo di integrità fallisce, l’installazione si ferma.
+
+Per una nuova installazione della CLI la rete deve consentire raw.githubusercontent.com e storage.googleapis.com. Sulla rete aziendale restano da verificare accesso e chat.
+
+## 0.25.9 — Base di sviluppo della Nightly
+
+Questa base è riservata alla versione di anteprima 0.25.9-N. Le novità sono nelle note della Nightly.
+
+## 0.25.8-N — Antigravity sulle reti aziendali e aggiornamenti Mac
+
+- Se hai già il runtime ACP 1.4.5 e manca la nuova CLI di Antigravity, Talia usa subito la versione installata. Se mancano entrambe e la rete blocca il download della CLI, Talia prova lo ZIP ufficiale di Google attraverso le stesse impostazioni di rete e ne verifica l’integrità.
+- Puoi scegliere la priorità degli account Antigravity anche prima di assegnare il primo modello. Se il modello confermato da Google non corrisponde a quello scelto, Talia blocca le azioni incerte e ricostruisce la cronologia al turno successivo.
+- Su Mac puoi installare un aggiornamento scaricato e riavviare Talia dal banner senza aprire manualmente il DMG.
+
+Google può chiedere di confermare l’accesso aziendale. Il ripiego richiede che la rete consenta lo ZIP e che il computer possa eseguire il runtime. Resta da verificare il flusso Enterprise sulla rete aziendale.
+
+## 0.25.8 — Base di sviluppo della Nightly
+
+Questa base è riservata alla versione di anteprima 0.25.8-N. Le novità sono nelle note della Nightly.
+
+## 0.25.7-N — Antigravity sulle reti aziendali e aggiornamenti Mac
+
+- Se hai già il runtime ACP 1.4.5 e manca la nuova CLI di Antigravity, Talia usa subito la versione installata. Se mancano entrambe e la rete blocca il download della CLI, Talia prova lo ZIP ufficiale di Google attraverso le stesse impostazioni di rete e ne verifica l’integrità.
+- Puoi scegliere la priorità degli account Antigravity anche prima di assegnare il primo modello. Se il modello confermato da Google non corrisponde a quello scelto, Talia blocca le azioni incerte e ricostruisce la cronologia al turno successivo.
+- Su Mac puoi installare un aggiornamento scaricato e riavviare Talia dal banner senza aprire manualmente il DMG.
+
+Google può chiedere di confermare l’accesso aziendale. Il ripiego richiede che la rete consenta lo ZIP e che il computer possa eseguire il runtime. Resta da verificare il flusso Enterprise sulla rete aziendale.
+
+## 0.25.7 — Base di sviluppo della Nightly
+
+Questa base è riservata alla versione di anteprima 0.25.7-N. Le novità sono nelle note della Nightly.
+
+## 0.25.6-N — Nightly di Antigravity e ripresa della chat
+
+- All’avvio Talia prepara in background i componenti ACP necessari per gli account Antigravity e Gemini CLI già configurati. Se il download fallisce, puoi riprovare mantenendo la configurazione.
+- Se Google richiede di confermare l’accesso, scegli **Accedi di nuovo** nella chat e conferma lo stesso account aziendale. La conversazione resta aperta. Decidi tu quando riprovare il messaggio.
+- Dopo l’uso degli strumenti, Antigravity riutilizza la sessione quando la cronologia è equivalente. I tentativi di recupero sono limitati per l’intero turno.
+
+La verifica con un account Enterprise reale sulla rete aziendale con Zscaler resta aperta.
+
+## 0.25.6 — Base di sviluppo della Nightly
+
+Questa base è riservata alla versione di anteprima 0.25.6-N. Le novità di Antigravity sono nelle note della Nightly.
+
+## 0.25.5-N — Nightly di Antigravity e diagnostica di rete
+
+Questa anteprima serve a verificare Antigravity su reti aziendali. Resta da confermare il comportamento con Zscaler e un account Enterprise reale.
+
+- Antigravity usa la CLI 1.5.32 per le sessioni ACP. Se usavi la 1.4.5, apri Impostazioni → Provider → Antigravity → Accedi di nuovo per installare il runtime e collegare il profilo. Per Enterprise verifica piano, progetto e regione durante l’accesso.
+- Durante un lavoro con strumenti Talia attende la risposta finale prima di preparare la nuova sessione di riserva. Se Google segnala che un modello non è disponibile nella regione, la chat e il catalogo mostrano il motivo.
+- In Impostazioni → Rete il test di stabilità esegue fino a 20 connessioni TLS e permette di copiare il rapporto. I log giornalieri distinguono le fasi delle richieste ACP. Esporta lo ZIP della chat prima di chiudere Talia per includere gli eventi tecnici recenti della conversazione.
+
+## 0.25.5 — Base di sviluppo della Nightly
+
+Questa base è riservata alla versione di anteprima 0.25.5-N. Le istruzioni per ricollegare Antigravity e usare la diagnostica sono nelle note della Nightly.
+
 ## 0.25.4 — Recupero delle chiamate Antigravity
 
 - Ogni nuova chiamata dopo uno strumento dispone di nuovo dei tentativi di rete previsti. Gli errori temporanei di accesso e apertura hanno tentativi separati. Quando possibile Talia conserva il processo già avviato.
