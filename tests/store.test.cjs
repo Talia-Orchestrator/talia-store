@@ -138,7 +138,7 @@ test('packer accepts host-supported field_help guidance and guards it strictly',
 test('public store includes only the approved categories and canonical agent set', () => {
   assert.deepEqual([catalog.format, catalog.version], ['talia-extension-catalog', 3]);
   const counts = Object.fromEntries(['agent', 'skill', 'connector', 'app', 'library'].map((kind) => [kind, catalog.packages.filter((pkg) => pkg.kind === kind).length]));
-  assert.deepEqual(counts, { agent: 18, skill: 34, connector: 52, app: 3, library: 1 });
+  assert.deepEqual(counts, { agent: 18, skill: 34, connector: 49, app: 3, library: 1 });
   const agents = new Set(catalog.packages.filter((pkg) => pkg.kind === 'agent').map((pkg) => pkg.id));
   assert.deepEqual([...agents].sort(), [
     'talia-agents/app-architetto',
@@ -202,17 +202,22 @@ test('selected service listings are inert and complete', () => {
     assert.equal(connector.catalog_listing.integration_state,'requires_direct_auth');
     assert.equal(item.minHostVersion,'0.11.0');
   }
-  assert.equal(catalog.packages.filter(pkg=>pkg.kind==='connector' && pkg.id.startsWith('talia-connectors/')).length,selected.length+8);
+  assert.equal(catalog.packages.filter(pkg=>pkg.kind==='connector' && pkg.id.startsWith('talia-connectors/')).length,selected.length+5);
 });
 
-test('CLI Store entries reference only the matching built-in setup', () => {
+test('delisted CLI connectors stay out of the Store while historical artifacts remain available', () => {
+  const { includeConnectorPackage } = require('../scripts/connector-selection.cjs');
   for (const slug of ['wecom', 'feishu', 'dingtalk']) {
     const id = `talia-connectors/${slug}`;
-    const item = catalog.packages.find(pkg => pkg.id === id);
-    assert.ok(item);
-    const pkg = JSON.parse(fs.readFileSync(path.join(root, item.artifact.url), 'utf8')).packages[0];
+    assert.equal(catalog.packages.some(pkg => pkg.id === id), false, id);
+    assert.equal(includeConnectorPackage(path.join(root, 'packages/connectors', slug)), false);
+    const pkg = JSON.parse(fs.readFileSync(path.join(root, `artifacts/talia-connectors-${slug}-1.0.0.json`), 'utf8')).packages[0];
     const connector = JSON.parse(pkg.files['connector.json']);
     assert.deepEqual(connector, { schemaVersion: 1, catalog_reference: { id, catalog_id: slug } });
+  }
+  for (const directory of fs.readdirSync(path.join(root, 'packages/connectors'))) {
+    assert.equal(includeConnectorPackage(directory),
+      !['atlassian', 'bitbucket', 'dingtalk', 'feishu', 'wecom'].includes(directory), directory);
   }
   assert.equal(catalog.packages.some(pkg => pkg.id === 'talia-connectors/lark'), false);
   assert.equal(catalog.packages.some(pkg => pkg.id === 'talia-connectors/xero'), false);
