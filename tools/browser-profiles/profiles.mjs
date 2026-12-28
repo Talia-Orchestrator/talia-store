@@ -1,12 +1,11 @@
 import { existsSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { homedir } from "node:os";
+import { folder, chromeState } from "./platform.mjs";
 import { join } from "node:path";
 import { mkdir, readdir, readFile } from "node:fs/promises";
 
-const support = join(homedir(), "Library/Application Support");
-const root = join(support, "Talia Browser MCP", "Profiles");
+const root = join(folder, "Profiles");
 const valid = (name) => /^[\p{L}\p{N}][\p{L}\p{N} _-]{0,47}$/u.test(name);
 export function argumentsFor(profile, base = root) {
   if (
@@ -55,7 +54,7 @@ export async function chooseProfile(signal) {
   if (!choice) return null;
   if (choice === existing) {
     const state = JSON.parse(
-      await readFile(join(support, "Google/Chrome/Local State"), "utf8"),
+      await readFile(chromeState, "utf8"),
     );
     const profiles = Object.entries(state.profile?.info_cache ?? {}).filter(
       ([id]) => /^(Default|Profile [0-9]+)$/.test(id),

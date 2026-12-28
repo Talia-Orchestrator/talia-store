@@ -1,10 +1,8 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
-import { homedir } from "node:os";
+import { folder, chromeState } from "./platform.mjs";
 import { randomUUID } from "node:crypto";
 import { argumentsFor } from "./profiles.mjs";
-const support = join(homedir(), "Library/Application Support");
-const folder = join(support, "Talia Browser MCP");
 const path = join(folder, "browser-profiles.json");
 export const initial = {
   rows: [{ alias: "talia", kind: "dedicated", name: "Talia" }],
@@ -67,7 +65,7 @@ export async function saveSettings(data, file = path) {
   await rename(tmp, file);
 }
 export async function existingChrome() {
-  const state = await readSettings(join(support, "Google/Chrome/Local State"));
+  const state = await readSettings(chromeState);
   return Object.entries(state?.profile?.info_cache ?? {})
     .filter(([id]) => /^(Default|Profile [0-9]+)$/.test(id))
     .map(([id, p]) => ({ id, label: (p.name || "Chrome") + " · " + id }));
