@@ -868,18 +868,18 @@
     {
       "id": "talia-connectors/chrome-profiles",
       "kind": "connector",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "name": "Browser Profiles MCP",
-      "description": "Control Chrome, Chromium and Firefox on macOS using named profiles. Requires Browser Profiles MCP 0.3.0 or later.",
+      "description": "Named Chrome, Chromium and Firefox profiles on Linux and macOS. Install Browser Profiles MCP 0.3.1 locally on each computer.",
       "publisher": "talia-connectors",
       "license": "MIT",
-      "digest": "sha256:9d3d3fbf41902709053b735b201e81413c6cee33291b1a1c30bfbaeb05ecfa19",
-      "description_it": "Controlla Chrome, Chromium e Firefox su macOS con profili nominati. Richiede Browser Profiles MCP 0.3.0 o successivo sul Mac.",
+      "digest": "sha256:d52cc3ae462472e9ab8cde1a8b136f0fa3463a78efebd6cb74193990d6d8f7dc",
+      "description_it": "Profili nominati per Chrome, Chromium e Firefox su Linux e macOS. Installa Browser Profiles MCP 0.3.1 su ogni computer.",
       "minHostVersion": "0.26.4-alfa.1",
       "artifact": {
-        "url": "artifacts/talia-connectors-chrome-profiles-0.3.0.json",
-        "sha256": "sha256:d715baef1e8017ae14a4008b734e714a37f4a9c318206d88a6f22b7b1ba49fd2",
-        "size": 10166
+        "url": "artifacts/talia-connectors-chrome-profiles-0.3.1.json",
+        "sha256": "sha256:b75c088aa237af42e5cc44e9cfe6bff1cfd7352849d67daaaaddf2745c012e70",
+        "size": 10395
       }
     },
     {

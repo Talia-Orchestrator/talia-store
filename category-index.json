@@ -1,6 +1,6 @@
 {
   "format": "talia-resource-categories-v1",
-  "catalog_sha256": "sha256:a42d99a83b7f13e0e90118d97f53600102b4ceb04737fb363d27f8bbe25c8095",
+  "catalog_sha256": "sha256:d1e9b856afe1af08c582681390b8ec5baafaf9d73b767d0d244f491a12516605",
   "categories": [
     {
       "code": "security",

@@ -1,12 +1,13 @@
-# Browser Profiles MCP per macOS
+# Browser Profiles MCP per Linux e macOS
 
-Controlla Chrome, Chromium e Firefox tramite un server MCP locale. Il catalogo distribuisce la configurazione. Il programma separato richiede Node.js 22.16 o successivo installato con Homebrew o nel percorso standard di macOS.
+Lo Store aggiorna il modulo di configurazione. Il programma che apre Chrome, Chromium o Firefox si installa separatamente su ogni computer. Servono Talia 0.26.4-alfa.1 o successiva con supporto ai moduli MCP, Node.js 22.16 o successivo e npm.
 
-## Installazione
+## Installazione e aggiornamento alla 0.3.1
 
-La versione 0.3.0 richiede Talia 0.26.4-alfa.1 o successiva con supporto ai moduli MCP. Aggiorna anche il programma locale a 0.3.0 o successivo prima di connetterti. Una versione precedente potrebbe ignorare il profilo scelto.
-
-Dal repository pubblico talia-store, nella cartella `tools/browser-profiles`, esegui `npm ci --ignore-scripts` e poi `npx playwright install --no-shell chromium firefox`. Chromium gestito serve anche per la finestra di configurazione. Mantieni la cartella sul computer. Nello Store di Talia installa Browser Profiles MCP e indica il percorso completo di `talia-browser-profiles` nella cartella preparata. L'avvio avviene quando connetti il server. Il primo comando di navigazione apre il browser del profilo scelto.
+1. Scarica o aggiorna il [programma locale](https://github.com/Talia-Orchestrator/talia-store/tree/main/tools/browser-profiles) dal ramo main di talia-store. Conserva la cartella sul computer.
+2. Dal terminale del desktop, con lo stesso utente di Talia, entra in `tools/browser-profiles` ed esegui `npm run setup`. Il comando installa le dipendenze e verifica la connessione MCP senza aprire il browser. Su Linux ripetilo se cambi sessione grafica e il browser non si apre.
+3. Per Chromium e Firefox esegui anche `npx playwright install --no-shell chromium firefox`. Per Chrome usa Google Chrome installato sul computer.
+4. Se aggiorni dalla 0.3.0 conserva gli alias e verifica il percorso del programma. Copia il percorso assoluto stampato dal setup sul computer in uso. Il percorso di un altro computer potrebbe essere diverso.
 
 ## Configurazione
 
@@ -27,4 +28,4 @@ In TALIA.md del progetto puoi scrivere
 
 Ogni alias ha una sessione indipendente. browser_close e browser_change_profile scollegano solo l'alias indicato. Per cambiare profilo passa il nuovo alias alla prossima azione. Non avviare due connettori sullo stesso profilo contemporaneamente.
 
-Il server riceve un nome dall'agente. Non può certificare l'identità del progetto. Ogni chat che usa il connettore può chiedere qualsiasi alias configurato. Se serve isolamento tra utenti usa account macOS separati. Le pagine lette possono essere inviate al modello e le azioni possono usare account autenticati. Il supporto dei singoli siti dipende dal servizio.
+Il server riceve un nome dall'agente. Non può certificare l'identità del progetto. Ogni chat che usa il connettore può chiedere qualsiasi alias configurato. Se serve isolamento tra utenti usa account di sistema separati. Le pagine lette possono essere inviate al modello e le azioni possono usare account autenticati. Il supporto dei singoli siti dipende dal servizio.
