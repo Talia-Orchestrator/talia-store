@@ -356,7 +356,7 @@ function digestFiles(files) {
 }
 
 const TEMPLATE_KEYS = ['id', 'display_name', 'transport_kind', 'documentation_url', 'description_en', 'description_it',
-  'command_hint', 'args', 'url_hint', 'auth', 'url_editable', 'fields'];
+  'command_hint', 'args', 'url_hint', 'auth', 'url_editable', 'fields', 'form'];
 const TEMPLATE_FIELD_KEYS = ['key', 'input', 'required', 'label_en', 'label_it', 'help_en', 'help_it', 'env', 'header', 'header_prefix', 'flag'];
 const TEMPLATE_CREDENTIAL_SLOT = /(?:^|[-_])(?:token|password|passwd|secret|api[-_]?key|credential|authorization|auth|cookie|session)(?:$|[-_])/i;
 const TEMPLATE_ENV_DENYLIST = new Set(['PATH', 'HOME', 'SHELL', 'ENV', 'BASH_ENV', 'NODE_OPTIONS', 'NODE_PATH', 'PYTHONPATH',
@@ -457,6 +457,24 @@ function validateConnectorTemplate(value, label) {
     templatePublicHttps(template.url_hint, `${label} template url_hint`);
     if (template.auth !== undefined && template.auth !== 'none' && template.auth !== 'oauth') fail(`${label}: connector template auth is invalid`);
     if (template.url_editable !== undefined && typeof template.url_editable !== 'boolean') fail(`${label}: connector template url_editable must be a boolean`);
+  }
+  if (template.form !== undefined) {
+    const { validateForm, ENV } = require('./connector-form.cjs');
+    if (kind !== 'stdio' || template.id !== label || (template.fields !== undefined &&
+        (!Array.isArray(template.fields) || template.fields.some(f => f?.input !== 'secret' || !f.env || f.env === ENV)))) {
+      fail(label + ': invalid structured form transport');
+    }
+    if (!/^[A-Za-z0-9][A-Za-z0-9 ._/-]{0,63}$/.test(template.display_name)
+        || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(template.command_hint)
+        || template.args.length > 32 || template.description_en.length > 2000 || template.description_it?.length > 2000)
+      fail(label + ': incompatible form metadata');
+    for (const arg of template.args) {
+      if (!/^[A-Za-z0-9@_-][A-Za-z0-9@_./:=+-]{0,127}$/.test(arg)
+          || /(?:\/Users\/|\/home\/)|(?:ghp_|github_pat_|sk-(?:ant|or|proj)-)/i.test(arg)
+          || TEMPLATE_CREDENTIAL_SLOT.test(arg.split('=')[0].replace(/^-+/, ''))) fail(label + ': unsafe form argument');
+      if (arg.includes('://')) templatePublicHttps(arg, label);
+    }
+    validateForm(template.form);
   }
   if (template.fields === undefined) return;
   if (!Array.isArray(template.fields) || template.fields.length > 16) fail(`${label}: connector template fields must be an array of at most 16 entries`);
@@ -646,6 +664,7 @@ function readPackage(packageDirectory, formatVersion = 1) {
       }
     } else if (connector.template !== undefined && connector.preset === undefined) {
       validateConnectorTemplate(connector.template, id);
+      if (connector.template.form && !minHostVersion) fail(id + ': structured forms require minHostVersion');
     } else {
       fail(`${id}: connector.json must contain exactly one preset, template, catalog listing, or catalog reference object`);
     }
@@ -984,6 +1003,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  validateConnectorTemplate,
   validIndependentConnector,
   MANIFEST_NAME,
   RESOURCE_CATEGORIES,

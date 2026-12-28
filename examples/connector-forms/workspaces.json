@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "template": {
+    "id": "example/workspaces",
+    "display_name": "Workspace MCP",
+    "description_en": "Example with teams and endpoints",
+    "transport_kind": "stdio",
+    "documentation_url": "https://example.org/docs",
+    "command_hint": "workspace-mcp",
+    "args": [],
+    "fields": [
+      {
+        "key": "token",
+        "input": "secret",
+        "env": "WORKSPACE_TOKEN",
+        "required": true,
+        "label_en": "Token",
+        "label_it": "Token"
+      }
+    ],
+    "form": {
+      "version": 1,
+      "groups": [
+        {
+          "label_en": "Connection",
+          "label_it": "Connessione",
+          "fields": [
+            {
+              "key": "timeout",
+              "type": "number",
+              "label_en": "Timeout (s)",
+              "label_it": "Timeout (s)",
+              "required": true,
+              "min": 1,
+              "max": 120,
+              "initial": 10
+            },
+            {
+              "key": "permissions",
+              "type": "multiselect",
+              "label_en": "Permissions",
+              "label_it": "Permessi",
+              "options": [
+                {
+                  "value": "read",
+                  "label_en": "Read",
+                  "label_it": "Lettura"
+                },
+                {
+                  "value": "write",
+                  "label_en": "Write",
+                  "label_it": "Scrittura"
+                }
+              ],
+              "initial": [
+                "read"
+              ]
+            }
+          ]
+        },
+        {
+          "label_en": "Teams",
+          "label_it": "Team",
+          "fields": [
+            {
+              "key": "teams",
+              "type": "rows",
+              "label_en": "Workspaces",
+              "label_it": "Spazi",
+              "min": 1,
+              "max": 8,
+              "primary": "code",
+              "columns": [
+                {
+                  "key": "code",
+                  "type": "slug",
+                  "label_en": "Code",
+                  "label_it": "Codice",
+                  "required": true
+                },
+                {
+                  "key": "endpoint",
+                  "type": "url",
+                  "label_en": "URL",
+                  "label_it": "URL",
+                  "required": true
+                },
+                {
+                  "key": "folder",
+                  "type": "path",
+                  "label_en": "Folder",
+                  "label_it": "Cartella"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

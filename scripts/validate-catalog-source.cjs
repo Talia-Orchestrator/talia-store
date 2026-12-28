@@ -19,6 +19,7 @@ const packages = [
   ...packageDirs('apps'),
   ...packageDirs('library'),
 ];
+require('./discovery-publish-gate.cjs').assertFormSupport(packageDirs('connectors').filter(includeConnectorPackage));
 const built = packer.buildCatalogV3(packages);
 const committed = fs.readFileSync(path.join(storeRoot, 'catalog.json'));
 if (!committed.equals(built.catalogBytes)) throw new Error('catalog.json is stale; rebuild, review artifacts, then sign the exact catalog bytes.');

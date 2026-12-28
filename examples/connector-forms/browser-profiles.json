@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "template": {
+    "id": "talia-connectors/chrome-profiles",
+    "display_name": "Browser Profiles MCP",
+    "transport_kind": "stdio",
+    "description_en": "Requires Browser Profiles MCP with support for integrated forms. Existing Chrome profiles require Playwright Extension.",
+    "description_it": "Richiede Browser Profiles MCP con supporto ai moduli integrati. Per Chrome esistente serve Playwright Extension.",
+    "documentation_url": "https://github.com/Talia-Orchestrator/talia-store/tree/main/packages/connectors/browser-profiles",
+    "command_hint": "talia-browser-profiles",
+    "args": [],
+    "form": {
+      "version": 1,
+      "groups": [
+        {
+          "label_en": "Browser profiles",
+          "label_it": "Profili browser",
+          "fields": [
+            {
+              "key": "profiles",
+              "type": "rows",
+              "label_en": "Authorized profiles",
+              "label_it": "Profili autorizzati",
+              "columns": [
+                {
+                  "key": "alias",
+                  "type": "slug",
+                  "label_en": "Project name",
+                  "label_it": "Nome nel progetto",
+                  "required": true,
+                  "maxLength": 40
+                },
+                {
+                  "key": "kind",
+                  "type": "select",
+                  "label_en": "Browser",
+                  "label_it": "Browser",
+                  "required": true,
+                  "initial": "dedicated",
+                  "options": [
+                    {
+                      "value": "dedicated",
+                      "label_en": "Chrome",
+                      "label_it": "Chrome"
+                    },
+                    {
+                      "value": "chromium",
+                      "label_en": "Chromium",
+                      "label_it": "Chromium"
+                    },
+                    {
+                      "value": "firefox",
+                      "label_en": "Firefox",
+                      "label_it": "Firefox"
+                    },
+                    {
+                      "value": "chrome",
+                      "label_en": "Existing Chrome",
+                      "label_it": "Chrome esistente"
+                    }
+                  ]
+                },
+                {
+                  "key": "name",
+                  "type": "text",
+                  "label_en": "Profile",
+                  "label_it": "Profilo",
+                  "required": true,
+                  "maxLength": 48
+                }
+              ],
+              "min": 1,
+              "max": 24,
+              "primary": "alias",
+              "unique": [
+                "kind",
+                "name"
+              ],
+              "initial": {
+                "items": [
+                  {
+                    "alias": "talia",
+                    "kind": "dedicated",
+                    "name": "Talia"
+                  }
+                ],
+                "default": "talia"
+              },
+              "add_en": "Add profile",
+              "add_it": "Aggiungi profilo",
+              "help_en": "Use lowercase names without spaces. For existing Chrome use Default or Profile 1 as shown in chrome://version.",
+              "help_it": "Usa nomi brevi in minuscolo senza spazi. Per Chrome esistente inserisci Default o Profile 1 come indicato in chrome://version."
+            },
+            {
+              "key": "strict",
+              "type": "boolean",
+              "label_en": "Always require a profile name",
+              "label_it": "Richiedi sempre il nome del profilo",
+              "initial": false,
+              "help_it": "Se disattivato, senza nome viene usato il predefinito.",
+              "help_en": "When off, missing names use the default profile."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
