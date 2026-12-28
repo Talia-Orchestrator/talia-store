@@ -866,6 +866,22 @@
       }
     },
     {
+      "id": "talia-connectors/chrome-profiles",
+      "kind": "connector",
+      "version": "0.1.0",
+      "name": "Chrome Profiles MCP",
+      "description": "Control Chrome on macOS with a dedicated profile or an existing profile via Playwright Extension. Requires a separate local bridge.",
+      "publisher": "talia-connectors",
+      "license": "MIT",
+      "digest": "sha256:6ed7e7dfdc89d6300734973324f58bcd430923482f39e6476cdd20a4c8ce90dd",
+      "description_it": "Controlla Chrome su macOS con un profilo dedicato o uno esistente tramite Playwright Extension. Richiede il programma locale separato.",
+      "artifact": {
+        "url": "artifacts/talia-connectors-chrome-profiles-0.1.0.json",
+        "sha256": "sha256:79668f6558d99cb138e36ac70087d23578df8913a284d0082912104c02e122bb",
+        "size": 7184
+      }
+    },
+    {
       "id": "talia-connectors/excel",
       "kind": "connector",
       "version": "1.0.0",

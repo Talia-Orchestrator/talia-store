@@ -1,0 +1,73 @@
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { mkdir, readdir, readFile } from "node:fs/promises";
+
+const support = join(homedir(), "Library/Application Support");
+const root = join(support, "Talia Browser MCP", "Profiles");
+const valid = (name) => /^[\p{L}\p{N}][\p{L}\p{N} _-]{0,47}$/u.test(name);
+export function argumentsFor(profile, base = root) {
+  if (
+    profile.kind === "chrome" &&
+    /^(Default|Profile [0-9]+)$/.test(profile.name)
+  )
+    return ["--extension", "--profile-dir-name", profile.name];
+  if (profile.kind === "dedicated" && valid(profile.name))
+    return ["--browser", "chrome", "--user-data-dir", join(base, profile.name)];
+  throw Error("Profilo non valido");
+}
+export async function chooseProfile(signal) {
+  await mkdir(root, { recursive: true, mode: 0o700 });
+  const names = (await readdir(root, { withFileTypes: true }))
+    .filter((d) => d.isDirectory() && valid(d.name))
+    .map((d) => d.name)
+    .sort();
+  const create = "＋ Crea profilo dedicato";
+  const existing = "Scegli un profilo Chrome esistente (richiede estensione)";
+  async function dialog(items) {
+    const { stdout } = await promisify(execFile)(
+      "/usr/bin/osascript",
+      ["-l", "JavaScript", join(import.meta.dirname, "picker.js"), ...items],
+      { signal, timeout: 180000 },
+    );
+    return stdout.trim();
+  }
+  const choice = await dialog([
+    "Talia",
+    ...names.filter((n) => n !== "Talia"),
+    create,
+    existing,
+  ]);
+  if (!choice) return null;
+  if (choice === existing) {
+    const state = JSON.parse(
+      await readFile(join(support, "Google/Chrome/Local State"), "utf8"),
+    );
+    const profiles = Object.entries(state.profile?.info_cache ?? {}).filter(
+      ([id]) => /^(Default|Profile [0-9]+)$/.test(id),
+    );
+    if (!profiles.length) throw Error("Nessun profilo Chrome disponibile");
+    const labels = profiles.map(
+      ([id, p]) =>
+        id +
+        " · " +
+        String(p.name || "Chrome")
+          .replace(/[\r\n]/g, " ")
+          .trim(),
+    );
+    const selected = await dialog(labels);
+    if (!selected) return null;
+    return { kind: "chrome", name: profiles[labels.indexOf(selected)][0] };
+  }
+  if (choice !== create) return { kind: "dedicated", name: choice };
+  const name = await dialog([]);
+  if (!name) return null;
+  if (name === "Talia") return { kind: "dedicated", name };
+  if (!valid(name))
+    throw Error(
+      "Nome non valido. Usa lettere, numeri, spazi, trattini o underscore.",
+    );
+  await mkdir(join(root, name), { mode: 0o700 });
+  return { kind: "dedicated", name };
+}

@@ -1,0 +1,14 @@
+{
+  "name": "talia-browser-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@playwright/mcp": "0.0.88",
+    "zod": "4.6.7"
+  }
+}

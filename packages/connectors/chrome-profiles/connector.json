@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "template": {
+    "id": "talia-connectors/chrome-profiles",
+    "display_name": "Chrome Profiles",
+    "transport_kind": "stdio",
+    "description_en": "Install the local Chrome Profiles bridge separately on macOS. Select its executable. Sessions can access signed-in sites.",
+    "description_it": "Installa separatamente Chrome Profiles per macOS e seleziona il suo eseguibile. La sessione può accedere ai siti autenticati.",
+    "documentation_url": "https://github.com/Talia-Orchestrator/talia-store/tree/main/packages/connectors/chrome-profiles",
+    "command_hint": "talia-chrome-profiles",
+    "args": [],
+    "fields": [
+      {
+        "key": "profiles",
+        "input": "text",
+        "required": false,
+        "label_it": "Profili autorizzati",
+        "label_en": "Allowed profiles",
+        "help_it": "Esempio social=Tra le Righe; lavoro=chrome:Profile 1. Vuoto per talia=Talia.",
+        "help_en": "Example social=Social; work=chrome:Profile 1. Empty uses talia=Talia.",
+        "env": "TALIA_CHROME_PROFILES"
+      },
+      {
+        "key": "default_alias",
+        "input": "text",
+        "required": false,
+        "label_it": "Alias predefinito",
+        "label_en": "Default alias",
+        "help_it": "Se vuoto usa talia, se presente. Altrimenti ogni azione richiede un alias.",
+        "help_en": "Empty uses talia if present. Otherwise every action requires an alias.",
+        "env": "TALIA_CHROME_DEFAULT"
+      },
+      {
+        "key": "required",
+        "input": "text",
+        "required": false,
+        "label_it": "Richiedi sempre un alias",
+        "label_en": "Always require an alias",
+        "help_it": "Scrivi yes per bloccare le operazioni senza profilo anche con un predefinito.",
+        "help_en": "Enter yes to reject missing profiles even with a default.",
+        "env": "TALIA_CHROME_REQUIRED"
+      }
+    ]
+  }
+}
