@@ -1,3 +1,4 @@
+import { displayEnv } from "./platform.mjs";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -11,13 +12,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { argumentsFor, chooseProfile } from "./profiles.mjs";
 
-const identity = { name: "browser-profiles", version: "0.3.0" };
+const identity = { name: "browser-profiles", version: "0.3.1" };
 export async function connect(args) {
   const client = new Client(identity);
   try {
     await client.connect(
       new StdioClientTransport({
         command: process.execPath,
+        env: displayEnv(),
         args: [
           join(import.meta.dirname, "node_modules/@playwright/mcp/cli.js"),
           ...args,
