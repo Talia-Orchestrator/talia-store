@@ -7,6 +7,18 @@ import { mkdir, readdir, readFile } from "node:fs/promises";
 
 const root = join(folder, "Profiles");
 const valid = (name) => /^[\p{L}\p{N}][\p{L}\p{N} _-]{0,47}$/u.test(name);
+const directory = /^(Default|Profile [0-9]+)$/;
+export async function resolveChrome(profile, statePath = chromeState) {
+  if (profile.kind !== "chrome") return profile;
+  const state = await readFile(statePath, "utf8").then(JSON.parse).catch(() => null);
+  const entries = Object.entries(state?.profile?.info_cache ?? {});
+  const normalize = value => String(value ?? "").trim().normalize().toLowerCase();
+  const matches = entries.filter(([id, entry]) => directory.test(id) &&
+    (directory.test(profile.name) ? id === profile.name : normalize(entry.name) === normalize(profile.name)));
+  if (matches.length !== 1)
+    throw Error("Profilo Chrome assente o ambiguo. Indica la cartella mostrata in chrome://version, ad esempio Profile 1.");
+  return { kind: "chrome", name: matches[0][0] };
+}
 export function argumentsFor(profile, base = root) {
   if (
     profile.kind === "chrome" &&

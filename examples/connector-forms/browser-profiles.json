@@ -4,8 +4,8 @@
     "id": "talia-connectors/chrome-profiles",
     "display_name": "Browser Profiles MCP",
     "transport_kind": "stdio",
-    "description_en": "Requires Browser Profiles MCP with support for integrated forms. Existing Chrome profiles require Playwright Extension.",
-    "description_it": "Richiede Browser Profiles MCP con supporto ai moduli integrati. Per Chrome esistente serve Playwright Extension.",
+    "description_en": "Run npm run setup in tools/browser-profiles on this computer and paste the printed path below.",
+    "description_it": "Esegui npm run setup in tools/browser-profiles su questo computer e incolla qui sotto il percorso stampato.",
     "documentation_url": "https://github.com/Talia-Orchestrator/talia-store/tree/main/packages/connectors/browser-profiles",
     "command_hint": "talia-browser-profiles",
     "args": [],
@@ -40,8 +40,8 @@
                   "options": [
                     {
                       "value": "dedicated",
-                      "label_en": "Chrome",
-                      "label_it": "Chrome"
+                      "label_en": "Dedicated Chrome",
+                      "label_it": "Chrome dedicato"
                     },
                     {
                       "value": "chromium",
@@ -88,8 +88,8 @@
               },
               "add_en": "Add profile",
               "add_it": "Aggiungi profilo",
-              "help_en": "Use lowercase names without spaces. For existing Chrome use Default or Profile 1 as shown in chrome://version.",
-              "help_it": "Usa nomi brevi in minuscolo senza spazi. Per Chrome esistente inserisci Default o Profile 1 come indicato in chrome://version."
+              "help_en": "Dedicated Chrome uses separate data even if the name matches. To use your saved logins choose Existing Chrome and enter the profile name or its folder from chrome://version.",
+              "help_it": "Chrome dedicato crea un profilo separato anche se il nome è identico. Per ritrovare i tuoi accessi scegli Chrome esistente e indica il nome del profilo o la cartella da chrome://version."
             },
             {
               "key": "strict",
@@ -100,7 +100,9 @@
               "help_it": "Se disattivato, senza nome viene usato il predefinito.",
               "help_en": "When off, missing names use the default profile."
             }
-          ]
+          ],
+          "help_it": "Solo per Chrome esistente, installa Playwright Extension nel profilo che vuoi usare. Chrome dedicato, Chromium e Firefox funzionano senza estensione.",
+          "help_en": "Only Existing Chrome requires Playwright Extension. Install it in the Chrome profile you want to use. Dedicated Chrome, Chromium and Firefox work without it."
         }
       ]
     }

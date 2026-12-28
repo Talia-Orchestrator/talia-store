@@ -440,7 +440,11 @@ test('Browser Profiles ships a declarative stdio template with no configured acc
   assert.ok(template.description_it.includes('npm run setup'));
   assert.equal(item.minHostVersion, '0.26.4-alfa.1');
   assert.equal(template.form.version, 1);
-  assert.equal(template.form.groups[0].fields[0].type, 'rows');
+  const group = template.form.groups[0];
+  assert.match(group.help_it, /Solo per Chrome esistente.*Playwright Extension.*senza estensione/);
+  assert.match(group.help_en, /Only Existing Chrome requires Playwright Extension/);
+  assert.match(pkg.files['README.md'], /chromewebstore.google.com.*mmlmfjhmonkocbjadbfplnigmagldckm/);
+  assert.equal(group.fields[0].type, 'rows');
   assert.equal(template.command_hint, 'talia-browser-profiles');
   assert.deepEqual(template.args, []);
   assert.equal(template.fields, undefined);

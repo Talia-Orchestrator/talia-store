@@ -218,6 +218,7 @@
   </style>
   <main>
     <h1>Profili browser</h1>
+    <p>Solo per Chrome esistente, installa Playwright Extension nel profilo che vuoi usare. Chrome dedicato, Chromium e Firefox funzionano senza estensione.</p>
     <p>
       Usa il nome nelle istruzioni del progetto per aprire sempre lo stesso
       profilo.
@@ -262,7 +263,7 @@
         autocomplete="off"
       />
       <select aria-label="Browser">
-        <option value="dedicated">Chrome</option>
+        <option value="dedicated">Chrome dedicato</option>
         <option value="chromium">Chromium</option>
         <option value="firefox">Firefox</option>
         <option value="chrome">Chrome esistente</option>
@@ -299,8 +300,8 @@
       $("#note").textContent = [...rows.children].some(
         (r) => r.children[1].value === "chrome",
       )
-        ? "Per Chrome esistente installa Playwright Extension nel profilo scelto."
-        : "Scegli un profilo dedicato o scrivi un nuovo nome per crearlo al primo utilizzo.";
+        ? "Alla prima apertura autorizza la connessione in Chrome."
+        : "Un profilo dedicato resta separato da quello personale anche se il nome è identico.";
     }
     async function addRow(data = {}, preferred = false) {
       const row = $("#row").content.firstElementChild.cloneNode(true);

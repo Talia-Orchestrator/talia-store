@@ -35,7 +35,9 @@ export function policyFor(data) {
       throw Error("Il nome “" + alias + "” è già presente.");
     if (typeof name !== "string" || !name.trim() || name.trim() !== name)
       throw Error("Completa il profilo di “" + alias + "”.");
-    argumentsFor({ kind, name });
+    // I nomi visibili vengono risolti nella cartella locale prima dell’avvio.
+    if (kind !== "chrome" || name.length > 48 || /[\\/\x00-\x1f]/.test(name))
+      argumentsFor({ kind, name });
     const target = kind + ":" + name.normalize().toLowerCase();
     if (used.has(target))
       throw Error("Il profilo “" + name + "” è già associato a un nome.");
