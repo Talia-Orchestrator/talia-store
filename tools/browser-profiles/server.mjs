@@ -10,9 +10,9 @@ import {
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { argumentsFor, chooseProfile } from "./profiles.mjs";
+import { argumentsFor, chooseProfile, resolveChrome } from "./profiles.mjs";
 
-const identity = { name: "browser-profiles", version: "0.3.1" };
+const identity = { name: "browser-profiles", version: "0.3.2" };
 export async function connect(args) {
   const client = new Client(identity);
   try {
@@ -122,11 +122,12 @@ export async function start(pick = chooseProfile, base, policy) {
             "Scelta annullata. Non riprovare senza richiesta.",
             true,
           );
+        const resolved = await resolveChrome(selected);
         const workspace = await mkdtemp(join(tmpdir(), "talia-browser-"));
         const session = { workspace };
         sessions.set(key, session);
         session.active = await connect([
-          ...argumentsFor(selected, base),
+          ...argumentsFor(resolved, base),
           "--output-dir",
           workspace,
           "--no-webmcp",
