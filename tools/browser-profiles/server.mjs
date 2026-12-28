@@ -84,6 +84,11 @@ export async function start(pick = chooseProfile, base, policy) {
     sessions.delete(key);
     if (!session) return;
     try {
+      // Su Windows la chiusura del solo trasporto può lasciare il profilo bloccato.
+      if (session.managed && session.active) {
+        await session.active.callTool({ name: "browser_close", arguments: {} }, undefined,
+          { timeout: 10000 }).catch(() => {});
+      }
       await session.active?.close();
     } finally {
       await rm(session.workspace, { recursive: true, force: true });
@@ -123,7 +128,7 @@ export async function start(pick = chooseProfile, base, policy) {
             true,
           );
         const workspace = await mkdtemp(join(tmpdir(), "talia-browser-"));
-        const session = { workspace };
+        const session = { workspace, managed: selected.kind !== "chrome" };
         sessions.set(key, session);
         session.active = await connect([
           ...argumentsFor(selected, base),
