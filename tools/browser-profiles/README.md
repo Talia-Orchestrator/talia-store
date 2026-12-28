@@ -1,14 +1,14 @@
-# Browser Profiles MCP · programma locale 0.3.2
+# Browser Profiles MCP · programma locale 0.3.3
 
-Il connettore dello Store 0.3.2 configura il programma. Installa questo programma su ogni computer che deve aprire un browser. Richiede Node.js 22.16 o successivo e npm. Usa il terminale del desktop con lo stesso utente di Talia, senza sudo.
+Il connettore dello Store 0.3.3 configura il programma. Installa questo programma su ogni computer che deve aprire un browser. Richiede Node.js 22.16 o successivo e npm. Usa il terminale del desktop con lo stesso utente di Talia, senza sudo.
 
 ## Quando serve Playwright Extension?
 
 **Solo per Chrome esistente.** Se vuoi ritrovare gli accessi e le sessioni che hai già in Chrome, segui questi passaggi.
 
 1. In Chrome passa al profilo che vuoi usare. Apri la [pagina ufficiale di Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) e installa l’estensione in quel profilo. Ripeti per ogni profilo esistente che vuoi collegare.
-2. In Talia scegli **Chrome esistente** e inserisci il nome del profilo. In caso di nomi uguali apri `chrome://version` nel profilo desiderato e copia solo l’ultima parte del percorso del profilo, ad esempio `Profile 3`.
-3. Salva e connetti il programma. Alla prima azione nel browser, controlla il profilo e autorizza la connessione in Chrome se richiesto. Il collegamento del server MCP da solo non verifica l’estensione.
+2. In Talia scegli **Chrome esistente** e **lascia vuoto Profilo**. Salva e connetti il programma. Alla prima azione scegli il profilo nell’elenco locale. Ogni voce mostra la cartella e il nome visibile. Su Linux serve KDialog o Zenity. Annulla interrompe la richiesta senza aprire altri profili.
+3. Autorizza la connessione in Chrome se richiesto. La scelta vale per la sessione di quell’alias. Dopo la chiusura o la riconnessione potrai scegliere di nuovo. Per fissare il profilo anche dopo il riavvio, salva nel campo Profilo il nome o la cartella mostrata nell’elenco, ad esempio `Profile 3`.
 
 **Chrome dedicato, Chromium e Firefox funzionano senza estensione.** Usano profili separati. Assegnare lo stesso nome di un profilo personale non ne importa gli accessi.
 

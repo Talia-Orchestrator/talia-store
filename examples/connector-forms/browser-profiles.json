@@ -63,33 +63,29 @@
                 {
                   "key": "name",
                   "type": "text",
-                  "label_en": "Profile",
-                  "label_it": "Profilo",
-                  "required": true,
+                  "label_en": "Profile (optional)",
+                  "label_it": "Profilo (facoltativo)",
+                  "required": false,
                   "maxLength": 48
                 }
               ],
               "min": 1,
               "max": 24,
               "primary": "alias",
-              "unique": [
-                "kind",
-                "name"
-              ],
               "initial": {
                 "items": [
                   {
                     "alias": "talia",
                     "kind": "dedicated",
-                    "name": "Talia"
+                    "name": ""
                   }
                 ],
                 "default": "talia"
               },
               "add_en": "Add profile",
               "add_it": "Aggiungi profilo",
-              "help_en": "Dedicated Chrome uses separate data even if the name matches. To use your saved logins choose Existing Chrome and enter the profile name or its folder from chrome://version.",
-              "help_it": "Chrome dedicato crea un profilo separato anche se il nome è identico. Per ritrovare i tuoi accessi scegli Chrome esistente e indica il nome del profilo o la cartella da chrome://version."
+              "help_en": "For Existing Chrome leave Profile blank to choose from a list on first use. Enter a name or folder to always use the same profile. Other browsers use separate profiles and default to the project alias if left blank.",
+              "help_it": "Con Chrome esistente lascia vuoto Profilo per scegliere da un elenco alla prima azione. Per usare sempre lo stesso profilo indica il nome o la cartella. Gli altri browser usano profili separati e, se il campo è vuoto, usano il nome nel progetto."
             },
             {
               "key": "strict",

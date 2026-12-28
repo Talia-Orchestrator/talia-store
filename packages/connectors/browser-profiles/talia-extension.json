@@ -1,7 +1,7 @@
 {
   "id": "talia-connectors/chrome-profiles",
   "kind": "connector",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "minHostVersion": "0.26.4-alfa.1",
   "name": "Browser Profiles MCP",
   "description": "Chrome, Chromium and Firefox profiles on Linux and macOS. Only existing Chrome profiles require Playwright Extension.",

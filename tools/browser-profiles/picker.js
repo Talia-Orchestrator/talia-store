@@ -15,6 +15,13 @@ function run(items) {
           })
           .textReturned.trim() || "Talia"
       );
+    if (items[0] === "existing-chrome-picker") {
+      const result = app.chooseFromList(items.slice(3), {
+        withTitle: items[1], withPrompt: items[2],
+        okButtonName: "Usa profilo", cancelButtonName: "Annulla",
+      });
+      return result ? result[0] : "";
+    }
     const result = app.chooseFromList(items, {
       withTitle: "Browser Profiles MCP",
       withPrompt:

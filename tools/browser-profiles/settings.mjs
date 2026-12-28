@@ -26,20 +26,23 @@ export function policyFor(data) {
     throw Error("Aggiungi almeno un profilo.");
   const entries = new Map(),
     used = new Set();
-  for (const { alias, kind, name } of data.rows) {
+  for (const { alias, kind, name: input } of data.rows) {
     if (typeof alias !== "string" || !/^[a-z][a-z0-9_-]{0,39}$/.test(alias))
       throw Error(
         "Usa un nome breve in minuscolo, senza spazi. Inizia con una lettera.",
       );
     if (entries.has(alias))
       throw Error("Il nome “" + alias + "” è già presente.");
-    if (typeof name !== "string" || !name.trim() || name.trim() !== name)
+    const choose = kind === "chrome" && input === "";
+    const fallback = alias === "talia" && kind === "dedicated" ? "Talia" : alias;
+    const name = input === "" && kind !== "chrome" ? fallback : input;
+    if (!choose && (typeof name !== "string" || !name.trim() || name.trim() !== name))
       throw Error("Completa il profilo di “" + alias + "”.");
     // I nomi visibili vengono risolti nella cartella locale prima dell’avvio.
     if (kind !== "chrome" || name.length > 48 || /[\\/\x00-\x1f]/.test(name))
       argumentsFor({ kind, name });
     const target = kind + ":" + name.normalize().toLowerCase();
-    if (used.has(target))
+    if (!choose && used.has(target))
       throw Error("Il profilo “" + name + "” è già associato a un nome.");
     used.add(target);
     entries.set(alias, { kind, name });
@@ -70,7 +73,7 @@ export async function existingChrome() {
   const state = await readSettings(chromeState);
   return Object.entries(state?.profile?.info_cache ?? {})
     .filter(([id]) => /^(Default|Profile [0-9]+)$/.test(id))
-    .map(([id, p]) => ({ id, label: (p.name || "Chrome") + " · " + id }));
+    .map(([id, p]) => ({ id, label: id + " · " + String(p.name || "Chrome").replace(/[\r\n\t]/g, " ").trim() }));
 }
 export async function dedicatedNames() {
   const { readdir } = await import("node:fs/promises");

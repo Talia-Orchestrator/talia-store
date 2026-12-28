@@ -1,3 +1,4 @@
+import { chooseExisting } from "./choose-existing.mjs";
 import { displayEnv } from "./platform.mjs";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -12,7 +13,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { argumentsFor, chooseProfile, resolveChrome } from "./profiles.mjs";
 
-const identity = { name: "browser-profiles", version: "0.3.2" };
+const identity = { name: "browser-profiles", version: "0.3.3" };
 export async function connect(args) {
   const client = new Client(identity);
   try {
@@ -116,7 +117,9 @@ export async function start(pick = chooseProfile, base, policy) {
         );
       }
       if (!sessions.has(key)) {
-        const selected = configured ?? (await pick(extra.signal));
+        const selected = configured?.kind === "chrome" && configured.name === ""
+          ? await chooseExisting(key, extra.signal)
+          : configured ?? (await pick(extra.signal));
         if (!selected)
           return message(
             "Scelta annullata. Non riprovare senza richiesta.",
@@ -124,7 +127,11 @@ export async function start(pick = chooseProfile, base, policy) {
           );
         const resolved = await resolveChrome(selected);
         const workspace = await mkdtemp(join(tmpdir(), "talia-browser-"));
-        const session = { workspace };
+        if (resolved.kind === "chrome" && [...sessions.values()].some(s => s.chromeId === resolved.name)) {
+          await rm(workspace, { recursive: true, force: true });
+          return message("Profilo Chrome già in uso con un altro alias. Scegli un profilo diverso.", true);
+        }
+        const session = { workspace, chromeId: resolved.kind === "chrome" ? resolved.name : null };
         sessions.set(key, session);
         session.active = await connect([
           ...argumentsFor(resolved, base),
