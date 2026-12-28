@@ -4,7 +4,7 @@ Controlla Chrome, Chromium e Firefox tramite un server MCP locale. Il catalogo d
 
 ## Installazione
 
-Dal repository pubblico talia-store, nella cartella `tools/chrome-profiles`, esegui `npm ci --ignore-scripts` e poi `npx playwright install --no-shell chromium firefox`. Chromium gestito serve anche per la finestra di configurazione. Mantieni la cartella sul computer. Nello Store di Talia installa Browser Profiles MCP e indica il percorso completo di `talia-chrome-profiles` nella cartella preparata. L'avvio avviene quando connetti il server. Il primo comando di navigazione apre Chrome.
+Dal repository pubblico talia-store, nella cartella `tools/browser-profiles`, esegui `npm ci --ignore-scripts` e poi `npx playwright install --no-shell chromium firefox`. Chromium gestito serve anche per la finestra di configurazione. Mantieni la cartella sul computer. Nello Store di Talia installa Browser Profiles MCP e indica il percorso completo di `talia-browser-profiles` nella cartella preparata. L'avvio avviene quando connetti il server. Il primo comando di navigazione apre il browser del profilo scelto.
 
 ## Configurazione
 

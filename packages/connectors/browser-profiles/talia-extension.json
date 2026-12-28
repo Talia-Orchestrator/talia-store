@@ -1,7 +1,7 @@
 {
   "id": "talia-connectors/chrome-profiles",
   "kind": "connector",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "name": "Browser Profiles MCP",
   "description": "Control Chrome, Chromium and Firefox on macOS using named profiles. Requires the local Browser Profiles program.",
   "description_it": "Controlla Chrome, Chromium e Firefox su macOS con profili nominati. Richiede il programma locale Browser Profiles.",

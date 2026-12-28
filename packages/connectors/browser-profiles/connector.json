@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "template": {
+    "id": "talia-connectors/chrome-profiles",
+    "display_name": "Browser Profiles MCP",
+    "transport_kind": "stdio",
+    "description_en": "Choose the local talia-browser-profiles executable. Open Configura profili.command to add browsers and select a default profile.",
+    "description_it": "Scegli il programma locale talia-browser-profiles. Apri Configura profili.command per aggiungere i browser e scegliere il profilo predefinito.",
+    "documentation_url": "https://github.com/Talia-Orchestrator/talia-store/tree/main/packages/connectors/browser-profiles",
+    "command_hint": "talia-browser-profiles",
+    "args": []
+  }
+}

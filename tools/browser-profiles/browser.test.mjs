@@ -19,7 +19,7 @@ test("Percorsi e profili Chrome", () => {
 test("Importazione, scoperta e chiusura senza avvio", async () => {
   const client = new Client({ name: "test", version: "1" });
   const config = {
-    command: join(import.meta.dirname, "talia-chrome-profiles"),
+    command: join(import.meta.dirname, "talia-browser-profiles"),
     args: [],
   };
   await client.connect(new StdioClientTransport(config));

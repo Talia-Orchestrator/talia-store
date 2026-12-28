@@ -1,6 +1,6 @@
 # Creare connettori per Talia
 
-Per un servizio HTTP consulta [SDK v2 e distribuzione](connector-sdk-v2.md). Per un processo MCP locale parti dal [modello di Browser Profiles](../packages/connectors/chrome-profiles/connector.json). Il pacchetto dello Store descrive la configurazione. Il programma locale si installa separatamente e parte solo dopo la connessione esplicita.
+Per un servizio HTTP consulta [SDK v2 e distribuzione](connector-sdk-v2.md). Per un processo MCP locale parti dal [modello di Browser Profiles](../packages/connectors/browser-profiles/connector.json). Il pacchetto dello Store descrive la configurazione. Il programma locale si installa separatamente e parte solo dopo la connessione esplicita.
 
 ## Configurare più profili, account o ambienti
 
