@@ -7,21 +7,21 @@ Lo Store aggiorna il modulo di configurazione. Il programma che apre Chrome, Chr
 **Solo per Chrome esistente.** Se vuoi ritrovare gli accessi e le sessioni che hai già in Chrome, segui questi passaggi.
 
 1. In Chrome passa al profilo che vuoi usare. Apri la [pagina ufficiale di Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) e installa l’estensione in quel profilo. Ripeti per ogni profilo esistente che vuoi collegare.
-2. In Talia scegli **Chrome esistente** e inserisci il nome del profilo. In caso di nomi uguali apri `chrome://version` nel profilo desiderato e copia solo l’ultima parte del percorso del profilo, ad esempio `Profile 3`.
-3. Salva e connetti il programma. Alla prima azione nel browser, controlla il profilo e autorizza la connessione in Chrome se richiesto. Il collegamento del server MCP da solo non verifica l’estensione.
+2. In Talia scegli **Chrome esistente** e **lascia vuoto Profilo**. Salva e connetti il programma. Alla prima azione scegli il profilo nell’elenco locale. Ogni voce mostra la cartella e il nome visibile. Su Linux serve KDialog o Zenity. Annulla interrompe la richiesta senza aprire altri profili.
+3. Autorizza la connessione in Chrome se richiesto. La scelta vale per la sessione di quell’alias. Dopo la chiusura o la riconnessione potrai scegliere di nuovo. Per fissare il profilo anche dopo il riavvio, salva nel campo Profilo il nome o la cartella mostrata nell’elenco, ad esempio `Profile 3`.
 
 **Chrome dedicato, Chromium e Firefox funzionano senza estensione.** Usano profili separati. Assegnare lo stesso nome di un profilo personale non ne importa gli accessi.
 
-## Installazione e aggiornamento alla 0.3.2
+## Installazione e aggiornamento alla 0.3.3
 
-1. Scarica o aggiorna il [programma locale](https://github.com/Talia-Orchestrator/talia-store/tree/main/tools/browser-profiles) dal ramo main di talia-store. Conserva la cartella sul computer.
+1. Scarica o aggiorna il [programma locale](https://github.com/Talia-Orchestrator/talia-store/tree/main/tools/browser-profiles) dal ramo main di talia-store. Conserva la cartella sul computer. Per il selettore locale aggiorna sia il pacchetto sia il programma alla 0.3.3.
 2. Dal terminale del desktop, con lo stesso utente di Talia, entra in `tools/browser-profiles` ed esegui `npm run setup`. Il comando installa le dipendenze e verifica la connessione MCP senza aprire il browser. Su Linux ripetilo se cambi sessione grafica e il browser non si apre.
 3. Per Chromium e Firefox esegui anche `npx playwright install --no-shell chromium firefox`. Per Chrome usa Google Chrome installato sul computer.
 4. Se aggiorni da una versione precedente conserva gli alias e verifica il percorso del programma. Copia il percorso assoluto stampato dal setup sul computer in uso. Il percorso di un altro computer potrebbe essere diverso.
 
 ## Configurazione
 
-Nello Store aggiorna il pacchetto. In Connettori apri **Configura** o **Modifica** e indica il percorso del programma. Con **+ Aggiungi profilo** inserisci una riga, indica un nome breve come social, scegli il browser e scrivi il nome del profilo. Il nome breve inizia con una lettera minuscola e può contenere fino a 40 caratteri tra lettere minuscole, numeri, trattini e underscore. Il profilo dedicato può contenere anche spazi e maiuscole, fino a 48 caratteri.
+Nello Store aggiorna il pacchetto. In Connettori apri **Configura** o **Modifica** e indica il percorso del programma. Con **+ Aggiungi profilo** inserisci una riga, indica un nome breve come social, scegli il browser e lascia vuoto il profilo per usare la selezione automatica prevista per quel browser. Il nome breve inizia con una lettera minuscola e può contenere fino a 40 caratteri tra lettere minuscole, numeri, trattini e underscore. Il profilo dedicato può contenere anche spazi e maiuscole, fino a 48 caratteri.
 
 - **Chrome dedicato** usa Google Chrome installato con un profilo dedicato.
 - **Chrome esistente** richiede [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm).

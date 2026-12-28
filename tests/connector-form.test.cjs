@@ -101,3 +101,12 @@ test('ZIP riproducibile con soli riferimenti ai segreti e trasporto validato', (
     assert.throws(() => buildZip({ ...demo, template: { ...demo.template, ...patch } }));
   }
 });
+test('Chrome esistente senza nome usa la scelta locale, anche per più alias', async () => {
+  const { fromHost } = await import('../tools/browser-profiles/host-form.mjs');
+  const { policyFor } = await import('../tools/browser-profiles/settings.mjs');
+  const items = ['lavoro', 'casa'].map(alias => ({ alias, kind: 'chrome', name: '' }));
+  const data = normalize(demo.template.form, { profiles: {items, default:'lavoro'}, strict:false });
+  assert.deepEqual(policyFor(fromHost(JSON.stringify(data))).resolve().profile, {kind:'chrome',name:''});
+  const initial = demo.template.form.groups[0].fields[0].initial;
+  assert.equal(policyFor(fromHost(JSON.stringify({profiles:initial,strict:false}))).resolve().profile.name,'Talia');
+});

@@ -55,3 +55,15 @@ test("Un nome Chrome esistente seleziona la cartella esatta senza creare un prof
     assert.equal((await resolveChrome({...profile,name:"Profile 3"},file)).name,"Profile 3");
   } finally { await rm(dir,{recursive:true,force:true}); }
 });
+
+import { chooseExisting } from "./choose-existing.mjs";
+test("Selettore locale, annullamento, errore riservato e nessun ripiego", async () => {
+  const list = async () => [{ id: "Default", label: "Privato" }, { id: "Profile 3", label: "Lavoro" }];
+  const select = ask => chooseExisting("social", undefined, list, ask);
+  const choice = await select(items => items[1].id);
+  assert.deepEqual(argumentsFor(choice), ["--extension", "--profile-dir-name", "Profile 3"]);
+  assert.equal(await select(() => null), null);
+  await assert.rejects(select(() => "Profile 5"), /non disponibile/);
+  await assert.rejects(select(() => { throw Error("Privato"); }), error => !error.message.includes("Privato"));
+  await assert.rejects(chooseExisting("test", undefined, async () => []), /Nessun profilo/);
+});

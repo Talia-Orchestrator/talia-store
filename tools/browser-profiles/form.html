@@ -318,7 +318,7 @@
         field.setAttribute("aria-label", "Profilo");
         cell.append(field);
         if (existing) {
-          field.add(new Option("Scegli profilo", ""));
+          field.add(new Option("Scegli alla prima azione", ""));
           try {
             for (const { id, label } of await window.loadChrome())
               field.add(new Option(label, id));
