@@ -80,8 +80,15 @@ function validateFields(fields, rows, seen) {
         }
       continue;
     }
-    if (!keys(field, [...labels, 'type', 'key', 'required', 'options', 'initial', 'min', 'max', 'maxLength']))
+    if (!keys(field, [...labels, 'type', 'key', 'required', 'options', 'initial', 'min', 'max', 'maxLength', 'choices']))
       invalid();
+    if (Object.hasOwn(field, 'choices')) {
+      const rule = field.choices;
+      if (!rows || field.type !== 'text' || !keys(rule, ['provider', 'key', 'value']) ||
+          rule.provider !== 'chromeProfiles' || !keyName(rule.key) || !clean(rule.value, 80)) invalid();
+      const parent = fields.find(f => f?.key === rule.key && f.type === 'select');
+      if (!Array.isArray(parent?.options) || !parent.options.some(o => o?.value === rule.value)) invalid();
+    }
     if (!['text', 'slug', 'number', 'select', 'boolean', 'url', 'path', 'multiselect'].includes(field.type))
       invalid();
     if (field.required !== undefined && typeof field.required !== 'boolean') invalid();

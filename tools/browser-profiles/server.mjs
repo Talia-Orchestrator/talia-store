@@ -13,7 +13,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { argumentsFor, chooseProfile, resolveChrome } from "./profiles.mjs";
 
-const identity = { name: "browser-profiles", version: "0.3.3" };
+const identity = { name: "browser-profiles", version: "0.3.4" };
 export async function connect(args) {
   const client = new Client(identity);
   try {

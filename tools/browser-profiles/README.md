@@ -1,14 +1,14 @@
-# Browser Profiles MCP · programma locale 0.3.3
+# Browser Profiles MCP · programma locale 0.3.4
 
-Il connettore dello Store 0.3.3 configura il programma. Installa questo programma su ogni computer che deve aprire un browser. Richiede Node.js 22.16 o successivo e npm. Usa il terminale del desktop con lo stesso utente di Talia, senza sudo.
+Il connettore dello Store 0.3.4 configura il programma. Installa questo programma su ogni computer che deve aprire un browser. Richiede Node.js 22.16 o successivo e npm. Usa il terminale del desktop con lo stesso utente di Talia, senza sudo.
 
 ## Quando serve Playwright Extension?
 
 **Solo per Chrome esistente.** Se vuoi ritrovare gli accessi e le sessioni che hai già in Chrome, segui questi passaggi.
 
 1. In Chrome passa al profilo che vuoi usare. Apri la [pagina ufficiale di Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) e installa l’estensione in quel profilo. Ripeti per ogni profilo esistente che vuoi collegare.
-2. In Talia scegli **Chrome esistente** e **lascia vuoto Profilo**. Salva e connetti il programma. Alla prima azione scegli il profilo nell’elenco locale. Ogni voce mostra la cartella e il nome visibile. Su Linux serve KDialog o Zenity. Annulla interrompe la richiesta senza aprire altri profili.
-3. Autorizza la connessione in Chrome se richiesto. La scelta vale per la sessione di quell’alias. Dopo la chiusura o la riconnessione potrai scegliere di nuovo. Per fissare il profilo anche dopo il riavvio, salva nel campo Profilo il nome o la cartella mostrata nell’elenco, ad esempio `Profile 3`.
+2. In Talia scegli **Chrome esistente**. Nel menu **Profilo** seleziona il nome e la cartella, ad esempio “Lavoro · Profile 3”. Talia legge solo i nomi e gli identificativi locali da Chrome. Salva e riconnetti per riutilizzare la scelta. Il nome nel progetto rimane l’alias da usare in chat.
+3. Per decidere a ogni sessione scegli **Scegli alla prima azione**. Per questa opzione su Linux serve KDialog o Zenity. Se il profilo non compare, verifica che sia disponibile su questo computer e riapri Modifica. Autorizza la connessione in Chrome solo nel profilo previsto.
 
 **Chrome dedicato, Chromium e Firefox funzionano senza estensione.** Usano profili separati. Assegnare lo stesso nome di un profilo personale non ne importa gli accessi.
 

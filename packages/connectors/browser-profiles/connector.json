@@ -66,7 +66,12 @@
                   "label_en": "Profile (optional)",
                   "label_it": "Profilo (facoltativo)",
                   "required": false,
-                  "maxLength": 48
+                  "maxLength": 48,
+                  "choices": {
+                    "provider": "chromeProfiles",
+                    "key": "kind",
+                    "value": "chrome"
+                  }
                 }
               ],
               "min": 1,
@@ -84,8 +89,8 @@
               },
               "add_en": "Add profile",
               "add_it": "Aggiungi profilo",
-              "help_en": "For Existing Chrome leave Profile blank to choose from a list on first use. Enter a name or folder to always use the same profile. Other browsers use separate profiles and default to the project alias if left blank.",
-              "help_it": "Con Chrome esistente lascia vuoto Profilo per scegliere da un elenco alla prima azione. Per usare sempre lo stesso profilo indica il nome o la cartella. Gli altri browser usano profili separati e, se il campo è vuoto, usano il nome nel progetto."
+              "help_en": "For Existing Chrome select a profile from the menu or choose on first use. Dedicated Chrome, Chromium and Firefox use separate profiles.",
+              "help_it": "Con Chrome esistente seleziona un profilo dal menu o scegli alla prima azione. Chrome dedicato, Chromium e Firefox usano profili separati."
             },
             {
               "key": "strict",

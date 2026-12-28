@@ -39,3 +39,9 @@ Per le credenziali usa campi separati in `template.fields` con input secret e de
 Aggiungi campi con chiavi stabili e valori iniziali compatibili. Il client verifica i dati salvati con lo schema installato. Una modifica incompatibile richiede migrazione o ripristino esplicito. Mantieni disponibile il programma precedente e prova il ripristino prima di distribuire modifiche. I profili esterni del programma non vengono importati implicitamente. Browser Profiles usa il modulo dell'istanza se presente e conserva il configuratore esterno per i client precedenti. Per il modulo integrato serve il programma 0.3.0 o successivo.
 
 Un nuovo servizio, una diversa autenticazione gestita dal programma, operazioni MCP e combinazioni dei controlli esistenti si possono distribuire separatamente. Una nuova autorizzazione del desktop, un nuovo trasporto, una nuova interazione nativa o un controllo assente richiedono una valutazione dell'host. Il modulo non carica codice remoto e non assicura l'identità di un progetto.
+
+## Opzioni locali condizionali
+
+Da Alfa 0.26.4-alfa.2 una colonna di testo può dichiarare `"choices": {"provider":"chromeProfiles","key":"kind","value":"chrome"}`. Il campo diventa un menu quando la colonna select indicata nella stessa riga ha quel valore. Il catalogo richiede almeno questa versione per i moduli che usano choices.
+
+Il provider integrato chromeProfiles restituisce nome visibile e cartella del profilo Google Chrome locale. Il pacchetto riceve solo il valore scelto alla connessione. Non sono ammessi comandi, URL, percorsi o callback. Il valore vuoto conserva la scelta alla prima azione per Browser Profiles. La lista è temporanea e viene riletta riaprendo la finestra. Un nuovo provider privilegiato richiede revisione dell’host.
