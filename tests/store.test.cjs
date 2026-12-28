@@ -436,9 +436,13 @@ test('Browser Profiles ships a declarative stdio template with no configured acc
   const { template } = JSON.parse(pkg.files['connector.json']);
   assert.equal(template.id, item.id);
   assert.equal(template.transport_kind, 'stdio');
-  assert.equal(template.command_hint, 'talia-chrome-profiles');
+  assert.equal(template.command_hint, 'talia-browser-profiles');
   assert.deepEqual(template.args, []);
   assert.equal(template.fields, undefined);
-  assert.equal(template.display_name, 'Browser Profiles');
+  assert.equal(template.display_name, item.name);
+  assert.ok(template.documentation_url.endsWith('/packages/connectors/browser-profiles'));
+  const bin = path.join(root, 'tools/browser-profiles', template.command_hint);
+  fs.accessSync(bin, fs.constants.X_OK);
+  assert.equal(fs.realpathSync(path.join(root, 'tools/chrome-profiles/talia-chrome-profiles')), fs.realpathSync(bin));
   assert.ok(!Object.keys(pkg.files).some(name => /\.(m?js|sh)$/.test(name)));
 });

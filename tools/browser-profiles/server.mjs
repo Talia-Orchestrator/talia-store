@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { argumentsFor, chooseProfile } from "./profiles.mjs";
 
-const identity = { name: "chrome-profiles", version: "0.2.0" };
+const identity = { name: "browser-profiles", version: "0.2.1" };
 export async function connect(args) {
   const client = new Client(identity);
   try {
@@ -36,7 +36,7 @@ const message = (text, isError = false) => ({
 });
 export async function start(pick = chooseProfile, base, policy) {
   const server = new Server(identity, { capabilities: { tools: {} } });
-  // La scoperta degli strumenti non deve aprire Chrome.
+  // La scoperta degli strumenti non deve aprire il browser.
   const discovery = await connect([]);
   const { tools } = await discovery
     .listTools()

@@ -7,7 +7,7 @@ function run(items) {
       return (
         app
           .displayDialog("Nome del profilo dedicato (vuoto per Talia)", {
-            withTitle: "Chrome per Talia",
+            withTitle: "Browser Profiles MCP",
             defaultAnswer: "",
             buttons: ["Annulla", "Crea"],
             cancelButton: "Annulla",
@@ -16,7 +16,7 @@ function run(items) {
           .textReturned.trim() || "Talia"
       );
     const result = app.chooseFromList(items, {
-      withTitle: "Chrome per Talia",
+      withTitle: "Browser Profiles MCP",
       withPrompt:
         "Quale profilo autorizzi per questa sessione MCP? Le chat che usano il connettore condividono la sessione.",
       defaultItems: [items[0]],
