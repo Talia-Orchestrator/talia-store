@@ -35,3 +35,23 @@ test("Linux usa i percorsi utente e inoltra solo la sessione grafica", () => {
   assert.deepEqual(displayEnv("linux", { ...session, TOKEN: "secret", TALIA_MCP_FORM_V1: "{}" }), session);
   assert.deepEqual(displayEnv("darwin", session), {});
 });
+
+import { resolveChrome, argumentsFor } from "./profiles.mjs";
+import { policyFor } from "./settings.mjs";
+test("Un nome Chrome esistente seleziona la cartella esatta senza creare un profilo dedicato", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "state-"));
+  const file = join(dir, "Local State");
+  const info_cache = { Default: {name: "Privato"}, "Profile 3": {name: "Lavoro"} };
+  const save = () => writeFile(file, JSON.stringify({profile:{ info_cache }}));
+  try {
+    await save();
+    const policy = policyFor({rows:[{alias:"social",kind:"chrome",name:"lavoro"}],preferred:"social",strict:false});
+    const {profile} = policy.resolve("social");
+    assert.deepEqual(argumentsFor(await resolveChrome(profile,file)), ["--extension","--profile-dir-name","Profile 3"]);
+    await assert.rejects(resolveChrome({...profile,name:"Profile 9"},file), /assente/);
+    info_cache.Default.name = "Lavoro";
+    await save();
+    await assert.rejects(resolveChrome(profile,file), /ambiguo/);
+    assert.equal((await resolveChrome({...profile,name:"Profile 3"},file)).name,"Profile 3");
+  } finally { await rm(dir,{recursive:true,force:true}); }
+});

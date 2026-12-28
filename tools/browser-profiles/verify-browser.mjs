@@ -30,12 +30,21 @@ try {
       console.log(process.platform, kind, client.getServerVersion(), (await client.listTools()).tools.length);
       const result = await client.callTool({ name: "browser_navigate",
         arguments: { url: "http://127.0.0.1:" + server.address().port } });
+      if (result.isError) console.error(JSON.stringify(result.content).slice(0, 1600));
       assert.match(JSON.stringify(result.content), /Test Talia OK/);
-      await client.callTool({ name: "browser_close", arguments: {} });
+      console.log("Navigazione verificata", kind);
+      const closed = await client.callTool({ name: "browser_close", arguments: {} });
+      assert.ok(!closed.isError);
     } finally {
       await client.close();
       const args = argumentsFor(profile);
-      await rm(args[args.indexOf("--user-data-dir") + 1], { recursive: true, force: true, maxRetries: 6 });
+      const root = args[args.indexOf("--user-data-dir") + 1];
+      try {
+        await rm(root, { recursive: true, force: true, maxRetries: 6 });
+      } catch (error) {
+        console.error(kind, error.code);
+        process.exitCode = 1;
+      }
     }
   }
 } finally {
