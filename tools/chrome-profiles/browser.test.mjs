@@ -93,7 +93,7 @@ test("Predefinito, nomi, estensione e rifiuto configurazioni ambigue", () => {
 test("MCP con due profili contemporanei, nessun ripiego e riapertura", async () => {
   const root = await mkdtemp(join(tmpdir(), "chrome-alias-"));
   const client = new Client({ name: "test", version: "1" });
-  const source = `import {start} from './server.mjs';import {profilePolicy} from './aliases.mjs';await start(undefined,${JSON.stringify(root)},profilePolicy('social=Social;work=Work'))`;
+  const source = `import {start} from './server.mjs';import {policyFor} from './settings.mjs';await start(undefined,${JSON.stringify(root)},policyFor({rows:[{alias:'social',name:'Social',kind:'chromium'},{alias:'work',name:'Work',kind:'firefox'}],strict:true,preferred:'social'}))`;
   try {
     await client.connect(
       new StdioClientTransport({
@@ -132,11 +132,95 @@ test("MCP con due profili contemporanei, nessun ripiego e riapertura", async () 
       await call("browser_tabs", "social", { action: "list" }),
       /#social/,
     );
-    await access(join(root, "Social", "Default"));
-    await access(join(root, "Work", "Default"));
+    await access(join(root, ".managed", "chromium", "Social", "Default"));
+    await access(join(root, ".managed", "firefox", "Work", "prefs.js"));
     await call("browser_close", "social");
   } finally {
     await client.close();
     await rm(root, { recursive: true, force: true, maxRetries: 5 });
+  }
+});
+import { policyFor, readSettings, saveSettings } from "./settings.mjs";
+import { chromium } from "playwright";
+test("Modulo con righe, scelta predefinita, rimozione e salvataggio", async () => {
+  const root = await mkdtemp(join(tmpdir(), "browser-form-")),
+    file = join(root, "config.json");
+  const browser = await chromium.launch({
+    executablePath: chromium.executablePath(),
+  });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 946, height: 610 },
+      deviceScaleFactor: 1.5,
+    });
+    await page.setContent(await readFile("form.html", "utf8"));
+    await page.exposeFunction("saveProfiles", async (data) => {
+      try {
+        await saveSettings(data, file);
+        return "";
+      } catch (e) {
+        return e.message;
+      }
+    });
+    await page.exposeFunction("loadChrome", () => [
+      { id: "Profile 2", label: "Esempio" },
+    ]);
+    await page.evaluate(() =>
+      window.render(
+        {
+          rows: [{ alias: "talia", kind: "dedicated", name: "Talia" }],
+          preferred: "talia",
+          strict: false,
+        },
+        {},
+      ),
+    );
+    for (const [alias, kind, name] of [
+      ["social", "chromium", "Tra le Righe"],
+      ["lavoro", "firefox", "Lavoro"],
+      ["extra", "chrome", "Profile 2"],
+    ]) {
+      await page.click("#add");
+      const row = page.locator("#rows .grid").last();
+      await row.locator("input").first().fill(alias);
+      await row.locator("select").first().selectOption(kind);
+      const target = row.locator('[aria-label="Profilo"]');
+      if (kind === "chrome") await target.selectOption(name);
+      else await target.fill(name);
+    }
+    await page.locator(".remove").last().click();
+    await page.locator("input[type=radio]").nth(1).click();
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => document.activeElement.blur());
+    assert.match(await page.locator("#hint").textContent(), /social/);
+    if (process.env.PREVIEW_FILE)
+      await page.screenshot({ path: process.env.PREVIEW_FILE, fullPage: true });
+    await page.evaluate(() => {
+      const save = window.saveProfiles;
+      window.saveCount = 0;
+      window.saveProfiles = async (data) => {
+        const message = await save(data);
+        window.saveCount++;
+        return message;
+      };
+    });
+    await page.click("#save");
+    await page.waitForSelector('#status:text("Profili salvati")');
+    const data = await readSettings(file);
+    assert.equal(policyFor(data).resolve().profile.name, "Tra le Righe");
+    assert.equal(data.rows.length, 3);
+    await page.click("#strict");
+    await page.click("#save");
+    await page.waitForFunction(() => document.querySelector("#strict").checked);
+    await page.waitForFunction(() => window.saveCount === 2);
+    const awaited = await readSettings(file);
+    assert.equal(awaited.strict, true);
+    assert.throws(() => policyFor(awaited).resolve());
+    assert.throws(() =>
+      policyFor({ ...data, rows: [...data.rows, data.rows[0]] }),
+    );
+  } finally {
+    await browser.close();
+    await rm(root, { recursive: true, force: true });
   }
 });

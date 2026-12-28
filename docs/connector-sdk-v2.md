@@ -1,4 +1,6 @@
 # SDK HTTP v2 ed edizioni dello Store
+Per profili, account e ambienti multipli segui le [regole di configurazione dei connettori](creare-connettori.md).
+
 
 ## Preparare un connettore
 

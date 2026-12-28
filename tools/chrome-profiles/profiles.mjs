@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { homedir } from "node:os";
@@ -13,6 +14,18 @@ export function argumentsFor(profile, base = root) {
     /^(Default|Profile [0-9]+)$/.test(profile.name)
   )
     return ["--extension", "--profile-dir-name", profile.name];
+  if (["chromium", "firefox"].includes(profile.kind) && valid(profile.name)) {
+    const executable = "/Applications/Chromium.app/Contents/MacOS/Chromium";
+    const args = [
+      "--browser",
+      profile.kind,
+      "--user-data-dir",
+      join(base, ".managed", profile.kind, profile.name),
+    ];
+    if (profile.kind === "chromium" && existsSync(executable))
+      args.push("--executable-path", executable);
+    return args;
+  }
   if (profile.kind === "dedicated" && valid(profile.name))
     return ["--browser", "chrome", "--user-data-dir", join(base, profile.name)];
   throw Error("Profilo non valido");

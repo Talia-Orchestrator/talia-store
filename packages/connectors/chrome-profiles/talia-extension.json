@@ -1,10 +1,10 @@
 {
   "id": "talia-connectors/chrome-profiles",
   "kind": "connector",
-  "version": "0.1.0",
-  "name": "Chrome Profiles MCP",
-  "description": "Control Chrome on macOS with a dedicated profile or an existing profile via Playwright Extension. Requires a separate local bridge.",
-  "description_it": "Controlla Chrome su macOS con un profilo dedicato o uno esistente tramite Playwright Extension. Richiede il programma locale separato.",
+  "version": "0.2.0",
+  "name": "Browser Profiles MCP",
+  "description": "Control Chrome, Chromium and Firefox on macOS using named profiles. Requires the local Browser Profiles program.",
+  "description_it": "Controlla Chrome, Chromium e Firefox su macOS con profili nominati. Richiede il programma locale Browser Profiles.",
   "publisher": "talia-connectors",
   "license": "MIT"
 }

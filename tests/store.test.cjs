@@ -429,7 +429,7 @@ test('Confluence SDK preserves the published space operations without account po
   assert.deepEqual(manifest, require('../packages/connectors/atlassian-confluence/connector.json').independent_connector);
 });
 
-test('Chrome Profiles ships a declarative stdio template with no configured accounts', () => {
+test('Browser Profiles ships a declarative stdio template with no configured accounts', () => {
   const item = catalog.packages.find(pkg => pkg.id === 'talia-connectors/chrome-profiles');
   assert.ok(item);
   const pkg = JSON.parse(fs.readFileSync(path.join(root, item.artifact.url), 'utf8')).packages[0];
@@ -438,7 +438,7 @@ test('Chrome Profiles ships a declarative stdio template with no configured acco
   assert.equal(template.transport_kind, 'stdio');
   assert.equal(template.command_hint, 'talia-chrome-profiles');
   assert.deepEqual(template.args, []);
-  assert.deepEqual(template.fields.map(f => f.env), ['TALIA_CHROME_PROFILES', 'TALIA_CHROME_DEFAULT', 'TALIA_CHROME_REQUIRED']);
-  assert.ok(template.fields.every(f => !f.required && f.input === 'text'));
+  assert.equal(template.fields, undefined);
+  assert.equal(template.display_name, 'Browser Profiles');
   assert.ok(!Object.keys(pkg.files).some(name => /\.(m?js|sh)$/.test(name)));
 });

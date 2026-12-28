@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { argumentsFor, chooseProfile } from "./profiles.mjs";
 
-const identity = { name: "chrome-profiles", version: "0.1.0" };
+const identity = { name: "chrome-profiles", version: "0.2.0" };
 export async function connect(args) {
   const client = new Client(identity);
   try {
