@@ -1,0 +1,28 @@
+name: Browser Profiles Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/browser_profiles_windows]
+    paths:
+      - 'tools/browser-profiles/**'
+      - '.github/workflows/browser-profiles-windows.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: tools/browser-profiles
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run setup
+      - run: node install-launcher.mjs
+      - run: npx playwright install --no-shell chromium firefox
+      - run: node verify-browser.mjs

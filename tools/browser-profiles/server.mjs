@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { argumentsFor, chooseProfile } from "./profiles.mjs";
 
-const identity = { name: "browser-profiles", version: "0.3.1" };
+const identity = { name: "browser-profiles", version: "0.3.2" };
 export async function connect(args) {
   const client = new Client(identity);
   try {
