@@ -31,8 +31,14 @@ test('Una definizione per profili e una per team senza adattatori nel packer', (
       save();
       assert.equal(buildCatalogV3([tmp]).artifacts.length, 1);
       const { assertFormSupport } = require('../scripts/discovery-publish-gate.cjs');
+      assert.throws(() => assertFormSupport([tmp], null), /versione host/);
+      manifest.minHostVersion = '0.26.3';
+      save();
       assert.throws(() => assertFormSupport([tmp]), /versione host/);
-      assert.doesNotThrow(() => assertFormSupport([tmp], '98.0.0'));
+      manifest.minHostVersion = '0.26.4-alfa.1';
+      save();
+      assert.doesNotThrow(() => assertFormSupport([tmp]));
+      assert.throws(() => assertFormSupport([tmp], '98.0.0'), /versione host/);
     }
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });

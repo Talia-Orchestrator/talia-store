@@ -100,7 +100,7 @@ function assertDiscoveryPublishable(packageDirectories, supportVersion = HOST_DI
   }
 }
 
-const FORM_HOST_VERSION = null;
+const FORM_HOST_VERSION = '0.26.4-alfa.1';
 function assertFormSupport(directories, minimum = FORM_HOST_VERSION) {
   for (const dir of directories) {
     const file = path.join(dir,'connector.json');

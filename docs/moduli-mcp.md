@@ -1,6 +1,6 @@
 # Moduli MCP per lo Store e per gli ZIP
 
-Questo contratto è in prova. Il catalogo pubblico continua a servire la configurazione precedente finché non è disponibile una versione compatibile del desktop.
+Questo contratto è in prova. Browser Profiles MCP 0.3.0 richiede almeno Talia 0.26.4-alfa.1, disponibile da sorgente sul ramo Alfa.
 
 ## Preparare un connettore
 
@@ -8,7 +8,7 @@ Questo contratto è in prova. Il catalogo pubblico continua a servire la configu
 2. Implementa un server MCP locale che legga la variabile di ambiente `TALIA_MCP_FORM_V1` all'avvio. Se è presente ma non valida, interrompi la connessione. Se manca, gestisci esplicitamente le configurazioni precedenti. Il server convalida anche i vincoli specifici del servizio. Non stampare la variabile o le credenziali.
 3. Per la prova locale usa Node.js 22.16 o successivo ed esegui `node tools/connector-form-zip.cjs examples/connector-forms/browser-profiles.json prova.zip`. Lo ZIP contiene solo connector.json nel formato pubblico SDK. Controlla contenuto, comando e argomenti prima della condivisione. Installa separatamente il server.
 4. Su un desktop compatibile importa lo ZIP. Prova il salvataggio, chiudi e riapri Modifica, poi connetti il server. Controlla le azioni disponibili. Prova due istanze, un nome duplicato, un profilo sconosciuto, un cambio di account e una versione incompatibile.
-5. Per lo Store prepara nella cartella del pacchetto connector.json, talia-extension.json, README.md, LICENSE e NOTICE. Indica una minHostVersion verificata. Segui la [procedura di pubblicazione](store-update-runbook.md). Il controllo in scripts/discovery-publish-gate.cjs impedisce di pubblicare form v1 prima della prima release desktop compatibile. Quando la versione minima è confermata, impostare una sola volta FORM_HOST_VERSION. I pacchetti compatibili successivi usano lo stesso contratto.
+5. Per lo Store prepara nella cartella del pacchetto connector.json, talia-extension.json, README.md, LICENSE e NOTICE. Indica una minHostVersion verificata. Segui la [procedura di pubblicazione](store-update-runbook.md). Il controllo in scripts/discovery-publish-gate.cjs richiede per form v1 almeno la versione 0.26.4-alfa.1. I pacchetti compatibili successivi usano lo stesso contratto.
 
 ## Contratto
 
