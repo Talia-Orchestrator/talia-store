@@ -1,5 +1,7 @@
 import { readSettings, policyFor } from "./settings.mjs";
-const saved = await readSettings();
+import { fromHost } from "./host-form.mjs";
+const host = process.env.TALIA_MCP_FORM_V1;
+const saved = host === undefined ? await readSettings() : fromHost(host);
 import { start } from "./server.mjs";
 import { profilePolicy } from "./aliases.mjs";
 const policy = saved

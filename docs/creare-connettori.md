@@ -13,7 +13,7 @@ Quando un valore può ripetersi, usa **+ Aggiungi** seguito dal nome dell'elemen
 - Non includere account reali, percorsi locali o credenziali nel pacchetto. Il modello riceve solo i nomi autorizzati. Verifica di nuovo il nome sul server a ogni operazione, anche quando chiudi una sessione.
 - Un nome nelle istruzioni di progetto facilita la selezione. Per garantire l'isolamento tra progetti serve anche verificare l'identità del chiamante e i relativi permessi.
 
-Il modulo generico dello Store non supporta righe ripetibili. Per MCP locale implementale nel configuratore separato del programma. Lascia nel modello dello Store il percorso dell'eseguibile e il collegamento alla guida. Evita di inventare tipi di campo che il client non riconosce.
+Per i client che supportano i [moduli MCP versionati](moduli-mcp.md) usa un solo modello per configurazione e modifica. Per i client precedenti mantieni il configuratore esterno, se necessario. Verifica la compatibilità prima di pubblicare il nuovo pacchetto.
 
 ## Verifiche prima della pubblicazione
 

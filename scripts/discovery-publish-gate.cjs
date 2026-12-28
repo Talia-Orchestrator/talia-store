@@ -69,6 +69,8 @@ function discoveryPackages(packageDirectories) {
  * il contratto; parametrizzato per i test senza toccare la costante reale.
  */
 function assertDiscoveryPublishable(packageDirectories, supportVersion = HOST_DISCOVERY_SUPPORT_VERSION) {
+  // Un solo minimo verificato per l'intera famiglia di moduli, mai per singolo connettore.
+  assertFormSupport(packageDirectories);
   const withDiscovery = discoveryPackages(packageDirectories);
   if (!withDiscovery.length) return;
   if (supportVersion === null) {
@@ -98,4 +100,16 @@ function assertDiscoveryPublishable(packageDirectories, supportVersion = HOST_DI
   }
 }
 
-module.exports = { HOST_DISCOVERY_SUPPORT_VERSION, assertDiscoveryPublishable, discoveryPackages, compareSemver };
+const FORM_HOST_VERSION = '0.26.4-alfa.1';
+function assertFormSupport(directories, minimum = FORM_HOST_VERSION) {
+  for (const dir of directories) {
+    const file = path.join(dir,'connector.json');
+    if (!fs.existsSync(file)) continue;
+    const template = JSON.parse(fs.readFileSync(file, 'utf8')).template;
+    if (!template?.form) continue;
+    const manifest = JSON.parse(fs.readFileSync(path.join(dir,'talia-extension.json'), 'utf8'));
+    const cmp = minimum && compareSemver(manifest.minHostVersion, minimum);
+    if (cmp !== 0 && cmp !== 1) throw Error(template.id + ': manca una versione host verificata per form v1');
+  }
+}
+module.exports = { assertFormSupport, HOST_DISCOVERY_SUPPORT_VERSION, assertDiscoveryPublishable, discoveryPackages, compareSemver };
