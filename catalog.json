@@ -866,6 +866,22 @@
       }
     },
     {
+      "id": "talia-connectors/chrome-profiles",
+      "kind": "connector",
+      "version": "0.2.0",
+      "name": "Browser Profiles MCP",
+      "description": "Control Chrome, Chromium and Firefox on macOS using named profiles. Requires the local Browser Profiles program.",
+      "publisher": "talia-connectors",
+      "license": "MIT",
+      "digest": "sha256:8d6adf1ee66992b05dcae0e6780e5e16c761f6893da727346f58962ce91e5a8b",
+      "description_it": "Controlla Chrome, Chromium e Firefox su macOS con profili nominati. Richiede il programma locale Browser Profiles.",
+      "artifact": {
+        "url": "artifacts/talia-connectors-chrome-profiles-0.2.0.json",
+        "sha256": "sha256:526b5acf437c17af5a6766a4bef3b51be5bdaab47527c12438c83ca69ec58239",
+        "size": 6083
+      }
+    },
+    {
       "id": "talia-connectors/excel",
       "kind": "connector",
       "version": "1.0.0",

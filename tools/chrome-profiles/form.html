@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="it">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'"
+  />
+  <title>Profili browser · Talia</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 40px 30px;
+      background: #f4f5f8;
+      color: #20232d;
+      font:
+        14px -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+      --accent: #5045d8;
+      accent-color: var(--accent);
+    }
+    main {
+      max-width: 866px;
+      margin: auto;
+    }
+    h1 {
+      font-size: 28px;
+      letter-spacing: -0.7px;
+      margin: 0 0 7px;
+    }
+    p,
+    small {
+      color: #626672;
+      line-height: 1.55;
+      margin: 0;
+    }
+    section {
+      border: 1px solid #dedfe5;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 2px 6px #24253e05;
+      margin-top: 22px;
+      overflow: hidden;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.04fr 1.5fr 88px 32px;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 20px;
+      border-bottom: 1px solid #edeef2;
+    }
+    .heading {
+      font-size: 12px;
+      font-weight: 600;
+      background: #fafafd;
+      color: #616674;
+    }
+    .heading :last-child {
+      text-align: center;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #dcdde4;
+      background: white;
+      border-radius: 8px;
+      min-width: 0;
+      height: 36px;
+      padding: 0 10px;
+      color: inherit;
+    }
+    input,
+    select {
+      width: 100%;
+    }
+    input[type="radio"] {
+      width: 17px;
+      height: 17px;
+      justify-self: center;
+    }
+    button,
+    select,
+    input[type="radio"] {
+      cursor: pointer;
+    }
+    button {
+      font-weight: 500;
+    }
+    button:hover {
+      background: #f2f1ff;
+    }
+    button:focus-visible,
+    input:focus,
+    select:focus {
+      outline: 2px solid #7366ff;
+      outline-offset: 1px;
+    }
+    .remove,
+    #add {
+      border: none;
+      background: none;
+      color: #747984;
+    }
+    .remove {
+      font-size: 20px;
+      padding: 0;
+    }
+    .remove:hover {
+      color: #b82f31;
+      background: #fff2f1;
+    }
+    .remove:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+    #add {
+      margin: 8px 12px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+    }
+    #add span {
+      font-size: 23px;
+      font-weight: 400;
+    }
+    #add:hover {
+      background: #f5f4ff;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      gap: 20px;
+    }
+    small {
+      display: block;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    #strict {
+      appearance: none;
+      flex: none;
+      width: 40px;
+      height: 24px;
+      border: 0;
+      border-radius: 20px;
+      background: #bfc2cd;
+      padding: 3px;
+      cursor: pointer;
+    }
+    #strict:checked {
+      background: var(--accent);
+    }
+    #strict:before {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 1px 3px #0002;
+    }
+    #strict:checked:before {
+      transform: translateX(16px);
+    }
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    footer button {
+      padding: 0 18px;
+    }
+    #save {
+      background: var(--accent);
+      color: white;
+      border: none;
+    }
+    #save:hover {
+      background: #3931bc;
+    }
+    #status {
+      flex: 1;
+      font-size: 13px;
+    }
+    .error {
+      color: #b32b37;
+    }
+    #note {
+      margin: 11px 4px;
+      font-size: 13px;
+    }
+    @media (max-width: 750px) {
+      body {
+        padding: 22px 10px;
+      }
+      .grid {
+        gap: 5px;
+        padding: 10px;
+        grid-template-columns: 1fr 1fr 1fr 76px 24px;
+      }
+      .heading {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <main>
+    <h1>Profili browser</h1>
+    <p>
+      Usa il nome nelle istruzioni del progetto per aprire sempre lo stesso
+      profilo.
+    </p>
+    <section>
+      <div class="grid heading">
+        <span>Nome nel progetto</span><span>Browser</span><span>Profilo</span
+        ><span>Predefinito</span>
+      </div>
+      <div id="rows"></div>
+      <button id="add">
+        <span aria-hidden="true">+</span>Aggiungi profilo
+      </button>
+    </section>
+    <p id="note">
+      Scegli un profilo dedicato o scrivi un nuovo nome per crearlo al primo
+      utilizzo.
+    </p>
+    <section>
+      <label
+        ><div>
+          <strong>Richiedi sempre il nome del profilo</strong
+          ><small id="hint"></small>
+        </div>
+        <input id="strict" type="checkbox" role="switch"
+      /></label>
+    </section>
+    <footer>
+      <p id="status" role="status">
+        Riconnetti il connettore dopo il salvataggio.
+      </p>
+      <button id="cancel">Annulla</button
+      ><button id="save">Salva profili</button>
+    </footer>
+  </main>
+  <template id="row"
+    ><div class="grid">
+      <input
+        aria-label="Nome nel progetto"
+        maxlength="40"
+        placeholder="es. social"
+        autocomplete="off"
+      />
+      <select aria-label="Browser">
+        <option value="dedicated">Chrome</option>
+        <option value="chromium">Chromium</option>
+        <option value="firefox">Firefox</option>
+        <option value="chrome">Chrome esistente</option>
+      </select>
+      <div></div>
+      <input type="radio" name="default" aria-label="Predefinito" /><button
+        class="remove"
+        aria-label="Rimuovi profilo"
+      >
+        ×
+      </button>
+    </div></template
+  >
+  <script>
+    const $ = (s) => document.querySelector(s),
+      rows = $("#rows"),
+      strict = $("#strict"),
+      statusText = $("#status");
+    let names = {},
+      counter = 0;
+    function notify(text, error = false) {
+      statusText.textContent = text;
+      statusText.className = error ? "error" : "";
+    }
+    function refresh() {
+      const selected = rows.querySelector("input[type=radio]:checked")
+        ?.parentElement.firstElementChild.value;
+      $("#hint").textContent = strict.checked
+        ? "Se manca il nome, il connettore blocca la richiesta."
+        : "Se manca il nome, si apre il profilo predefinito" +
+          (selected ? " “" + selected + "”." : ".");
+      for (const button of rows.querySelectorAll("button"))
+        button.disabled = rows.children.length === 1;
+      $("#note").textContent = [...rows.children].some(
+        (r) => r.children[1].value === "chrome",
+      )
+        ? "Per Chrome esistente installa Playwright Extension nel profilo scelto."
+        : "Scegli un profilo dedicato o scrivi un nuovo nome per crearlo al primo utilizzo.";
+    }
+    async function addRow(data = {}, preferred = false) {
+      const row = $("#row").content.firstElementChild.cloneNode(true);
+      const [alias, browser, cell, radio, remove] = row.children;
+      rows.append(row);
+      alias.value = data.alias || "";
+      browser.value = data.kind || "dedicated";
+      radio.checked = preferred;
+      const id = "names" + counter++;
+      async function setProfile(value) {
+        cell.replaceChildren();
+        const existing = browser.value === "chrome",
+          field = document.createElement(existing ? "select" : "input");
+        field.setAttribute("aria-label", "Profilo");
+        cell.append(field);
+        if (existing) {
+          field.add(new Option("Scegli profilo", ""));
+          try {
+            for (const { id, label } of await window.loadChrome())
+              field.add(new Option(label, id));
+            if (field.length === 1)
+              notify("Nessun profilo Chrome trovato.", true);
+          } catch {
+            notify("Non riesco a leggere i nomi dei profili Chrome.", true);
+          }
+        } else {
+          field.placeholder = "Nuovo o esistente";
+          field.maxLength = 48;
+          const list = document.createElement("datalist");
+          list.id = id;
+          field.setAttribute("list", id);
+          for (const name of names[browser.value] || [])
+            list.append(new Option(name, name));
+          cell.append(list);
+        }
+        field.value = value;
+      }
+      browser.onchange = () => {
+        setProfile("");
+        refresh();
+      };
+      remove.onclick = () => {
+        if (rows.children.length === 1) return;
+        row.remove();
+        if (radio.checked) rows.querySelector("[type=radio]").checked = true;
+        refresh();
+      };
+      row.oninput = refresh;
+      refresh();
+      await setProfile(data.name || "");
+      if (!data.alias) alias.focus();
+    }
+    window.render = async (data, lists) => {
+      names = lists;
+      strict.checked = data.strict;
+      for (const item of data.rows)
+        await addRow(item, item.alias === data.preferred);
+      refresh();
+    };
+    $("#add").onclick = () => addRow();
+    strict.onchange = refresh;
+    $("#cancel").onclick = () => window.finish();
+    $("#save").onclick = async () => {
+      const data = { strict: strict.checked, rows: [] };
+      for (const row of rows.children) {
+        const [alias, browser, cell, radio] = row.children;
+        if (radio.checked) data.preferred = alias.value.trim();
+        data.rows.push({
+          alias: alias.value.trim(),
+          kind: browser.value,
+          name: cell.firstElementChild.value.trim(),
+        });
+      }
+      const error = await window.saveProfiles(data);
+      if (error) return notify(error, true);
+      notify("Profili salvati. Riconnetti il connettore.");
+      $("#cancel").textContent = "Chiudi";
+    };
+  </script>
+</html>

@@ -138,7 +138,7 @@ test('packer accepts host-supported field_help guidance and guards it strictly',
 test('public store includes only the approved categories and canonical agent set', () => {
   assert.deepEqual([catalog.format, catalog.version], ['talia-extension-catalog', 3]);
   const counts = Object.fromEntries(['agent', 'skill', 'connector', 'app', 'library'].map((kind) => [kind, catalog.packages.filter((pkg) => pkg.kind === kind).length]));
-  assert.deepEqual(counts, { agent: 18, skill: 34, connector: 49, app: 3, library: 1 });
+  assert.deepEqual(counts, { agent: 18, skill: 34, connector: 50, app: 3, library: 1 });
   const agents = new Set(catalog.packages.filter((pkg) => pkg.kind === 'agent').map((pkg) => pkg.id));
   assert.deepEqual([...agents].sort(), [
     'talia-agents/app-architetto',
@@ -202,7 +202,7 @@ test('selected service listings are inert and complete', () => {
     assert.equal(connector.catalog_listing.integration_state,'requires_direct_auth');
     assert.equal(item.minHostVersion,'0.11.0');
   }
-  assert.equal(catalog.packages.filter(pkg=>pkg.kind==='connector' && pkg.id.startsWith('talia-connectors/')).length,selected.length+5);
+  assert.equal(catalog.packages.filter(pkg=>pkg.kind==='connector' && pkg.id.startsWith('talia-connectors/')).length,selected.length+6);
 });
 
 test('delisted CLI connectors stay out of the Store while historical artifacts remain available', () => {
@@ -427,4 +427,18 @@ test('Confluence SDK preserves the published space operations without account po
   const { field_help, ...manifest } = storeDefinition(doc).independent_connector;
   assert.ok(field_help.instance_url.it && field_help.instance_url.en);
   assert.deepEqual(manifest, require('../packages/connectors/atlassian-confluence/connector.json').independent_connector);
+});
+
+test('Browser Profiles ships a declarative stdio template with no configured accounts', () => {
+  const item = catalog.packages.find(pkg => pkg.id === 'talia-connectors/chrome-profiles');
+  assert.ok(item);
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, item.artifact.url), 'utf8')).packages[0];
+  const { template } = JSON.parse(pkg.files['connector.json']);
+  assert.equal(template.id, item.id);
+  assert.equal(template.transport_kind, 'stdio');
+  assert.equal(template.command_hint, 'talia-chrome-profiles');
+  assert.deepEqual(template.args, []);
+  assert.equal(template.fields, undefined);
+  assert.equal(template.display_name, 'Browser Profiles');
+  assert.ok(!Object.keys(pkg.files).some(name => /\.(m?js|sh)$/.test(name)));
 });
