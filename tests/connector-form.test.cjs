@@ -37,6 +37,11 @@ test('Una definizione per profili e una per team senza adattatori nel packer', (
       assert.throws(() => assertFormSupport([tmp]), /versione host/);
       manifest.minHostVersion = '0.26.4-alfa.1';
       save();
+      if (doc === demo) {
+        assert.throws(() => assertFormSupport([tmp]), /choices/);
+        manifest.minHostVersion = '0.26.4-alfa.2';
+        save();
+      }
       assert.doesNotThrow(() => assertFormSupport([tmp]));
       assert.throws(() => assertFormSupport([tmp], '98.0.0'), /versione host/);
     }

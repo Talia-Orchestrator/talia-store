@@ -868,18 +868,18 @@
     {
       "id": "talia-connectors/chrome-profiles",
       "kind": "connector",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "name": "Browser Profiles MCP",
       "description": "Chrome, Chromium and Firefox profiles on Linux and macOS. Only existing Chrome profiles require Playwright Extension.",
       "publisher": "talia-connectors",
       "license": "MIT",
-      "digest": "sha256:ada2dfc76588015ddb501df05b4de5b31f988626b5c8bf8b03ed11912c1d6b1a",
+      "digest": "sha256:85eaba90b0ed6decedc5d56bfa7e0acf8a8808f3b5f2e3592a62abe781125ba1",
       "description_it": "Profili Chrome, Chromium e Firefox su Linux e macOS. Playwright Extension serve solo per i profili Chrome esistenti.",
-      "minHostVersion": "0.26.4-alfa.1",
+      "minHostVersion": "0.26.4-alfa.2",
       "artifact": {
-        "url": "artifacts/talia-connectors-chrome-profiles-0.3.3.json",
-        "sha256": "sha256:e8946e8273b67f06fc085e922e48f6cbdfa0e1688e51e0ed4ef2e3aee0825fb6",
-        "size": 12092
+        "url": "artifacts/talia-connectors-chrome-profiles-0.3.4.json",
+        "sha256": "sha256:30eef15e2b3fb50e405e224df58caad8cd5592697451ef3d4236272189f1b74c",
+        "size": 12007
       }
     },
     {
