@@ -3,6 +3,27 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.26.3 — Talia sul telefono e continuità nelle chat di progetto
+
+- Da Impostazioni → Generale → Controllo remoto puoi collegare un telefono compatibile e seguire progetti e chat. Conferma il collegamento sul computer dopo aver verificato la richiesta. I messaggi inviati dal telefono possono usare strumenti e generare costi.
+- Puoi scegliere un accesso di 30 minuti oppure ricordare il telefono sulla rete privata. Dal desktop vedi i telefoni connessi e puoi revocare ogni associazione. Solo i dispositivi ricordati possono riconnettersi automaticamente al profilo autorizzato.
+- Con Companion puoi leggere le risposte mentre arrivano e aprire immagini, audio, video e documenti autorizzati nella chat. Per le funzioni native serve una versione compatibile di Companion per iPhone, distribuita separatamente.
+- Quando avvii una chat dalla panoramica di un progetto, Talia rispetta la scelta di lavorare nella cartella corrente fin dal primo messaggio. Gli agenti conservano le rettifiche quando si passano un incarico.
+- Durante gli aggiornamenti della chat il modello selezionato resta leggibile. I gruppi di operazioni chiusi rimangono compatti anche quando contengono molte attività.
+
+
+## 0.26.2 — Candidata non distribuita
+
+La verifica prima della firma macOS si è fermata sulle risorse generate di Companion. Le novità sono incluse nella versione 0.26.3.
+
+## 0.26.1 — Candidata non distribuita
+
+La verifica delle chat nel pacchetto si è fermata sul catalogo del provider di prova. Le novità sono incluse nella versione 0.26.3.
+
+## 0.26.0 — Candidata non distribuita
+
+La verifica automatica si è fermata prima della creazione dei pacchetti. Le novità sono incluse nella versione 0.26.3.
+
 ## 0.25.10 — Task più reattivi, profili Antigravity e aggiornamenti Mac
 
 - Nelle bacheche globali e di progetto, Talia aggiorna gli indicatori dei soli task interessati quando cambia lo stato di una chat. Quando premi Avvia, vedi subito che la richiesta è in corso.
