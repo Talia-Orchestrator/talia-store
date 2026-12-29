@@ -45,3 +45,9 @@ Un nuovo servizio, una diversa autenticazione gestita dal programma, operazioni 
 Da Alfa 0.26.4-alfa.2 una colonna di testo può dichiarare `"choices": {"provider":"chromeProfiles","key":"kind","value":"chrome"}`. Il campo diventa un menu quando la colonna select indicata nella stessa riga ha quel valore. Il catalogo richiede almeno questa versione per i moduli che usano choices.
 
 Il provider integrato chromeProfiles restituisce nome visibile e cartella del profilo Google Chrome locale. Il pacchetto riceve solo il valore scelto alla connessione. Non sono ammessi comandi, URL, percorsi o callback. Il valore vuoto conserva la scelta alla prima azione per Browser Profiles. La lista è temporanea e viene riletta riaprendo la finestra. Un nuovo provider privilegiato richiede revisione dell’host.
+
+### Credenziale per scelta locale
+
+Da Talia 0.26.4-alfa.3, dentro `choices` puoi aggiungere `"secret": {"label_it": "Token Playwright", "label_en": "Playwright token"}`. Il campo è facoltativo e compare per una scelta fissa. Il valore cifrato nel trasporto segue l'identificativo locale anche quando cambia l'alias. Per sostituirlo inserisci il nuovo valore, per rimuoverlo usa la casella di rimozione. Il cambio di destinazione non trasferisce il segreto. Se cambi comando, rimuovi o reinserisci i segreti.
+
+L'host passa al solo programma locale una mappa JSON in `TALIA_MCP_ROW_SECRETS_V1` con chiavi come `profiles.name:Profile 3` (campo, colonna e identificativo). Il modulo pubblico e `TALIA_MCP_FORM_V1` non includono i valori. Non dichiarare questa variabile nei campi del template. Non propagare la mappa ai processi figli, ai log o agli strumenti. Vedi Browser Profiles MCP 0.3.5.

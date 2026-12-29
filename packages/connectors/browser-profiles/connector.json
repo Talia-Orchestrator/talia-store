@@ -70,7 +70,11 @@
                   "choices": {
                     "provider": "chromeProfiles",
                     "key": "kind",
-                    "value": "chrome"
+                    "value": "chrome",
+                    "secret": {
+                      "label_it": "Token Playwright",
+                      "label_en": "Playwright token"
+                    }
                   }
                 }
               ],
@@ -89,8 +93,8 @@
               },
               "add_en": "Add profile",
               "add_it": "Aggiungi profilo",
-              "help_en": "For Existing Chrome select a profile from the menu or choose on first use. Dedicated Chrome, Chromium and Firefox use separate profiles.",
-              "help_it": "Con Chrome esistente seleziona un profilo dal menu o scegli alla prima azione. Chrome dedicato, Chromium e Firefox usano profili separati."
+              "help_en": "Choose Existing Chrome and a fixed profile to add an optional Playwright Extension token. It allows connections without confirmation. Save and reconnect. Requires local program 0.3.5 or later.",
+              "help_it": "Scegli Chrome esistente e un profilo per aggiungere il token facoltativo di Playwright Extension. Consente la connessione senza conferma. Salva e riconnetti. Richiede il programma locale 0.3.5 o successivo."
             },
             {
               "key": "strict",

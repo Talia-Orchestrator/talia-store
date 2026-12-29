@@ -84,8 +84,12 @@ function validateFields(fields, rows, seen) {
       invalid();
     if (Object.hasOwn(field, 'choices')) {
       const rule = field.choices;
-      if (!rows || field.type !== 'text' || !keys(rule, ['provider', 'key', 'value']) ||
+      if (!rows || field.type !== 'text' || !keys(rule, ['provider', 'key', 'value', 'secret']) ||
           rule.provider !== 'chromeProfiles' || !keyName(rule.key) || !clean(rule.value, 80)) invalid();
+      if (Object.hasOwn(rule, 'secret')) {
+        if (!keys(rule.secret, labels)) invalid();
+        checkLabels(rule.secret);
+      }
       const parent = fields.find(f => f?.key === rule.key && f.type === 'select');
       if (!Array.isArray(parent?.options) || !parent.options.some(o => o?.value === rule.value)) invalid();
     }
@@ -238,4 +242,38 @@ function normalize(form, values) {
   if (JSON.stringify(result).length > 4096) reject('', 'size');
   return result;
 }
-module.exports = { ENV, validateForm, normalize };
+// I valori restano separati dal form pubblico e sono legati alla scelta, non all’alias.
+const ROW_ENV = 'TALIA_MCP_ROW_SECRETS_V1';
+function rowSecretIds(form, data) {
+  const ids = new Set();
+  for (const field of form.groups.flatMap(g => g.fields)) {
+    for (const col of field.columns || []) {
+      const rule = col.choices;
+      if (!rule?.secret) continue;
+      for (const item of data[field.key].items) {
+        const value = item[col.key];
+        if (item[rule.key] !== rule.value || !/^(Default|Profile [0-9]+)$/.test(value)) continue;
+        const id = field.key + '.' + col.key + ':' + value;
+        if (ids.has(id)) reject(field.key, 'duplicate');
+        ids.add(id);
+      }
+    }
+  }
+  return ids;
+}
+function rowSecrets(form, data, changes, previous = {}) {
+  const ids = rowSecretIds(form, data);
+  if (!keys(changes, [...ids])) reject();
+  const result = {};
+  for (const id of ids) {
+    const change = changes[id];
+    if (change === undefined) continue;
+    const value = change === true ? previous[id] : change;
+    if (!clean(value, 4096)) reject();
+    result[id] = value;
+  }
+  const json = JSON.stringify(result);
+  if (json.length > 4096) reject('', 'size');
+  return json;
+}
+module.exports = { ROW_ENV, rowSecrets, ENV, validateForm, normalize };

@@ -1,6 +1,12 @@
-# Browser Profiles MCP · programma locale 0.3.4
+# Browser Profiles MCP · programma locale 0.3.5
 
-Il connettore dello Store 0.3.4 configura il programma. Installa questo programma su ogni computer che deve aprire un browser. Richiede Node.js 22.16 o successivo e npm. Usa il terminale del desktop con lo stesso utente di Talia, senza sudo.
+Il connettore dello Store 0.3.5 configura il programma. Installa questo programma su ogni computer che deve aprire un browser. Richiede Node.js 22.16 o successivo e npm. Usa il terminale del desktop con lo stesso utente di Talia, senza sudo.
+
+## Token facoltativo per un profilo Chrome esistente
+
+Aggiorna anche il programma locale alla 0.3.5 con `npm run setup` nella cartella tools/browser-profiles. In **Modifica configurazione** scegli **Chrome esistente** e una cartella precisa. Apri Playwright Extension nello stesso profilo e incolla nel campo protetto il token o la riga copiata con il pulsante dell’estensione. Salva e riconnetti. Il token evita la conferma di connessione per quel profilo e permette di agire con gli accessi già aperti. Non sostituisce il login ai siti. Senza token resta la conferma manuale.
+
+Per sostituirlo inserisci il nuovo valore. Lascia vuoto per conservare quello salvato. Per eliminarlo seleziona **Rimuovi token** e salva. Cambiare profilo o eliminare la riga rimuove l’associazione. Cambiare alias la conserva. Per revocare un token esposto usa **Rotate token** nell’estensione e disconnetti anche i client già attivi. Non inviarlo in chat. Playwright include il token nell’URL locale di avvio dell’estensione, che può essere visibile a chi ispeziona i processi. Usa solo programmi locali affidabili.
 
 ## Quando serve Playwright Extension?
 

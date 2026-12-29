@@ -1,3 +1,4 @@
+import { extensionEnv, redact } from "./extension-token.mjs";
 import { chooseExisting } from "./choose-existing.mjs";
 import { displayEnv } from "./platform.mjs";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -13,14 +14,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { argumentsFor, chooseProfile, resolveChrome } from "./profiles.mjs";
 
-const identity = { name: "browser-profiles", version: "0.3.4" };
-export async function connect(args) {
+const identity = { name: "browser-profiles", version: "0.3.5" };
+export async function connect(args, extension = {}) {
   const client = new Client(identity);
   try {
     await client.connect(
       new StdioClientTransport({
         command: process.execPath,
-        env: displayEnv(),
+        env: { ...displayEnv(), ...extension },
         args: [
           join(import.meta.dirname, "node_modules/@playwright/mcp/cli.js"),
           ...args,
@@ -37,7 +38,7 @@ const message = (text, isError = false) => ({
   content: [{ type: "text", text }],
   isError,
 });
-export async function start(pick = chooseProfile, base, policy) {
+export async function start(pick = chooseProfile, base, policy, tokens = new Map()) {
   const server = new Server(identity, { capabilities: { tools: {} } });
   // La scoperta degli strumenti non deve aprire il browser.
   const discovery = await connect([]);
@@ -138,7 +139,7 @@ export async function start(pick = chooseProfile, base, policy) {
           "--output-dir",
           workspace,
           "--no-webmcp",
-        ]);
+        ], extensionEnv(tokens, configured, resolved));
       }
       const { active, workspace } = sessions.get(key);
       const result = await active.callTool(
@@ -172,13 +173,13 @@ export async function start(pick = chooseProfile, base, policy) {
             snapshot.slice(0, 60000),
           );
       }
-      return result;
+      return redact(result, tokens);
     } catch (error) {
       await stop(key);
       return message(
         error.code === "EEXIST"
           ? "Profilo già presente. Selezionalo dalla lista."
-          : error.message,
+          : redact(error.message, tokens),
         true,
       );
     } finally {

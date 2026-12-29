@@ -459,9 +459,9 @@ function validateConnectorTemplate(value, label) {
     if (template.url_editable !== undefined && typeof template.url_editable !== 'boolean') fail(`${label}: connector template url_editable must be a boolean`);
   }
   if (template.form !== undefined) {
-    const { validateForm, ENV } = require('./connector-form.cjs');
+    const { validateForm, ENV, ROW_ENV } = require('./connector-form.cjs');
     if (kind !== 'stdio' || template.id !== label || (template.fields !== undefined &&
-        (!Array.isArray(template.fields) || template.fields.some(f => f?.input !== 'secret' || !f.env || f.env === ENV)))) {
+        (!Array.isArray(template.fields) || template.fields.some(f => f?.input !== 'secret' || !f.env || f.env === ENV || f.env === ROW_ENV)))) {
       fail(label + ': invalid structured form transport');
     }
     if (!/^[A-Za-z0-9][A-Za-z0-9 ._/-]{0,63}$/.test(template.display_name)

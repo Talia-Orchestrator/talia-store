@@ -438,7 +438,7 @@ test('Browser Profiles ships a declarative stdio template with no configured acc
   assert.equal(template.transport_kind, 'stdio');
   assert.equal(item.version, require('../tools/browser-profiles/package.json').version);
   assert.ok(template.description_it.includes('npm run setup'));
-  assert.equal(item.minHostVersion, '0.26.4-alfa.2');
+  assert.equal(item.minHostVersion, '0.26.4-alfa.3');
   assert.equal(template.form.groups[0].fields[0].columns[2].choices.provider, 'chromeProfiles');
   assert.equal(template.form.version, 1);
   const group = template.form.groups[0];
