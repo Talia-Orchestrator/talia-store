@@ -3,6 +3,11 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.26.4 — Aggiornamento dei modelli OpenAI Codex su Windows
+
+- Corretto l’errore `spawn EINVAL` che poteva impedire l’aggiornamento dei modelli quando Codex era installato tramite npm su Windows.
+- Se hai più installazioni di Codex e una non si avvia, Talia usa i cataloghi restituiti dalle altre.
+
 ## 0.26.3 — Talia sul telefono e continuità nelle chat di progetto
 
 - Da Impostazioni → Generale → Controllo remoto puoi collegare un telefono compatibile e seguire progetti e chat. Conferma il collegamento sul computer dopo aver verificato la richiesta. I messaggi inviati dal telefono possono usare strumenti e generare costi.
