@@ -1,12 +1,12 @@
 {
-  "version": "0.26.3",
+  "version": "0.26.4",
   "files": [
     {
-      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.26.3/Talia-0.26.3-mac-arm64.zip",
-      "size": 467890811,
-      "sha512": "wporFhyYeW0wfJ83Ur808RL7bTN2PIlyece37RP2+Vz2wJ5y23Nhnnagqb02l05pQ+s9bbDZouaoy32X6aqwHg=="
+      "url": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.26.4/Talia-0.26.4-mac-arm64.zip",
+      "size": 467892112,
+      "sha512": "sgL/4NdHsqBoWpETtZ4ahcgY+ULtAHDvATF16K3zlBzZdNGDoovweIt7aiNHlmzY1Ta0sU0Cyja0cCMAERIr4A=="
     }
   ],
-  "path": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.26.3/Talia-0.26.3-mac-arm64.zip",
-  "sha512": "wporFhyYeW0wfJ83Ur808RL7bTN2PIlyece37RP2+Vz2wJ5y23Nhnnagqb02l05pQ+s9bbDZouaoy32X6aqwHg=="
+  "path": "https://github.com/Talia-Orchestrator/talia-store/releases/download/v0.26.4/Talia-0.26.4-mac-arm64.zip",
+  "sha512": "sgL/4NdHsqBoWpETtZ4ahcgY+ULtAHDvATF16K3zlBzZdNGDoovweIt7aiNHlmzY1Ta0sU0Cyja0cCMAERIr4A=="
 }
