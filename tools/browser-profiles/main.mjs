@@ -11,4 +11,6 @@ const policy = saved
       process.env.TALIA_CHROME_DEFAULT,
       process.env.TALIA_CHROME_REQUIRED,
     );
-await start(undefined, undefined, policy);
+import { takeTokens } from "./extension-token.mjs";
+const tokens = takeTokens(process.env, host === undefined ? null : policy);
+await start(undefined, undefined, policy, tokens);

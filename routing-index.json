@@ -1,6 +1,6 @@
 {
   "format": "talia-agent-routing-v1",
-  "catalog_sha256": "sha256:e7394f71a2a7350d275f57642f3edff3ebed37253b53470431d359617822f291",
+  "catalog_sha256": "sha256:ae4108a4b69b1b8c9ede0e9cd7f6bd208ca8c053abc4588aab16e256b11a7c9d",
   "agents": [
     {
       "id": "talia-agents/app-architetto",
