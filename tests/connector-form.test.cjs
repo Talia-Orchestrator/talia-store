@@ -118,3 +118,23 @@ test('Chrome esistente senza nome usa la scelta locale, anche per più alias', a
   const initial = demo.template.form.groups[0].fields[0].initial;
   assert.equal(policyFor(fromHost(JSON.stringify({profiles:initial,strict:false}))).resolve().profile.name,'Talia');
 });
+
+test('Le colonne secret richiedono Alfa.4 e non ammettono valori nel pacchetto', () => {
+  const doc = require('../examples/connector-forms/accounts.json');
+  const { assertFormSupport } = require('../scripts/discovery-publish-gate.cjs');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'accounts-'));
+  try {
+    fs.writeFileSync(path.join(tmp,'connector.json'), JSON.stringify(doc));
+    const set = minHostVersion => fs.writeFileSync(path.join(tmp,'talia-extension.json'), JSON.stringify({minHostVersion}));
+    set('0.26.4-alfa.3');
+    assert.throws(() => assertFormSupport([tmp]), /colonne secret/);
+    set('0.26.4-alfa.4');
+    assert.doesNotThrow(() => assertFormSupport([tmp]));
+    validateForm(doc.template.form);
+    for (const patch of [{initial:'bad'}, {bindTo:[]}, {bindTo:['api_key']}, {bindTo:['missing']}, {bindTo:['code','code']}]) {
+      const form = structuredClone(doc.template.form);
+      Object.assign(form.groups[0].fields[0].columns[3],patch);
+      assert.throws(() => validateForm(form));
+    }
+  } finally { fs.rmSync(tmp, {recursive:true,force:true}); }
+});

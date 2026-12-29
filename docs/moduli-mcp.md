@@ -51,3 +51,27 @@ Il provider integrato chromeProfiles restituisce nome visibile e cartella del pr
 Da Talia 0.26.4-alfa.3, dentro `choices` puoi aggiungere `"secret": {"label_it": "Token Playwright", "label_en": "Playwright token"}`. Il campo è facoltativo e compare per una scelta fissa. Il valore cifrato nel trasporto segue l'identificativo locale anche quando cambia l'alias. Per sostituirlo inserisci il nuovo valore, per rimuoverlo usa la casella di rimozione. Il cambio di destinazione non trasferisce il segreto. Se cambi comando, rimuovi o reinserisci i segreti.
 
 L'host passa al solo programma locale una mappa JSON in `TALIA_MCP_ROW_SECRETS_V1` con chiavi come `profiles.name:Profile 3` (campo, colonna e identificativo). Il modulo pubblico e `TALIA_MCP_FORM_V1` non includono i valori. Non dichiarare questa variabile nei campi del template. Non propagare la mappa ai processi figli, ai log o agli strumenti. Vedi Browser Profiles MCP 0.3.5.
+
+### Più credenziali per account
+
+Da Talia 0.26.4-alfa.4 puoi definire colonne di tipo `secret` in qualsiasi gruppo di righe. Vedi [l’esempio completo](../examples/connector-forms/accounts.json). Imposta `minHostVersion` almeno a `0.26.4-alfa.4`.
+
+```json
+{
+  "type": "secret", "key": "password", "label_en": "Password",
+  "required": true, "bindTo": ["endpoint", "username"]
+}
+```
+
+- Includi in `bindTo` tutti i campi che identificano il destinatario della credenziale, ad esempio endpoint, tenant e utente. Sono ammessi campi obbligatori della stessa riga di tipo text, slug, select, url, path o number. La combinazione deve essere univoca. Un alias esterno a questa lista può cambiare senza richiedere nuove credenziali.
+- Ogni colonna può avere un vincolo diverso e un proprio `maxLength`. I segreti non ammettono valori iniziali e non possono comparire in `primary`, `unique` o negli elementi pubblici. In modifica il valore vuoto conserva quello già registrato. Per cancellare un segreto facoltativo seleziona **Rimuovi**. Per eliminare una credenziale obbligatoria elimina la riga o sostituisci il valore.
+- Il programma riceve la mappa separata `TALIA_MCP_ROW_SECRETS_V1`. Per leggere la password di una riga dell’esempio usa il codice seguente. Mantieni ordine e tipi dei campi dichiarati. L’intera mappa serializzata è limitata a 4096 caratteri.
+
+```js
+const credentials = JSON.parse(process.env.TALIA_MCP_ROW_SECRETS_V1 || '{}');
+delete process.env.TALIA_MCP_ROW_SECRETS_V1;
+const identity = JSON.stringify(['endpoint', 'username'].map(key => [key, row[key]]));
+const password = credentials['accounts.password:' + identity];
+```
+
+Usa le credenziali solo con la destinazione autorizzata. Evita log, argomenti da riga di comando e propagazione della mappa ai processi figli. Per i moduli esistenti basati su `choices.secret` rimangono validi formato e versione minima originali.
