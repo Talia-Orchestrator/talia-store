@@ -3,6 +3,16 @@
 Le note qui sotto registrano le release Talia; le distribuzioni pubbliche sono
 conservate nel repository talia-store.
 
+## 0.26.6 — Chat di progetto nelle cartelle senza repository Git
+
+- Una cartella `.git` vuota nel percorso del progetto poteva bloccare l’invio del primo messaggio. Ora la chat può proseguire quando Git conferma che non esiste un repository.
+- Talia lascia intatte le cartelle e continua a segnalare i collegamenti Git non validi.
+- Prima della distribuzione, Windows verifica l’avvio di Codex e il riconoscimento delle cartelle Git.
+
+## 0.26.5 — Candidata non distribuita
+
+La verifica Windows ha fermato la distribuzione per una differenza tra nomi brevi ed estesi nel test delle cartelle Git. Le correzioni sono incluse nella 0.26.6.
+
 ## 0.26.4 — Aggiornamento dei modelli OpenAI Codex su Windows
 
 - Corretto l’errore `spawn EINVAL` che poteva impedire l’aggiornamento dei modelli quando Codex era installato tramite npm su Windows.
