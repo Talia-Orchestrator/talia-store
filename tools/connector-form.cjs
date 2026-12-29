@@ -60,6 +60,13 @@ function validateFields(fields, rows, seen) {
         invalid();
       const names = new Set();
       validateFields(field.columns, true, names);
+      for (const column of field.columns) {
+        if (column.type !== 'secret') continue;
+        names.delete(column.key);
+        if (!column.bindTo.every(key => field.columns.some(c =>
+          c.key === key && c.required && ['text', 'slug', 'url', 'path', 'number', 'select'].includes(c.type)
+        ))) invalid();
+      }
       if (field.primary !== undefined && !names.has(field.primary)) invalid();
       if (
         field.primary &&
@@ -78,6 +85,15 @@ function validateFields(fields, rows, seen) {
         } catch {
           invalid();
         }
+      continue;
+    }
+    if (field.type === 'secret') {
+      if (!rows || !keys(field, [...labels, 'type', 'key', 'bindTo', 'required', 'maxLength']) ||
+          !Array.isArray(field.bindTo) || !field.bindTo.length ||
+          new Set(field.bindTo).size !== field.bindTo.length ||
+          (field.required !== undefined && typeof field.required !== 'boolean') ||
+          (field.maxLength !== undefined && (!Number.isInteger(field.maxLength) ||
+            field.maxLength < 1 || field.maxLength > 4096))) invalid();
       continue;
     }
     if (!keys(field, [...labels, 'type', 'key', 'required', 'options', 'initial', 'min', 'max', 'maxLength', 'choices']))
@@ -196,16 +212,18 @@ function checkRows(f, v) {
     reject(f.key, 'count');
   const ids = new Set(),
     tuples = new Set();
+  // Le colonne segrete non fanno mai parte dei dati pubblici, nemmeno negli initial.
+  const columns = f.columns.filter(c => c.type !== 'secret');
   const items = v.items.map((item) => {
     if (
       !keys(
         item,
-        f.columns.map((c) => c.key),
+        columns.map((c) => c.key),
       )
     )
       reject(f.key);
     const row = Object.fromEntries(
-      f.columns.map((c) => [c.key, checkValue(c, Object.hasOwn(item, c.key) ? item[c.key] : c.initial)]),
+      columns.map((c) => [c.key, checkValue(c, Object.hasOwn(item, c.key) ? item[c.key] : c.initial)]),
     );
     if (f.primary) {
       if (ids.has(row[f.primary])) reject(f.key, 'duplicate');
@@ -245,9 +263,18 @@ function normalize(form, values) {
 // I valori restano separati dal form pubblico e sono legati alla scelta, non all’alias.
 const ROW_ENV = 'TALIA_MCP_ROW_SECRETS_V1';
 function rowSecretIds(form, data) {
-  const ids = new Set();
+  const ids = new Map();
   for (const field of form.groups.flatMap(g => g.fields)) {
     for (const col of field.columns || []) {
+      if (col.type === 'secret') {
+        for (const item of data[field.key].items) {
+          const identity = col.bindTo.map(key => [key, item[key]]);
+          const id = field.key + '.' + col.key + ':' + JSON.stringify(identity);
+          if (ids.has(id)) reject(field.key, 'duplicate');
+          ids.set(id, col);
+        }
+        continue;
+      }
       const rule = col.choices;
       if (!rule?.secret) continue;
       for (const item of data[field.key].items) {
@@ -255,21 +282,24 @@ function rowSecretIds(form, data) {
         if (item[rule.key] !== rule.value || !/^(Default|Profile [0-9]+)$/.test(value)) continue;
         const id = field.key + '.' + col.key + ':' + value;
         if (ids.has(id)) reject(field.key, 'duplicate');
-        ids.add(id);
+        ids.set(id, rule.secret);
       }
     }
   }
   return ids;
 }
-function rowSecrets(form, data, changes, previous = {}) {
+function rowSecrets(form, data, changes, previous = {}, reading = false) {
   const ids = rowSecretIds(form, data);
-  if (!keys(changes, [...ids])) reject();
+  if (!keys(changes, [...ids.keys()])) reject();
   const result = {};
-  for (const id of ids) {
+  for (const [id, col] of ids) {
     const change = changes[id];
-    if (change === undefined) continue;
+    if (change === undefined) {
+      if (!reading && col.required) reject(col.key, 'required');
+      continue;
+    }
     const value = change === true ? previous[id] : change;
-    if (!clean(value, 4096)) reject();
+    if (!clean(value, col.maxLength ?? 4096)) reject(col.key);
     result[id] = value;
   }
   const json = JSON.stringify(result);

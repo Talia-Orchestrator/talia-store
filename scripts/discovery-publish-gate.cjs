@@ -116,6 +116,10 @@ function assertFormSupport(directories, minimum = FORM_HOST_VERSION) {
       group.fields?.some(field => field.columns?.some(column => column.choices?.secret)));
     if (usesSecrets && ![0, 1].includes(compareSemver(manifest.minHostVersion, '0.26.4-alfa.3')))
       throw Error(template.id + ': manca una versione host verificata per choices.secret');
+    const secretColumns = template.form.groups?.some(group =>
+      group.fields?.some(field => field.columns?.some(column => column.type === 'secret')));
+    if (secretColumns && ![0, 1].includes(compareSemver(manifest.minHostVersion, '0.26.4-alfa.4')))
+      throw Error(template.id + ': manca una versione host verificata per colonne secret');
     const cmp = minimum && compareSemver(manifest.minHostVersion, minimum);
     if (cmp !== 0 && cmp !== 1) throw Error(template.id + ': manca una versione host verificata per form v1');
   }

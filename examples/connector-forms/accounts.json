@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "template": {
+    "id": "example/accounts",
+    "display_name": "Accounts MCP",
+    "description_en": "Example with independent account credentials",
+    "transport_kind": "stdio",
+    "documentation_url": "https://example.org/docs",
+    "command_hint": "accounts-mcp",
+    "args": [],
+    "form": {
+      "version": 1,
+      "groups": [
+        {
+          "label_en": "Accounts",
+          "label_it": "Account",
+          "fields": [
+            {
+              "key": "accounts",
+              "type": "rows",
+              "label_en": "Accounts",
+              "label_it": "Account",
+              "min": 1,
+              "max": 8,
+              "primary": "code",
+              "columns": [
+                {
+                  "key": "code",
+                  "type": "slug",
+                  "label_en": "Code",
+                  "label_it": "Codice",
+                  "required": true
+                },
+                {
+                  "key": "endpoint",
+                  "type": "url",
+                  "label_en": "URL",
+                  "label_it": "URL",
+                  "required": true
+                },
+                {
+                  "key": "username",
+                  "type": "text",
+                  "required": true,
+                  "label_en": "Username",
+                  "label_it": "Utente"
+                },
+                {
+                  "key": "password",
+                  "type": "secret",
+                  "label_en": "Password",
+                  "label_it": "Password",
+                  "required": true,
+                  "bindTo": [
+                    "endpoint",
+                    "username"
+                  ]
+                },
+                {
+                  "key": "api_key",
+                  "type": "secret",
+                  "label_en": "API key",
+                  "label_it": "API key",
+                  "required": false,
+                  "bindTo": [
+                    "endpoint",
+                    "username"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
